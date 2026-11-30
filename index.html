@@ -482,6 +482,7 @@ const FD=[
    {l:'Vivichoke',x:262,s:'t',to:[[262,75]]},{l:'Medicinal Brew',x:110,s:'b',to:[[185,178],[260,195]]},{l:'PP Up',x:400,s:'b',to:[[328,178]]}]}},
  {n:'saida',c:'#9b4fd6',t:'Funil de saída',from:[[333,236]],p:'Deixa <b>só PP Up</b> aqui dentro: ele filtra e junta os prontos.',g:{src:'img/farm-05.png',w:524,h:106,a:[
    {l:'só PP Up = filtro',x:262,s:'b',to:[[155,82],[208,82],[262,82],[316,82],[370,82]]}]}},
+ {n:'venda',c:'#b7861b',t:'Vende o pack: 160 mil',from:[],p:'No <b>Sell</b> de qualquer loja.',g:{src:'img/venda-pack.png',w:510,h:177,a:[{l:'160 mil',x:380,s:'t',to:[[270,30]]},{l:'64 PP Up',x:255,s:'b',to:[[255,160]]}]}},
  {n:'garrafa',c:'#7a7f7b',t:'De onde vem a garrafa d\'água',from:[[183,183],[230,236],[282,236]],p:'Baú de areia → fornalha → vidro → garrafa. Enche na água e põe no pote.',imgs:['img/bau.png','img/fornalha.png','img/craft-garrafa.png']},
  {n:'plant',c:'#1f9e8f',t:'Plantação',from:[[445,234]],img:'img/farm-07.jpg',p:'Leek na água, Vivichoke na terra.'},
 ];
@@ -518,7 +519,7 @@ function annSVG(g){
 }
 const MOB=innerWidth<=760;
 const IW=MOB?340:640, IS=IW/640;
-const DESK={mat:[1490,20],garrafa:[30,240],pot:[1120,30],fpote:[1120,370],fcima:[400,20],brew:[760,10],saida:[740,730],plant:[1120,590]};
+const DESK={mat:[1490,20],venda:[1120,800],garrafa:[30,240],pot:[1120,30],fpote:[1120,370],fcima:[400,20],brew:[760,10],saida:[740,730],plant:[1120,560]};
 const fd=document.createElement('div'); fd.id='fd'; if(MOB) fd.classList.add('mob');
 const IX=MOB?10:390, IY=MOB?100:300;
 let h=`<h2>Farm de dinheiro${MOB?'':'<small>siga as setas</small>'}</h2>`;
@@ -539,6 +540,8 @@ function layoutFD(){
       c.from.forEach(([hx,hy])=>{const sx=IX+hx, sy=IY+hy;
       const tx=Math.max(L,Math.min(sx,R)), ty=Math.max(T,Math.min(sy,B));
       d+=`<path d="M${sx},${sy} L${tx},${ty}" stroke="${c.c}" marker-end="url(#ah-${c.n})"/>`;});});
+    const A=fd.querySelector('.fc[data-n="saida"]'), V=fd.querySelector('.fc[data-n="venda"]');
+    if(A&&V){const x1=A.offsetLeft+A.offsetWidth, y1=A.offsetTop+A.offsetHeight/2, x2=V.offsetLeft, y2=Math.max(V.offsetTop+20,y1); d+=`<path d="M${x1},${y1} L${x2},${y2}" stroke="#b7861b" marker-end="url(#ah-venda)"/>`;}
     sv.innerHTML=sv.querySelector('defs').outerHTML+d;}
   fd.style.width=FW+'px'; fd.style.height=FH+'px';
   fd.style.left=(-FW/2)+'px'; fd.style.top=(-FH-380)+'px';
