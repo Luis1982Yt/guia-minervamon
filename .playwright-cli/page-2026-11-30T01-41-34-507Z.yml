@@ -1,0 +1,186 @@
+- generic [active] [ref=f3e1]:
+  - link "Pular pra versão em lista" [ref=f3e2] [cursor=pointer]:
+    - /url: "#lista"
+  - banner [ref=f3e3]:
+    - generic [ref=f3e9]:
+      - heading "Guia Cobbleverse" [level=1] [ref=f3e10]
+      - generic [ref=f3e11]: farm de dinheiro do Luís
+    - generic [ref=f3e12]:
+      - generic [ref=f3e13]:
+        - generic [ref=f3e14]: Buscar no mapa
+        - searchbox "Buscar no mapa" [ref=f3e15]
+      - button "Abrir tudo" [ref=f3e16] [cursor=pointer]
+      - button "Shopping Center" [ref=f3e17] [cursor=pointer]
+      - button "Farm de dinheiro" [ref=f3e18] [cursor=pointer]
+  - main "Mapa mental interativo. Arraste pra mover, role pra dar zoom." [ref=f3e19]:
+    - generic:
+      - 'button "Cobbleverse: guia do Minerva" [ref=f3e20] [cursor=pointer]':
+        - generic [ref=f3e21]:
+          - generic [ref=f3e27]:
+            - text: Cobbleverse
+            - generic [ref=f3e28]: guia do Minerva
+          - generic [ref=f3e29]: "5"
+      - 'button "Farm de dinheiro: PP Up · o mais importante" [ref=f3e30] [cursor=pointer]':
+        - generic [ref=f3e31]:
+          - generic [ref=f3e33]:
+            - text: Farm de dinheiro
+            - generic [ref=f3e34]: PP Up · o mais importante
+          - generic [ref=f3e35]: "4"
+      - 'button "Itens que precisa: leek, Vivichoke, garrafa"':
+        - generic:
+          - generic:
+            - text: Itens que precisa
+            - generic: leek, Vivichoke, garrafa
+      - 'button "Passo a passo: 4 telas, de cima pra baixo"':
+        - generic:
+          - generic:
+            - text: Passo a passo
+            - generic: 4 telas, de cima pra baixo
+      - 'button "Truque do filtro: só PP Up no funil"':
+        - generic:
+          - generic:
+            - text: Truque do filtro
+            - generic: só PP Up no funil
+      - 'button "Quanto rende: lucro por PP Up"':
+        - generic:
+          - generic: $
+          - generic:
+            - text: Quanto rende
+            - generic: lucro por PP Up
+      - 'button "Plantação: Leek e Vivichoke" [ref=f3e36] [cursor=pointer]':
+        - generic [ref=f3e37]:
+          - generic [ref=f3e39]:
+            - text: Plantação
+            - generic [ref=f3e40]: Leek e Vivichoke
+          - generic [ref=f3e41]: "4"
+      - 'button "Medicinal Leek: planta na água"':
+        - generic:
+          - generic:
+            - text: Medicinal Leek
+            - generic: planta na água
+      - 'button "Vivichoke: planta na terra arada"':
+        - generic:
+          - generic:
+            - text: Vivichoke
+            - generic: planta na terra arada
+      - 'button "Bone meal: 3 no Leek, 7 no Vivichoke"':
+        - generic:
+          - generic: +
+          - generic:
+            - text: Bone meal
+            - generic: 3 no Leek, 7 no Vivichoke
+      - 'button "Não deixa plantar?: luz ou água"':
+        - generic:
+          - generic: "!"
+          - generic:
+            - text: Não deixa plantar?
+            - generic: luz ou água
+      - 'button "Shopping Center: chegar o mais cedo possível" [ref=f3e42] [cursor=pointer]':
+        - generic [ref=f3e43]:
+          - generic [ref=f3e44]: ⌂
+          - generic [ref=f3e45]:
+            - text: Shopping Center
+            - generic [ref=f3e46]: chegar o mais cedo possível
+          - generic [ref=f3e47]: "3"
+      - 'button "Como achar: Store Card + mesa de Kanto"':
+        - generic:
+          - generic: →
+          - generic:
+            - text: Como achar
+            - generic: Store Card + mesa de Kanto
+      - 'button "O que vende: 1º e 2º andar"':
+        - generic:
+          - generic: $
+          - generic:
+            - text: O que vende
+            - generic: 1º e 2º andar
+      - 'button "Morar na vila: berries no último andar"':
+        - generic:
+          - generic: ⌂
+          - generic:
+            - text: Morar na vila
+            - generic: berries no último andar
+      - 'button "Antes de jogar: textura obrigatória" [ref=f3e48] [cursor=pointer]':
+        - generic [ref=f3e49]:
+          - generic [ref=f3e50]: "!"
+          - generic [ref=f3e51]:
+            - text: Antes de jogar
+            - generic [ref=f3e52]: textura obrigatória
+          - generic [ref=f3e53]: "1"
+      - 'button "E19 Minimap Icons: obrigatório"':
+        - generic:
+          - generic: "!"
+          - generic:
+            - text: E19 Minimap Icons
+            - generic: obrigatório
+      - 'button "Em breve: XP, Gimmighoul, vídeo" [ref=f3e54] [cursor=pointer]':
+        - generic [ref=f3e55]:
+          - generic [ref=f3e56]: …
+          - generic [ref=f3e57]:
+            - text: Em breve
+            - generic [ref=f3e58]: XP, Gimmighoul, vídeo
+          - generic [ref=f3e59]: "3"
+      - 'button "XP com mel: mel do shopping → XP"':
+        - generic:
+          - generic: XP
+          - generic:
+            - text: XP com mel
+            - generic: mel do shopping → XP
+      - 'button "Gimmighoul: Pasture Block"':
+        - generic:
+          - generic: G
+          - generic:
+            - text: Gimmighoul
+            - generic: Pasture Block
+      - 'button "Vídeo da farm: montando passo a passo"':
+        - generic:
+          - generic: ▶
+          - generic:
+            - text: Vídeo da farm
+            - generic: montando passo a passo
+  - generic "Zoom" [ref=f3e60]:
+    - button "Aproximar" [ref=f3e61] [cursor=pointer]: +
+    - button "Afastar" [ref=f3e62] [cursor=pointer]: −
+    - button "Centralizar mapa" [ref=f3e63] [cursor=pointer]: ◎
+  - region "Todos os tópicos em lista" [ref=f3e64]:
+    - heading "Todos os tópicos" [level=2] [ref=f3e65]
+    - heading "Farm de dinheiro" [level=3] [ref=f3e66]
+    - list [ref=f3e67]:
+      - listitem:
+        - 'button "Itens que precisa: leek, Vivichoke, garrafa" [ref=f3e68]'
+      - listitem:
+        - 'button "Passo a passo: 4 telas, de cima pra baixo" [ref=f3e69]'
+      - listitem:
+        - 'button "Truque do filtro: só PP Up no funil" [ref=f3e70]'
+      - listitem:
+        - 'button "Quanto rende: lucro por PP Up" [ref=f3e71]'
+    - heading "Plantação" [level=3] [ref=f3e72]
+    - list [ref=f3e73]:
+      - listitem:
+        - 'button "Medicinal Leek: planta na água" [ref=f3e74]'
+      - listitem:
+        - 'button "Vivichoke: planta na terra arada" [ref=f3e75]'
+      - listitem:
+        - 'button "Bone meal: 3 no Leek, 7 no Vivichoke" [ref=f3e76]'
+      - listitem:
+        - 'button "Não deixa plantar?: luz ou água" [ref=f3e77]'
+    - heading "Shopping Center" [level=3] [ref=f3e78]
+    - list [ref=f3e79]:
+      - listitem:
+        - 'button "Como achar: Store Card + mesa de Kanto" [ref=f3e80]'
+      - listitem:
+        - 'button "O que vende: 1º e 2º andar" [ref=f3e81]'
+      - listitem:
+        - 'button "Morar na vila: berries no último andar" [ref=f3e82]'
+    - heading "Antes de jogar" [level=3] [ref=f3e83]
+    - list [ref=f3e84]:
+      - listitem:
+        - 'button "E19 Minimap Icons: obrigatório" [ref=f3e85]'
+    - heading "Em breve" [level=3] [ref=f3e86]
+    - list [ref=f3e87]:
+      - listitem:
+        - 'button "XP com mel: mel do shopping → XP" [ref=f3e88]'
+      - listitem:
+        - 'button "Gimmighoul: Pasture Block" [ref=f3e89]'
+      - listitem:
+        - 'button "Vídeo da farm: montando passo a passo" [ref=f3e90]'

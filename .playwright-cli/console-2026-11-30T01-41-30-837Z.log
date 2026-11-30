@@ -1,0 +1,2 @@
+[     527ms] TypeError: Cannot read properties of null (reading 'addEventListener')
+    at http://127.0.0.1:8090/:420:35

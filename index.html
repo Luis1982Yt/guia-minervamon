@@ -3,242 +3,423 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guia Cobbleverse do Minerva</title>
-<meta name="description" content="Guia de Cobbleverse com prints: farm de dinheiro de PP Up, plantação, Shopping Center e mais.">
-<meta property="og:title" content="Guia Cobbleverse do Minerva">
-<meta property="og:image" content="img/farm-06.jpg">
-<meta name="theme-color" content="#1e2420">
+<title>Guia Cobbleverse: farm de dinheiro</title>
+<meta name="description" content="Guia com prints da farm de dinheiro de PP Up no Cobbleverse.">
+<meta property="og:title" content="Guia Cobbleverse: farm de dinheiro">
+<meta property="og:description" content="Explore as farms e rotas do Cobbleverse clicando nos galhos do mapa.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f3eee2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f3eee2' stroke='%231d2321' stroke-width='3'/%3E%3Cpath d='M2 16h28' stroke='%231d2321' stroke-width='3'/%3E%3Cpath d='M2 16a14 14 0 0 1 28 0z' fill='%23d6402f' stroke='%231d2321' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23f3eee2' stroke='%231d2321' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#1e2420;--bg2:#272e29;--panel:#c6c6c6;--dark:#373737;--ink:#1d1d1d;--txt:#f2f2ee;--muted:#b9c0b8;--gold:#ffcc33;--green:#55c26a;--red:#e2533f;--pix:"Press Start 2P",monospace;--sans:"Inter",system-ui,sans-serif}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.5 var(--sans)}
-body{background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:32px 32px;min-height:100vh}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-img{max-width:100%;display:block;image-rendering:auto}
-.wrap{max-width:980px;margin:0 auto;padding:24px 18px 60px}
-.pix{font-family:var(--pix);letter-spacing:.02em}
-
-/* painel estilo Minecraft */
-.mc{background:var(--panel);color:var(--ink);border:4px solid;border-color:#fff #555 #555 #fff;box-shadow:0 0 0 3px #111;border-radius:2px}
-.slot{background:#8b8b8b;border:3px solid;border-color:#373737 #fff #fff #373737}
-
-/* tela inicial: mapa */
-header.top{text-align:center;padding:10px 0 6px}
-header.top h1{font:400 clamp(16px,3.4vw,26px)/1.4 var(--pix);margin:0;color:var(--gold);text-shadow:3px 3px 0 #000}
-header.top p{margin:10px 0 0;color:var(--muted);font-size:15px}
-#map{position:relative;margin-top:22px}
-#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-#lines path{stroke:#6e7a70;stroke-width:3;fill:none;stroke-dasharray:6 6}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;position:relative}
-.center{grid-column:2;grid-row:2;display:grid;place-items:center;text-align:center;padding:22px 14px}
-.center b{font:400 13px/1.7 var(--pix)}
-.center small{display:block;margin-top:8px;font:600 13px var(--sans);color:#3d3d3d}
-.tile{display:flex;flex-direction:column;text-decoration:none;cursor:pointer;transition:transform .15s}
-.tile:hover{transform:translateY(-3px)}
-.tile:active{transform:translateY(1px)}
-.tile .thumb{height:118px;overflow:hidden;border-bottom:3px solid #555;background:#3a3a3a;display:grid;place-items:center}
-.tile .thumb img{width:100%;height:100%;object-fit:cover}
-.tile .thumb .big{font:400 34px var(--pix);color:var(--gold);text-shadow:3px 3px 0 #000}
-.tile .body{padding:10px 12px 12px}
-.tile h2{font:400 11px/1.6 var(--pix);margin:0 0 6px}
-.tile p{margin:0;font-size:14px;color:#2f2f2f;line-height:1.35}
-.tile.hot{box-shadow:0 0 0 3px #111,0 0 0 7px var(--gold)}
-.tag{display:inline-block;font:400 8px/1 var(--pix);padding:5px 6px;margin-left:6px;vertical-align:middle;background:var(--dark);color:#fff}
-.tag.gold{background:var(--gold);color:#000}
-.tag.soon{background:#6b6b6b}
-
-/* tela de tópico */
-.topic[hidden]{display:none}
-.back{display:inline-flex;align-items:center;gap:8px;font:400 10px var(--pix);padding:12px 14px;min-height:44px;text-decoration:none;color:var(--ink)}
-.back:hover{filter:brightness(1.07)}
-.topic h1{font:400 clamp(15px,3vw,22px)/1.5 var(--pix);color:var(--gold);text-shadow:3px 3px 0 #000;margin:22px 0 6px}
-.topic .lead{color:var(--muted);margin:0 0 22px;font-size:16px}
-.step{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
-.num{font:400 14px var(--pix);width:44px;height:44px;display:grid;place-items:center;background:var(--gold);color:#000;box-shadow:0 0 0 3px #111}
-.card{padding:10px}
-.card img{cursor:zoom-in;margin:0 auto}
-.cap{margin:10px 4px 2px;font-weight:600;font-size:16px;color:var(--ink)}
-.cap b{color:#7a1d10}
-.arrow{display:flex;justify-content:center;padding:8px 0 8px 58px}
-.arrow svg{filter:drop-shadow(3px 3px 0 #000)}
-.box{padding:14px 16px;margin-top:18px}
-.box h3{font:400 11px/1.6 var(--pix);margin:0 0 10px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
-.stat{padding:10px 12px}
-.stat .v{font:400 14px/1.4 var(--pix);color:#0f5a1e}
-.stat .k{font-size:14px;color:#2b2b2b;margin-top:6px}
-.cost{width:100%;border-collapse:collapse;font-size:15px}
-.cost td{padding:7px 4px;border-bottom:2px solid #a9a9a9}
-.cost td:last-child{text-align:right;font-weight:700}
-.cost tr.total td{border-bottom:0;color:#0f5a1e;font-size:16px}
-.soon-box{padding:22px;text-align:center}
-.soon-box b{font:400 12px var(--pix)}
-.alert{padding:12px 14px;margin-top:18px;background:#3a2a1a;border:3px solid var(--gold);color:#ffe9b0;font-weight:600}
-.buy{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.buy span{background:#8b8b8b;color:#fff;padding:6px 9px;font-weight:700;font-size:14px;border:2px solid;border-color:#373737 #ddd #ddd #373737;text-shadow:1px 1px 0 #333}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-
-/* zoom */
-#zoom{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;place-items:center;z-index:50;padding:14px;cursor:zoom-out}
-#zoom.on{display:grid}
-#zoom img{max-height:92vh;width:auto;box-shadow:0 0 0 4px #fff}
-
-@media (max-width:760px){
-  .grid{grid-template-columns:1fr 1fr;gap:14px}
-  .center{grid-column:1 / -1;grid-row:auto;order:-2;padding:14px}
-  .tile.hot{grid-column:1 / -1;order:-1}
-  .tile:last-child{grid-column:1 / -1}
-  .tile:last-child .thumb{height:64px}
-  .tile.hot .thumb{height:130px}
-  #lines{display:none}
-  .tile .thumb{height:92px}
-  .tile p{font-size:13px}
-  .step{grid-template-columns:1fr}
-  .num{width:38px;height:38px;font-size:12px}
-  .arrow{padding-left:0}
-  .pair{grid-template-columns:1fr}
+:root{
+  --paper:#f3eee2; --paper-2:#ebe4d3; --card:#fffdf7; --ink:#1d2321; --muted:#5b625d; --line:#cfc6b1;
+  --red:#d6402f; --red-ink:#a92c1e; --teal:#1f7a6d; --gold:#b7861b; --blue:#2c5d8f; --green:#4c7a2a; --brown:#8a5a2b;
+  --shadow:0 1px 0 rgba(29,35,33,.08),0 8px 24px -12px rgba(29,35,33,.25);
+  --font-d:"Bricolage Grotesque",system-ui,sans-serif; --font:"Inter",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--font);overflow:hidden;-webkit-font-smoothing:antialiased}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:10px;z-index:50;text-decoration:none}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+header{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:16px;padding:14px 20px;background:linear-gradient(var(--paper) 70%,rgba(243,238,226,0))}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand svg{flex:none}
+.brand h1{font:800 clamp(18px,2.1vw,24px)/1.1 var(--font-d);margin:0;letter-spacing:-.01em;white-space:nowrap}
+.brand small{display:block;font:500 12px/1.3 var(--mono);color:var(--muted)}
+.tools{margin-left:auto;display:flex;gap:8px;align-items:center}
+.search{position:relative}
+.search input{font:500 15px var(--font);height:44px;width:min(240px,30vw);padding:0 14px 0 38px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.search input:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 3px rgba(44,93,143,.25)}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);pointer-events:none}
+.btn{font:600 14px var(--font);height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px);box-shadow:0 3px 0 var(--ink)}
+.btn:active{transform:translateY(1px);box-shadow:none}
+.btn.primary{background:var(--red);border-color:var(--red-ink);color:#fff}
+.btn.primary:hover{box-shadow:0 3px 0 var(--red-ink)}
+#stage{position:fixed;inset:0;cursor:grab;touch-action:none}
+#stage.dragging{cursor:grabbing}
+#world{position:absolute;left:0;top:0;transform-origin:0 0}
+#links{position:absolute;overflow:visible;left:0;top:0;pointer-events:none}
+#links path{fill:none;stroke:var(--line);stroke-width:2.5;stroke-linecap:round;transition:stroke .25s,opacity .3s}
+#links path.hot{stroke:var(--ink)}
+.grid-bg{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(circle at 1px 1px,rgba(29,35,33,.13) 1px,transparent 0);background-size:26px 26px}
+.node{position:absolute;text-align:left;transform:translate(-50%,-50%);border:none;font:inherit;color:inherit;cursor:pointer;background:none;padding:0}
+.node .pill{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--ink);border-radius:999px;padding:10px 16px 10px 10px;box-shadow:var(--shadow);transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s,background .2s,opacity .3s;white-space:nowrap}
+.node:hover .pill{transform:translateY(-2px);box-shadow:0 2px 0 var(--ink),0 12px 28px -14px rgba(29,35,33,.4)}
+.node:active .pill{transform:translateY(1px)}
+.node .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff;font:700 13px var(--mono)}
+.node .dot img{width:22px;height:22px;image-rendering:pixelated}
+.node .lbl{font:600 15px/1.2 var(--font)}
+.node .meta{display:block;font:500 11px/1.2 var(--mono);color:var(--muted);margin-top:2px}
+.node.branch .pill{padding:12px 20px 12px 12px}
+.node.branch .lbl{font:800 19px/1.1 var(--font-d)}
+.node.branch .dot{width:38px;height:38px}
+.node.feature .pill{background:#fff1ec;border-color:var(--red-ink);border-width:2.5px}
+.node.feature .dot{width:46px;height:46px}
+.node.feature .dot img{width:32px;height:32px}
+.node.root .pill{padding:16px 26px 16px 16px;background:var(--ink);color:var(--paper)}
+.node.root .lbl{font:800 26px/1.05 var(--font-d)}
+.node.root .meta{color:#c9c2b2}
+.node.root .dot{width:48px;height:48px;background:var(--paper)}
+.node.active .pill{background:#fff4d6;outline:3px solid var(--gold);outline-offset:2px}
+.node.dim .pill{opacity:.32}
+.node.hit .pill{outline:3px solid var(--red);outline-offset:2px}
+.node.leaf.side-r{transform:translate(0,-50%)}
+.node.leaf.side-l{transform:translate(-100%,-50%)}
+.node.leaf{opacity:0;pointer-events:none;transition:opacity .3s}
+.node.leaf.show{opacity:1;pointer-events:auto}
+.node .count{font:500 11px var(--mono);background:var(--paper-2);border-radius:999px;padding:2px 8px;color:var(--muted)}
+.node .star{font:700 11px var(--mono);color:var(--red-ink);background:#fbe3df;border-radius:999px;padding:2px 8px}
+aside{position:fixed;z-index:30;top:84px;right:20px;bottom:20px;width:min(440px,calc(100vw - 40px));background:var(--card);border:1.5px solid var(--ink);border-radius:20px;box-shadow:0 20px 50px -24px rgba(29,35,33,.5);display:flex;flex-direction:column;transform:translateX(calc(100% + 40px));transition:transform .35s cubic-bezier(.2,.8,.2,1),width .25s;visibility:hidden}
+aside.open{transform:none;visibility:visible}
+aside.wide{width:min(560px,calc(100vw - 40px))}
+.panel-head{padding:20px 22px 14px;border-bottom:1.5px dashed var(--line);display:flex;gap:12px;align-items:flex-start}
+.panel-head .dot{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 14px var(--mono);flex:none}
+.panel-head .dot img{width:28px;height:28px;image-rendering:pixelated}
+.panel-head h2{font:800 24px/1.1 var(--font-d);margin:2px 0 4px}
+.crumb{font:500 12px var(--mono);color:var(--muted)}
+.close{margin-left:auto;width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;transition:transform .15s,border-color .15s}
+.close:hover{border-color:var(--ink);transform:rotate(90deg)}
+.panel-body{padding:16px 22px 24px;overflow:auto;flex:1}
+.panel-body p{margin:0 0 12px}
+.panel-body h3{font:700 13px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 8px}
+.panel-body ul,.panel-body ol{margin:0 0 12px;padding-left:20px}
+.panel-body li{margin:4px 0}
+.panel-body code{font:500 13px var(--mono);background:var(--paper-2);padding:2px 6px;border-radius:6px;word-break:break-all}
+.panel-body table{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 12px}
+.panel-body th,.panel-body td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--paper-2)}
+.panel-body th{font:600 12px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.panel-body td.n{font:500 14px var(--mono);text-align:right;white-space:nowrap}
+.tip{background:#eef5f3;border-left:4px solid var(--teal);padding:10px 12px;border-radius:8px;margin:12px 0;font-size:15px}
+.warn{background:#fbefe0;border-left:4px solid var(--gold);padding:10px 12px;border-radius:8px;margin:12px 0;font-size:15px}
+.go{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.go button{font:600 14px var(--font);min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;text-align:left;transition:transform .15s,border-color .15s}
+.go button:hover{border-color:var(--ink);transform:translateY(-2px)}
+.src{font-size:13px;color:var(--muted)}
+.src a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+
+/* farm visual: telas do Minecraft */
+.gui{background:#c6c6c6;border:3px solid #fff;border-right-color:#555;border-bottom-color:#555;outline:2px solid #1d2321;border-radius:4px;padding:10px 12px 12px;margin:0 auto;max-width:420px}
+.gui-t{font:700 14px var(--mono);color:#3f3f3f;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.gui-t .tag{font:700 11px var(--mono);background:#3f3f3f;color:#fff;border-radius:4px;padding:1px 6px}
+.gui-b{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gui-col{display:flex;flex-direction:column;align-items:center;gap:6px}
+.slots{display:flex;gap:4px}
+.slot{position:relative;width:48px;height:48px;background:#8b8b8b;border:2px solid #373737;border-right-color:#fff;border-bottom-color:#fff;display:grid;place-items:center;flex:none}
+.slot img{width:36px;height:36px;image-rendering:pixelated}
+.slot img.glass{filter:grayscale(1) brightness(1.9) contrast(.9);opacity:.85}
+.slot b{position:absolute;right:2px;bottom:0;font:700 15px var(--mono);color:#fff;text-shadow:2px 2px 0 #3f3f3f}
+.slot.out{width:56px;height:56px;outline:3px solid var(--gold)}
+.slot.empty{opacity:.55}
+.mini{font:700 12px var(--mono);color:#3f3f3f}
+.gui-arrow{font:800 26px var(--mono);color:#555}
+.gui-n{margin:10px 0 0!important;font:500 14px/1.4 var(--font);color:#2b2b2b}
+.flow-arrow{display:flex;align-items:center;gap:10px;margin:6px auto;max-width:420px;padding-left:18px}
+.flow-arrow svg{flex:none}
+.flow-arrow span{font:600 14px var(--font);color:var(--ink);background:#fff4d6;border:1px solid #e7cf8a;border-radius:8px;padding:6px 10px}
+.money{display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--paper);border-radius:14px;padding:14px 16px;margin:8px auto 0;max-width:420px}
+.money img{width:40px;height:40px;image-rendering:pixelated;background:#fff;border-radius:8px;padding:4px}
+.money b{font:800 22px var(--font-d);display:block}
+.money small{font:500 13px var(--mono);color:#c9c2b2}
+.upgrade{border:2px dashed var(--red);border-radius:14px;padding:12px;margin-top:14px;background:#fff7f4}
+.upgrade>.lbl{font:700 12px var(--mono);color:var(--red-ink);text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px;display:block}
+
+.hint{position:fixed;left:20px;bottom:20px;z-index:15;font:500 13px var(--mono);color:var(--muted);background:rgba(255,253,247,.9);border:1px solid var(--line);border-radius:12px;padding:10px 14px;max-width:340px}
+.zoom{position:fixed;left:20px;bottom:100px;z-index:15;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--ink);background:var(--card);font:700 20px var(--mono);cursor:pointer;transition:transform .15s}
+.zoom button:hover{transform:translateY(-2px)}
+.legend{position:fixed;right:20px;bottom:20px;z-index:15;display:flex;gap:12px;font:500 12px var(--mono);color:var(--muted);background:rgba(255,253,247,.9);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+body.panel-open .legend{display:none}
+@media (max-width:760px){
+  header{flex-wrap:wrap;padding:12px 14px;gap:10px}
+  .tools{width:100%;margin:0;flex-wrap:wrap}
+  .search{flex:1 1 100%}.search input{width:100%}
+  .tools .btn{flex:1 1 0;padding:0 8px;font-size:13px}
+  .brand h1{font-size:18px}
+  aside,aside.wide{top:auto;left:0;right:0;bottom:0;width:100%;height:78vh;border-radius:20px 20px 0 0;transform:translateY(105%)}
+  aside.open{transform:none}
+  .hint,.legend{display:none}
+  .zoom{bottom:16px;left:14px}
+  .slot{width:42px;height:42px}.slot img{width:30px;height:30px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(214,64,47,.45)}50%{box-shadow:0 0 0 10px rgba(214,64,47,0)}}
+.node.feature .pill{animation:pulse 2.6s ease-in-out 3}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.shot{margin:0 0 6px;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:#222;cursor:zoom-in}
+.shot img{display:block;width:100%;height:auto}
+.cap{margin:0 0 4px!important;font-weight:600}
+.arw{display:flex;justify-content:center;margin:2px 0 10px}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 12px}
+.big div{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:10px}
+.big b{display:block;font:800 22px var(--display,inherit);color:var(--red-ink)}
+.big small{font-size:13px;color:var(--muted)}
+.soon{display:inline-block;background:var(--ink);color:#fff;font:700 11px var(--mono);padding:4px 8px;border-radius:6px}
+#zoomimg{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;place-items:center;z-index:99;padding:12px;cursor:zoom-out}
+#zoomimg.on{display:grid}#zoomimg img{max-width:100%;max-height:94vh}
 </style>
 </head>
 <body>
-
-<div id="home" class="wrap">
-  <header class="top">
-    <h1>GUIA COBBLEVERSE</h1>
-    <p>Clica num quadrado pra abrir o passo a passo.</p>
-  </header>
-  <div id="map">
-    <svg id="lines" aria-hidden="true"></svg>
-    <div class="grid" id="grid"></div>
+<a class="skip" href="#lista">Pular pra versão em lista</a>
+<div class="grid-bg" aria-hidden="true"></div>
+<header>
+  <div class="brand">
+    <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#f3eee2" stroke="#1d2321" stroke-width="2.5"/><path d="M2 16a14 14 0 0 1 28 0z" fill="#d6402f" stroke="#1d2321" stroke-width="2.5"/><circle cx="16" cy="16" r="4.5" fill="#f3eee2" stroke="#1d2321" stroke-width="2.5"/></svg>
+    <div><h1>Guia Cobbleverse</h1><small>farm de dinheiro do Luís</small></div>
   </div>
+  <div class="tools">
+    <label class="search"><span class="sr">Buscar no mapa</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5b625d" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" type="search" placeholder="Buscar: pp up, leek, shopping…" autocomplete="off">
+    </label>
+    <button class="btn" id="expand" type="button">Abrir tudo</button>
+    <button class="btn" id="route" type="button">Shopping Center</button>
+    <button class="btn primary" id="farmbtn" type="button">Farm de dinheiro</button>
+  </div>
+</header>
+<main id="stage" aria-label="Mapa mental interativo. Arraste pra mover, role pra dar zoom.">
+  <div id="world"><svg id="links" aria-hidden="true"></svg></div>
+</main>
+<div class="zoom" aria-label="Zoom">
+  <button type="button" id="zin" aria-label="Aproximar">+</button>
+  <button type="button" id="zout" aria-label="Afastar">−</button>
+  <button type="button" id="zfit" aria-label="Centralizar mapa" style="font-size:14px">◎</button>
 </div>
-
-<main id="topics"></main>
-
-<div id="zoom" role="dialog" aria-label="Imagem ampliada"><img alt=""></div>
-
+<p class="hint">Comece pela <b>Farm de dinheiro</b>. Clique num galho pra abrir os tópicos; arraste pra mover.</p>
+<div class="legend" aria-hidden="true">
+  <span><i style="background:var(--red)"></i>farm de dinheiro</span>
+  <span><i style="background:var(--green)"></i>plantação</span>
+  <span><i style="background:var(--blue)"></i>shopping</span>
+  <span><i style="background:var(--teal)"></i>antes de jogar</span>
+  <span><i style="background:var(--brown)"></i>em breve</span>
+</div>
+<aside id="panel" aria-live="polite" aria-labelledby="ptitle">
+  <div class="panel-head">
+    <div class="dot" id="pdot"></div>
+    <div><div class="crumb" id="pcrumb"></div><h2 id="ptitle"></h2></div>
+    <button class="close" id="pclose" type="button" aria-label="Fechar painel"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1d2321" stroke-width="2.5" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="panel-body" id="pbody"></div>
+</aside>
+<section id="lista" class="sr" tabindex="-1" aria-label="Todos os tópicos em lista"></section>
+<div id="zoomimg"><img alt=""></div>
 <script>
-const ARROW='<div class="arrow" aria-hidden="true"><svg width="40" height="44" viewBox="0 0 10 11" shape-rendering="crispEdges"><path fill="#ffcc33" d="M4 0h2v6h2v1H7v1H6v1H4V8H3V7H2V6h2z"/></svg></div>';
-const step=(n,img,cap,alt)=>`<div class="step"><div class="num">${n}</div><div class="mc card"><img src="${img}" alt="${alt||''}" loading="lazy"><p class="cap">${cap}</p></div></div>`;
-const flow=list=>list.map((s,i)=>step(i+1,...s)).join(ARROW);
+const P='data:image/png;base64,';
+const I={
+ leek:P+'iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAP1BMVEUAAAAWTytVTUSPgnZOXjZyMEddJjnIuKuEP1efXnWRS2Pn3tNtglGtwpLU37bu7u6iznyEvWxZo1I4hz0ZYzUphIUiAAAAAXRSTlMAQObYZgAAAF5JREFUeNqNTdUBAzEUOo8bsP+qdXv9unjQ6czQbTzO+fVnH5SIz38AoMb8NoDzjCF8AN5eM4dm6YnMj4P9Lp2+Y0aTLd9qyX9IiLtF9uAtcviYFos4Z4FlvU2L3OYVxg4EL2gIxCoAAAAASUVORK5CYII=',
+ brew:P+'iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAALVBMVEUAAABcjsEaUUchd2kqmIUtu6GKrM8jgG4gcmMkg3LTbEioRiSWNhXT5PayzutaOtDDAAAAAXRSTlMAQObYZgAAAGBJREFUeNpiwAEAVcyFAcAgDERRkjtc9t+2ilb5D0kp5bMf2KTmt4tMaLU8V3thSq1HG+Oe35RqQAL6ib6iWUTF6lwB2ywdIeMI8O0ToqPXAaJgcB4THgnefT1FdPak3jeOlgKXApAtcAAAAABJRU5ErkJggg==',
+ vivi:P+'iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAALVBMVEUAAABNdRvA0ViixzR0nCZ9dSmcmTff62CxsUHHyk+b2ed5zN9ipcZJhaUxW4daZOTmAAAAAXRSTlMAQObYZgAAAHJJREFUeNp1yTFyoEAUxFDpU1RBwv3PSbIRo/Xk9svUzV+UDQ4Q8GBzD7o7BhRE5zsE+nQljuqwqlY+/fPIML/u/dxkbtyLoVDPMyMYpmt1fp2ta8m8Qz9Ne5mdDFcCXQrCE4Upvgg8VKK8IOwJYOcv/gMGQDpeuH6z9QAAAABJRU5ErkJggg==',
+ ppup:P+'iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAMFBMVEUAAADf79+/17/3v2+nv6fTlMy3jyc9oqCzYKiPVzd4QnJNWE1dQjJQNUw3PjdFMCTW2HGpAAAAAXRSTlMAQObYZgAAAF5JREFUeNpjQAJcq1YtADNWhIZ2gRlLQ0NjwYwboaG9YMavjo77YMbJVavmg2juaWYzMx+AGG7GaSlghpN4oQqEUSgOZZSXo4rwTCov1/wAZPCfTE6bA2Iw/AcCBgYAnoMjuo+g+TsAAAAASUVORK5CYII=',
+ ppmax:P+'iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAMFBMVEUAAAA8WycrQxq84oZNgxp3rEuxa7fy3eDcvcHEpalGOzxiTQn06nXWqy9gUFKCaAkMX1qMAAAAAXRSTlMAQObYZgAAAFtJREFUeNp1zcUBACEMRFFkcOu/2lVc/i0PCdmXvro5+KeQGvgvV8H9NxqwFJ4cq0CRnlAhQnABCNgCRnAuhDANtHrSA0g5gnzS5ycU/426l1EILgToB5/8ffMNdT8EUeod/JMAAAAASUVORK5CYII=',
+ root:P+'iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAGFBMVEUAAABuQgDQoFjgyIDAm0+IWBC2gzdKLQCiOtCPAAAAAXRSTlMAQObYZgAAAFJJREFUeNqVTIMBADEM7CHN/hO/7S+CU/lzAOx3itjvEnMDRDB2gBgLAKAvZM1NHKx1t43OMzl6qsPkRWCiB5aEfkrWOjlyzGaHZRmRzL727/K0mdABirUsYssAAAAASUVORK5CYII=',
+ pot:P+'iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAPFBMVEUAAABoEQ+CGxqeKSe5NjTKPzfqVUX/dFm1Lit/WzygdU3Ajl1sbGx2dnZhYWF0r8Wz4+rs+PjP7PFEfpNk00rUAAAAAXRSTlMAQObYZgAAAH5JREFUeNptzAkKAjEMheGXvY463e5/V0OogOAHheSnLYB+4OhjrPdrrtG/OzDvewFjV9g58hrMPCtkGWvNmWc3ZgI49nE9Wzhl0HY9ytU0MphHO8KNQCIeycPdRAggFsvZVKU+BYlJ4iRcQUV/bmQxdTVRFkIhrr0eHFTw1wf1mQWQ4n99WAAAAABJRU5ErkJggg=='
+};
+const slot=(k,n,alt,cls='')=>`<span class="slot ${cls}" title="${alt}"><img src="${I[k==='glass'?'brew':k]}" alt="${alt}" class="${k==='glass'?'glass':''}">${n?`<b>${n}</b>`:''}</span>`;
+const gui=(title,tag,inner,note)=>`<div class="gui"><div class="gui-t">${title}${tag?`<span class="tag">${tag}</span>`:''}</div><div class="gui-b">${inner}</div>${note?`<p class="gui-n">${note}</p>`:''}</div>`;
+const down=t=>`<div class="flow-arrow"><svg width="28" height="36" viewBox="0 0 28 36" aria-hidden="true"><path d="M14 2v26M5 20l9 10 9-10" fill="none" stroke="#1d2321" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${t}</span></div>`;
+const money=(k,big,small)=>`<div class="money"><img src="${I[k]}" alt=""><div><b>${big}</b><small>${small}</small></div></div>`;
 
-const TOPICS=[
- {id:'texturas', title:'Antes de jogar', short:'Textura obrigatória', icon:'!',
-  html:`<p class="lead">Faz isso antes de entrar no servidor.</p>
-  <div class="mc box"><h3>1. Ativar as texturas</h3><p>Opções → Pacotes de Recursos → passa os packs pra coluna da <b>direita</b>.</p></div>
-  <div class="alert">OBRIGATÓRIO: o pack <b>E19 – Minimap Icons</b>. Ele mostra os Pokémon no minimapa.</div>
-  <div class="mc box"><h3>Sumiu textura ou Pokémon?</h3><p>Na tela de packs, segura <b>T</b> por 2 segundos.</p></div>`},
 
- {id:'farm', title:'Farm de dinheiro', short:'PP Up · o mais importante', img:'img/farm-04.png', hot:true,
-  html:`<p class="lead">A farm de dinheiro paga tudo: XP, pokébolas e as compras do Shopping Center. Monta ela primeiro.</p>
-  ${flow([
-   ['img/farm-06.jpg','Visão geral: a farm e a plantação do lado.','Farm de PP Up vista de fora'],
-   ['img/farm-01.jpg','A farm montada: <b>Campfire Pot</b> em cima, <b>Brewing Stand</b> embaixo.','Farm montada'],
-   ['img/farm-02.png','<b>Campfire Pot:</b> water bottle (ou garrafa de vidro) + <b>Medicinal Leek</b> = Medicinal Brew.','Tela do Campfire Pot'],
-   ['img/farm-03.png','<b>Funil</b> embaixo do pote puxa a Medicinal Brew.','Funil com Medicinal Brew'],
-   ['img/farm-04.png','<b>Brewing Stand:</b> <b>Vivichoke</b> em cima. A Brew vira <b>PP Up</b>.','Tela do Brewing Stand'],
-   ['img/farm-05.png','<b>Funil de saída</b> junta os PP Up. Vende no <b>Bank</b> de qualquer loja.','Funil com PP Up']
-  ])}
-  <div class="mc box"><h3>Quanto rende</h3><div class="stats">
-   <div class="mc stat"><div class="v">2.500</div><div class="k">cada PP Up no Bank</div></div>
-   <div class="mc stat"><div class="v">~1.980</div><div class="k">de lucro por PP Up</div></div>
-   <div class="mc stat"><div class="v">3 / 20s</div><div class="k">PP Up por Brewing Stand</div></div>
-   <div class="mc stat"><div class="v">1 = 3</div><div class="k">1 Vivichoke faz 3 PP Up</div></div>
-  </div></div>
-  <div class="mc box"><h3>Custo de 1 PP Up</h3><table class="cost"><tbody>
-   <tr><td>Water bottle</td><td>20</td></tr>
-   <tr><td>Bone meal (~4,1)</td><td>~480</td></tr>
-   <tr><td>Blaze powder (1 faz 60)</td><td>~20</td></tr>
-   <tr class="total"><td>Total</td><td>~520</td></tr></tbody></table></div>
-  <div class="mc box soon-box"><b>RENDIMENTO POR HORA</b><span class="tag soon">EM BREVE</span></div>`},
+const C={pp:'var(--red)',plant:'var(--green)',shop:'var(--blue)',setup:'var(--teal)',soon:'var(--brown)'};
+const shot=(src,cap,alt)=>`<div class="shot"><img src="${src}" alt="${alt||cap.replace(/<[^>]+>/g,'')}" loading="lazy"></div><p class="cap">${cap}</p>`;
+const ARW=`<div class="arw"><svg width="28" height="34" viewBox="0 0 28 36" aria-hidden="true"><path d="M14 2v26M5 20l9 10 9-10" fill="none" stroke="#1d2321" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
+const flow=a=>a.map(x=>shot(...x)).join(ARW);
+const SOON=t=>`<p><span class="soon">EM BREVE</span></p><p>${t}</p>`;
 
- {id:'plantacao', title:'Plantação', short:'Leek e Vivichoke', img:'img/farm-07.jpg',
-  html:`<p class="lead">Os dois ingredientes da farm de dinheiro.</p>
-  ${flow([
-   ['img/vivi-seed.png','<b>Vivichoke Seed</b> plantada na terra arada vira <b>Vivichoke</b>.','Vivichoke Seeds'],
-   ['img/leek.png','<b>Medicinal Leek</b>.','Medicinal Leek'],
-   ['img/leek-plantar.jpg','O Leek planta em cima de <b>água parada</b>.','Leek plantado na água'],
-   ['img/farm-07.jpg','Os dois plantados lado a lado.','Leek e Vivichoke plantados']
-  ])}
-  <div class="mc box"><h3>Bone meal pra crescer</h3><div class="stats">
-   <div class="mc stat"><div class="v">3</div><div class="k">bone meal no Leek</div></div>
-   <div class="mc stat"><div class="v">7</div><div class="k">bone meal no Vivichoke</div></div></div></div>
-  <div class="alert">Não deixa plantar? Falta luz (precisa 8 ou mais, vê no F3) ou a água não é fonte.</div>`},
-
- {id:'bonemeal', title:'Bone meal', short:'Comprar osso', icon:'+',
-  html:`<p class="lead">Usa o dinheiro da farm pra comprar osso.</p>
-  <div class="mc box"><div class="stats">
-   <div class="mc stat"><div class="v">350</div><div class="k">1 osso na loja</div></div>
-   <div class="mc stat"><div class="v">1 = 3</div><div class="k">1 osso vira 3 bone meal</div></div>
-   <div class="mc stat"><div class="v">~47</div><div class="k">PP Up com 1 stack de osso</div></div></div></div>`},
-
- {id:'shopping', title:'Shopping Center', short:'Chegar o mais cedo possível', img:'img/mapa-vila.jpg',
-  html:`<p class="lead">Lá se compra tudo. Quanto antes chegar, melhor.</p>
-  <div class="mc box"><h3>O que tem lá</h3><div class="buy">
-   <span>Pokébolas 200</span><span>Great Ball 600</span><span>Ultra Ball 800</span><span>Water bottle 20</span><span>Blaze powder 1.200</span><span>EXP Candy</span><span>Pedras de evolução</span></div></div>
-  <h1 style="font-size:13px;margin-top:26px">Como achar</h1>
-  ${flow([
-   ['img/store-card.jpg','Faz o <b>Store Card</b>.','Craft do Store Card'],
-   ['img/kanto-table.png','Usa a <b>Kanto Cartography Table</b>.','Kanto Cartography Table'],
-   ['img/mapa-craft.png','<b>Mapa em branco + Store Card</b> na mesa = mapa da vila.','Mapa em branco mais Store Card'],
-   ['img/mapa-vila.jpg','O mapa mostra a vila com o <b>Shopping Center</b>.','Mapa da vila com o Shopping Center']
-  ])}`},
-
- {id:'xp', title:'XP', short:'Mel → itens de XP', icon:'XP', soon:true,
-  html:`<p class="lead">A farm de dinheiro → mel → itens de XP.</p><div class="mc box soon-box"><b>PASSO A PASSO</b><span class="tag soon">EM BREVE</span></div>`},
-
- {id:'video', title:'Vídeo da farm', short:'Montando passo a passo', icon:'▶', soon:true,
-  html:`<div class="mc box soon-box"><b>VÍDEO DA FARM</b><span class="tag soon">EM BREVE</span></div>`},
-
- {id:'gimmighoul', title:'Gimmighoul', short:'Pasture Block', img:'img/gimmighoul.jpg', soon:true,
-  html:`<div class="mc card"><img src="img/gimmighoul.jpg" alt="Gimmighoul" loading="lazy"><p class="cap">Gimmighoul no Pasture Block.</p></div><div class="mc box soon-box"><b>FARM DE GIMMIGHOUL</b><span class="tag soon">EM BREVE</span></div>`}
-];
-
-/* tela inicial */
-const grid=document.getElementById('grid');
-const order=['texturas','farm','plantacao','bonemeal','CENTER','shopping','xp','gimmighoul','video'];
-grid.innerHTML=order.map(id=>{
-  if(id==='CENTER') return `<div class="mc center"><div><b>COBBLE<br>VERSE</b><small>guia do Minerva</small></div></div>`;
-  const t=TOPICS.find(x=>x.id===id);
-  const thumb=t.img?`<img src="${t.img}" alt="" loading="lazy">`:`<span class="big">${t.icon}</span>`;
-  const tag=t.hot?'<span class="tag gold">DESTAQUE</span>':(t.soon?'<span class="tag soon">EM BREVE</span>':'');
-  return `<a class="mc tile${t.hot?' hot':''}" href="#${t.id}" data-id="${t.id}"><div class="thumb">${thumb}</div><div class="body"><h2>${t.title}${tag}</h2><p>${t.short}</p></div></a>`;
-}).join('');
-
-/* linhas do mapa */
-function drawLines(){
-  const svg=document.getElementById('lines'), map=document.getElementById('map');
-  const c=map.querySelector('.center'); if(!c||getComputedStyle(svg).display==='none'){svg.innerHTML='';return}
-  const m=map.getBoundingClientRect(), cr=c.getBoundingClientRect();
-  const cx=cr.left+cr.width/2-m.left, cy=cr.top+cr.height/2-m.top;
-  svg.innerHTML=[...map.querySelectorAll('.tile')].map(t=>{const r=t.getBoundingClientRect(); const x=r.left+r.width/2-m.left, y=r.top+r.height/2-m.top; return `<path d="M${cx},${cy} L${x},${y}"/>`}).join('');
+const MAP = {
+  id:'root', label:'Cobbleverse', meta:'guia do Minerva', color:'var(--ink)',
+  body:`<p>Comece pela <b>Farm de dinheiro</b>. É ela que paga tudo: pokébolas, osso, mel pro XP e as compras do Shopping Center.</p>`
+   + shot('img/farm-montada.jpg','A farm montada.')
+   + `<div class="tip">Depois: achar o <b>Shopping Center</b> o mais cedo possível e morar naquela vila.</div>`,
+  children:[
+  {id:'pp', label:'Farm de dinheiro', meta:'PP Up · o mais importante', color:C.pp, img:'ppup', feature:true, wide:true,
+   body:`<p>A farm faz <b>PP Up</b>. Cada um vende por <b>2.500</b> no Bank de qualquer loja. Um pack de 64 = <b>160 mil</b>.</p>`
+    + shot('img/farm-montada.jpg','A farm montada: fornalha fazendo vidro, Campfire Pot, Brewing Stand com funil e a plantação do lado.')
+    + `<div class="big"><div><b>2.500</b><small>cada PP Up</small></div><div><b>160 mil</b><small>pack de 64</small></div></div>`,
+   children:[
+    {id:'pp-itens', label:'Itens que precisa', meta:'leek, Vivichoke, garrafa', img:'leek',
+     body:flow([['img/leek.png','<b>Medicinal Leek</b>: nasce em rio, fácil de achar no começo.'],['img/vivi-seed.png','<b>Vivichoke Seed</b>: planta e cresce o Vivichoke.']])
+      + `<div class="tip"><b>Garrafa d'água:</b> fornalha recebendo areia faz vidro → vidro vira garrafa → enche de água.</div>`, link:['plant']},
+    {id:'pp-passo', label:'Passo a passo', meta:'4 telas, de cima pra baixo', img:'brew',
+     body:flow([
+      ['img/farm-02.png','<b>1. Campfire Pot:</b> garrafa d\'água + Medicinal Leek = Medicinal Brew.'],
+      ['img/farm-03.png','<b>2. Funil:</b> leva a Medicinal Brew pro Brewing Stand.'],
+      ['img/farm-04.png','<b>3. Brewing Stand:</b> Vivichoke no funil de cima. A Brew vira PP Up.'],
+      ['img/farm-05.png','<b>4. Funil de saída:</b> os PP Up saem prontos.']]), link:['pp-filtro']},
+    {id:'pp-filtro', label:'Truque do filtro', meta:'só PP Up no funil', img:'ppup',
+     body:`<p>No funil de saída, deixe <b>só PP Up dentro</b>.</p><p>Assim a Medicinal Brew não sai direto pro funil: só sai o item quando estiver <b>pronto</b>.</p>` + shot('img/farm-05.png','Funil de saída só com PP Up.')},
+    {id:'pp-rende', label:'Quanto rende', meta:'lucro por PP Up', mark:'$',
+     body:`<div class="big"><div><b>~520</b><small>custo de 1 PP Up</small></div><div><b>~1.980</b><small>lucro de 1 PP Up</small></div><div><b>3 / 20s</b><small>por Brewing Stand</small></div><div><b>1 = 3</b><small>1 Vivichoke faz 3 PP Up</small></div></div>
+      <table><tbody><tr><td>Garrafa d'água</td><td class="n">20</td></tr><tr><td>Bone meal (~4)</td><td class="n">~480</td></tr><tr><td>Blaze powder (1 faz 60)</td><td class="n">~20</td></tr></tbody></table>
+      <p><b>Por hora:</b> <span class="soon">EM BREVE</span></p>`},
+   ]},
+  {id:'plant', label:'Plantação', meta:'Leek e Vivichoke', color:C.plant, img:'vivi',
+   body:shot('img/farm-07.jpg','Leek e Vivichoke plantados lado a lado.'),
+   children:[
+    {id:'pl-leek', label:'Medicinal Leek', meta:'planta na água', img:'leek',
+     body:flow([['img/leek.png','Medicinal Leek.'],['img/leek-plantar.jpg','Planta em cima de <b>água parada</b>.']])},
+    {id:'pl-vivi', label:'Vivichoke', meta:'planta na terra arada', img:'vivi',
+     body:shot('img/vivi-seed.png','Vivichoke Seed na terra arada vira Vivichoke.')},
+    {id:'pl-bone', label:'Bone meal', meta:'3 no Leek, 7 no Vivichoke', mark:'+',
+     body:`<div class="big"><div><b>3</b><small>bone meal no Leek</small></div><div><b>7</b><small>bone meal no Vivichoke</small></div></div><p>Compra <b>osso</b> no NPC de drops do Shopping (350). 1 osso = 3 bone meal.</p>`, link:['sh-loja']},
+    {id:'pl-erro', label:'Não deixa plantar?', meta:'luz ou água', mark:'!',
+     body:`<div class="warn">Falta luz (precisa 8 ou mais, vê no F3) ou a água não é fonte.</div>`},
+   ]},
+  {id:'shop', label:'Shopping Center', meta:'chegar o mais cedo possível', color:C.shop, mark:'⌂',
+   body:shot('img/mapa-vila.jpg','O mapa mostra a vila com o Shopping Center.') + `<div class="tip">Recomendado: <b>morar nessa vila</b>.</div>`,
+   children:[
+    {id:'sh-achar', label:'Como achar', meta:'Store Card + mesa de Kanto', mark:'→',
+     body:flow([
+      ['img/store-card.jpg','Faz o <b>Store Card</b>: Blue Apricorn, ferro e papel.'],
+      ['img/kanto-table.png','Faz a <b>Mesa de Cartografia de Kanto</b>.'],
+      ['img/mapa-craft.png','<b>Mapa vazio + Store Card</b> na mesa.'],
+      ['img/mapa-vila.jpg','Vira o mapa da vila com shopping mais perto.']])},
+    {id:'sh-loja', label:'O que vende', meta:'1º e 2º andar', mark:'$',
+     body:`<p>Todo shopping vende as mesmas coisas.</p><ul><li><b>Comida</b> e <b>mel</b> (pro XP depois)</li><li><b>Pokébolas</b></li><li><b>TMs</b> (só alguns)</li><li>Itens X de batalha</li><li>PP Up, poção, revive</li><li><b>Drops do Minecraft</b>: é aqui que compra o <b>osso</b></li><li>PokéNav, Poké Finder</li></ul>`},
+    {id:'sh-morar', label:'Morar na vila', meta:'berries no último andar', mark:'⌂',
+     body:`<p>No último andar tem <b>várias berries</b>. Não são todas: as de cruzamento não nascem ali.</p>`},
+   ]},
+  {id:'setup', label:'Antes de jogar', meta:'textura obrigatória', color:C.setup, mark:'!',
+   body:`<p>Opções → Pacotes de Recursos.</p>`,
+   children:[
+    {id:'e19', label:'E19 Minimap Icons', meta:'obrigatório', mark:'!',
+     body:`<div class="warn"><b>E19 – Minimap Icons</b> é obrigatório: mostra os Pokémon no minimapa. Deixa ele na coluna da direita.</div><div class="tip">Sumiu textura? Segura <b>T</b> por 2 segundos na tela de packs.</div>`},
+   ]},
+  {id:'soon', label:'Em breve', meta:'XP, Gimmighoul, vídeo', color:C.soon, mark:'…',
+   body:SOON('Próximas partes do guia.'),
+   children:[
+    {id:'xp', label:'XP com mel', meta:'mel do shopping → XP', mark:'XP', body:SOON('Farm de dinheiro → mel → itens de XP.')},
+    {id:'gimmi', label:'Gimmighoul', meta:'Pasture Block', mark:'G', body:shot('img/gimmighoul.jpg','Gimmighoul no Pasture Block.') + SOON('Farm de Gimmighoul.')},
+    {id:'video', label:'Vídeo da farm', meta:'montando passo a passo', mark:'▶', body:SOON('Vídeo mostrando a farm.')},
+   ]},
+  ]
+};
+const byId={}, parentOf={};
+(function index(n,p){byId[n.id]=n; if(p) parentOf[n.id]=p; (n.children||[]).forEach(c=>{c.color=c.color||n.color; index(c,n)})})(MAP,null);
+const branches=MAP.children;
+const SIDES={right:['pp','plant'], left:['setup','shop','soon']};
+const BX=330, LX=640, ROW=64, GAP=54;
+const pos={root:{x:0,y:0}};
+for(const [side,ids] of Object.entries(SIDES)){
+  const dir=side==='right'?1:-1;
+  const total=ids.reduce((s,id)=>s+byId[id].children.length*ROW,0)+GAP*(ids.length-1);
+  let y=-total/2;
+  ids.forEach(id=>{const b=byId[id], h=b.children.length*ROW;
+    b.children.forEach((c,j)=>{pos[c.id]={x:dir*LX,y:y+j*ROW+ROW/2}});
+    pos[id]={x:dir*BX,y:(y+h/2)*0.55}; b.side=dir; y+=h+GAP;});
 }
-
-/* telas dos tópicos */
-const topics=document.getElementById('topics');
-topics.innerHTML=TOPICS.map(t=>`<section class="topic wrap" id="t-${t.id}" hidden><a class="mc back" href="#">← VOLTAR</a><h1>${t.title}</h1>${t.html}</section>`).join('');
-
-function route(){
-  const id=location.hash.slice(1);
-  const t=TOPICS.find(x=>x.id===id);
-  document.getElementById('home').hidden=!!t;
-  document.querySelectorAll('.topic').forEach(s=>s.hidden=!t||s.id!=='t-'+id);
-  window.scrollTo(0,0);
-  if(!t) requestAnimationFrame(drawLines);
+const ROOTSVG=`<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 16a14 14 0 0 1 28 0z" fill="#d6402f"/><circle cx="16" cy="16" r="14" fill="none" stroke="#1d2321" stroke-width="2.5"/><path d="M2 16h28" stroke="#1d2321" stroke-width="2.5"/><circle cx="16" cy="16" r="4.5" fill="#f3eee2" stroke="#1d2321" stroke-width="2.5"/></svg>`;
+const markOf=n=>n.id==='root'?ROOTSVG:(n.img?`<img src="${I[n.img]}" alt="">`:(n.mark||'•'));
+const world=document.getElementById('world'), svg=document.getElementById('links');
+const els={}, paths={};
+function mkNode(n,kind){
+  const b=document.createElement('button'); b.type='button'; b.className='node '+kind+(n.feature?' feature':''); b.dataset.id=n.id;
+  const count=n.children?`<span class="count">${n.children.length}</span>`:'';
+  const star=n.star?`<span class="star">${n.star}</span>`:'';
+  const dotStyle=kind==='root'?'':(n.img?'background:#fff;border:1.5px solid var(--line)':`background:${n.color}`);
+  b.innerHTML=`<span class="pill"><span class="dot" style="${dotStyle}">${markOf(n)}</span><span><span class="lbl">${n.label}</span><span class="meta">${n.meta||''}</span></span>${star}${count}</span>`;
+  b.style.left=pos[n.id].x+'px'; b.style.top=pos[n.id].y+'px';
+  b.setAttribute('aria-label',`${n.label}${n.meta?': '+n.meta:''}`);
+  b.addEventListener('click',e=>{e.stopPropagation(); if(moved) return; onNode(n.id)});
+  world.appendChild(b); els[n.id]=b;
 }
-addEventListener('hashchange',route); addEventListener('resize',drawLines); addEventListener('load',drawLines);
-route();
-
-/* zoom nas prints */
-const zoom=document.getElementById('zoom'), zimg=zoom.querySelector('img');
-topics.addEventListener('click',e=>{const i=e.target.closest('.card img'); if(i){zimg.src=i.src; zimg.alt=i.alt; zoom.classList.add('on')}});
-zoom.addEventListener('click',()=>zoom.classList.remove('on'));
-addEventListener('keydown',e=>{if(e.key==='Escape') zoom.classList.remove('on')});
+const curve=(a,b)=>{const mx=(a.x+b.x)/2; return `M${a.x},${a.y} C${mx},${a.y} ${mx},${b.y} ${b.x},${b.y}`};
+function mkPath(from,to){const p=document.createElementNS('http://www.w3.org/2000/svg','path'); p.setAttribute('d',curve(pos[from],pos[to])); svg.appendChild(p); paths[to]=p; return p;}
+mkNode(MAP,'root');
+branches.forEach(b=>{mkPath('root',b.id); mkNode(b,'branch');
+  b.children.forEach(c=>{mkPath(b.id,c.id).style.opacity=0; mkNode(c,'leaf'); els[c.id].classList.add(b.side>0?'side-r':'side-l'); els[c.id].tabIndex=-1;})});
+const openSet=new Set();
+function setBranch(id,on){const b=byId[id]; if(!b.children||id==='root') return; on?openSet.add(id):openSet.delete(id);
+  b.children.forEach(c=>{els[c.id].classList.toggle('show',on); paths[c.id].style.opacity=on?1:0; els[c.id].tabIndex=on?0:-1});}
+const panel=document.getElementById('panel');
+function openPanel(id){
+  const n=byId[id], p=parentOf[id];
+  document.getElementById('ptitle').textContent=n.label;
+  document.getElementById('pcrumb').textContent=p?(p.id==='root'?'Cobbleverse':'Cobbleverse › '+p.label):'Começo';
+  const dot=document.getElementById('pdot'); dot.style.background=n.img?'#fff':(id==='root'?'var(--ink)':n.color); dot.style.border=n.img?'1.5px solid var(--line)':'none'; dot.innerHTML=id==='root'?'◓':markOf(n);
+  let html=n.body||'';
+  const rel=[...(n.children||[]).map(c=>c.id),...(n.link||[])];
+  if(rel.length) html+=`<h3>${n.children?'Neste galho':'Ligado a'}</h3><div class="go">`+rel.map(r=>`<button type="button" data-go="${r}">${byId[r].label}<span style="display:block;font:500 11px var(--mono);color:var(--muted)">${byId[r].meta||''}</span></button>`).join('')+`</div>`;
+  document.getElementById('pbody').innerHTML=html; document.getElementById('pbody').scrollTop=0;
+  panel.classList.toggle('wide',!!n.wide);
+  panel.classList.add('open'); document.body.classList.add('panel-open');
+  Object.values(els).forEach(e=>e.classList.remove('active')); els[id].classList.add('active');
+  Object.entries(paths).forEach(([k,pth])=>pth.classList.toggle('hot',k===id||(p&&k===p.id)||(n.link||[]).includes(k)));
+  history.replaceState(null,'','#'+id);
+}
+document.getElementById('pbody').addEventListener('click',e=>{const g=e.target.closest('[data-go]'); if(g) focusNode(g.dataset.go,true)});
+document.getElementById('pclose').addEventListener('click',()=>{panel.classList.remove('open');document.body.classList.remove('panel-open');Object.values(els).forEach(e=>e.classList.remove('active'));history.replaceState(null,'',location.pathname)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape') document.getElementById('pclose').click()});
+function onNode(id){
+  const n=byId[id];
+  if(n.children&&id!=='root') setBranch(id,!openSet.has(id)||!els[id].classList.contains('active'));
+  openPanel(id);
+  if(n.children&&id!=='root'){const ys=n.children.map(c=>pos[c.id].y); pos['_'+id]={x:(pos[id].x+pos[n.children[0].id].x+n.side*260)/2,y:(Math.min(...ys)+Math.max(...ys))/2}; if(k>.8) k=.8; panTo('_'+id,true);}
+}
+function focusNode(id,anim){const p=parentOf[id]; if(p&&p.id!=='root') setBranch(p.id,true); openPanel(id); panTo(id,anim); els[id].focus({preventScroll:true});}
+const stage=document.getElementById('stage');
+let tx=0,ty=0,k=1,moved=false;
+function apply(anim){world.style.transition=anim?'transform .5s cubic-bezier(.2,.8,.2,1)':'none'; world.style.transform=`translate(${tx}px,${ty}px) scale(${k})`;}
+function viewCenter(){const open=panel.classList.contains('open'); const pw=open&&innerWidth>760?(panel.offsetWidth+20):0; const sheet=open&&innerWidth<=760?innerHeight*.78:0; return {x:(innerWidth-pw)/2,y:(innerHeight-sheet)/2+(innerWidth<=760?(sheet?75:85):30)}}
+function panTo(id,anim){const c=viewCenter(),p=pos[id]; tx=c.x-p.x*k; ty=c.y-p.y*k; apply(anim&&!matchMedia('(prefers-reduced-motion:reduce)').matches);}
+function fit(anim){
+  const vis=Object.keys(pos).filter(id=>id[0]!=='_'&&(!parentOf[id]||parentOf[id].id==='root'||openSet.has(parentOf[id].id)));
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  vis.forEach(id=>{const p=pos[id], leaf=parentOf[id]&&parentOf[id].id!=='root', w=leaf?290:(id==='root'?340:320);
+    const l=leaf?(p.x>0?p.x:p.x-w):p.x-w/2, r=leaf?(p.x>0?p.x+w:p.x):p.x+w/2;
+    x0=Math.min(x0,l);x1=Math.max(x1,r);y0=Math.min(y0,p.y-40);y1=Math.max(y1,p.y+40);});
+  const top=innerWidth<=760?170:90, w=innerWidth-40, h=innerHeight-top-80;
+  k=Math.max(.18,Math.min(1.15,Math.min(w/(x1-x0),h/(y1-y0))));
+  tx=innerWidth/2-(x0+x1)/2*k; ty=top+h/2-(y0+y1)/2*k; apply(anim);}
+let drag=null;
+stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,tx,ty,id:e.pointerId}; moved=false;});
+addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id) return; const dx=e.clientX-drag.x,dy=e.clientY-drag.y; if(Math.abs(dx)+Math.abs(dy)>5){moved=true;stage.classList.add('dragging')} if(moved){tx=drag.tx+dx;ty=drag.ty+dy;apply(false)}});
+addEventListener('pointerup',()=>{drag=null;stage.classList.remove('dragging');setTimeout(()=>moved=false,0)});
+function zoomAt(f,cx,cy){const nk=Math.max(.18,Math.min(2.2,k*f)); tx=cx-(cx-tx)*(nk/k); ty=cy-(cy-ty)*(nk/k); k=nk; apply(false);}
+stage.addEventListener('wheel',e=>{e.preventDefault(); zoomAt(Math.exp(-e.deltaY*.0015),e.clientX,e.clientY)},{passive:false});
+document.getElementById('zin').onclick=()=>zoomAt(1.2,innerWidth/2,innerHeight/2);
+document.getElementById('zout').onclick=()=>zoomAt(1/1.2,innerWidth/2,innerHeight/2);
+document.getElementById('zfit').onclick=()=>fit(true);
+const touches=new Map(); let pinch0=null;
+stage.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){touches.set(e.pointerId,e); if(touches.size===2){const [a,b]=[...touches.values()]; pinch0={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),k}; drag=null;}}});
+addEventListener('pointermove',e=>{if(touches.has(e.pointerId)){touches.set(e.pointerId,e); if(touches.size===2&&pinch0){const [a,b]=[...touches.values()]; const d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY); zoomAt((pinch0.k*d/pinch0.d)/k,(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2); moved=true;}}});
+addEventListener('pointerup',e=>{touches.delete(e.pointerId); if(touches.size<2) pinch0=null;});
+const expBtn=document.getElementById('expand');
+expBtn.onclick=()=>{const all=openSet.size<branches.length; branches.forEach(b=>setBranch(b.id,all)); expBtn.textContent=all?'Fechar tudo':'Abrir tudo'; fit(true);};
+document.getElementById('route').onclick=()=>{setBranch('shop',true); openPanel('shop'); panTo('shop',true);};
+document.getElementById('farmbtn').onclick=()=>{setBranch('pp',true); openPanel('pp'); panTo('pp',true);};
+const q=document.getElementById('q');
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+q.addEventListener('input',()=>{
+  const v=norm(q.value.trim());
+  Object.values(els).forEach(e=>e.classList.remove('hit','dim'));
+  if(!v) return;
+  const hits=Object.values(byId).filter(n=>n.id!=='root'&&norm(n.label+' '+(n.meta||'')+' '+(n.body||'').replace(/<[^>]+>/g,' ')).includes(v));
+  const hitIds=new Set(hits.map(h=>h.id));
+  hits.forEach(h=>{const p=parentOf[h.id]; if(p&&p.id!=='root') setBranch(p.id,true);});
+  Object.entries(els).forEach(([id,e])=>{if(hitIds.has(id)) e.classList.add('hit'); else if(id!=='root') e.classList.add('dim');});
+  clearTimeout(window._fitT); window._fitT=setTimeout(()=>fit(true),250);
+});
+q.addEventListener('keydown',e=>{if(e.key==='Enter'){const f=document.querySelector('.node.hit'); if(f) focusNode(f.dataset.id,true);}});
+const lista=document.getElementById('lista');
+lista.innerHTML='<h2>Todos os tópicos</h2>'+branches.map(b=>`<h3>${b.label}</h3><ul>`+b.children.map(c=>`<li><button type="button" data-go="${c.id}">${c.label}: ${c.meta}</button></li>`).join('')+'</ul>').join('');
+lista.addEventListener('click',e=>{const g=e.target.closest('[data-go]'); if(g) focusNode(g.dataset.go,true)});
+addEventListener('resize',()=>fit(false));
+fit(false);
+document.querySelectorAll('.node.root .pill,.node.branch:not(.feature) .pill').forEach((n,i)=>{n.style.animation=`enter .5s ${i*.04}s cubic-bezier(.2,.8,.2,1) backwards`;});
+const start=location.hash.slice(1);
+if(start&&byId[start]) setTimeout(()=>focusNode(start,false),50);
+document.getElementById('pbody').addEventListener('click',e=>{const i=e.target.closest('.shot img'); if(i){const z=document.getElementById('zoomimg'); z.querySelector('img').src=i.src; z.classList.add('on');}});
+document.getElementById('zoomimg').addEventListener('click',e=>e.currentTarget.classList.remove('on'));
+if(!location.hash) setTimeout(()=>{setBranch('pp',true); if(innerWidth<=760){const n=byId.pp, ys=n.children.map(c=>pos[c.id].y); pos._start={x:(pos.pp.x-160+pos[n.children[0].id].x+290)/2,y:(Math.min(...ys)+Math.max(...ys))/2}; k=.5; panTo('_start',false);} else fit(false);},60);
 </script>
 </body>
 </html>
