@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f3eee2' stroke='%231d2321' stroke-width='3'/%3E%3Cpath d='M2 16h28' stroke='%231d2321' stroke-width='3'/%3E%3Cpath d='M2 16a14 14 0 0 1 28 0z' fill='%23d6402f' stroke='%231d2321' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23f3eee2' stroke='%231d2321' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Press+Start+2P&family=IBM+Plex+Mono:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#f3eee2; --paper-2:#ebe4d3; --card:#fffdf7; --ink:#1d2321; --muted:#5b625d; --line:#cfc6b1;
@@ -234,6 +234,22 @@ body.panel-open .legend{display:none}
 #sb .sbh{display:flex;gap:18px;align-items:center;margin-bottom:14px}
 #sb .sbimg{width:300px;border-radius:10px;border:2px solid var(--ink)}
 #sb.mob .sbh{flex-direction:column;align-items:stretch}#sb.mob .sbimg{width:100%}
+.lc{position:absolute;background:var(--card);border:3px solid var(--ink);border-radius:14px;padding:12px 14px 6px;box-shadow:var(--shadow);font-size:15px}
+.lc .lct{display:flex;align-items:center;gap:9px;font:700 18px "Bricolage Grotesque",Inter,sans-serif;margin-bottom:8px}
+.lc .lct img{width:30px;height:30px;image-rendering:pixelated}
+.lc p{margin:0 0 8px}.lc ul{margin:0 0 8px;padding-left:18px}.lc li{margin:2px 0}
+.lc .arw{margin:0 0 6px}.lc .arw svg{width:20px;height:24px}
+.lc .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}.lc figure{margin:0}.lc figcaption{font:600 13px/1.3 Inter;margin-top:4px}
+.node .count{display:none}
+#links g path{fill:none;stroke-width:2.5;opacity:.7}
+.bd .fc.mat{padding:14px 16px 16px}
+.bd .fc.mat .t{font:800 20px "Bricolage Grotesque",sans-serif;color:#ffcc33;margin-bottom:6px}
+.bd .mh{font:700 12px "IBM Plex Mono",monospace;color:#b9c0b8;text-transform:uppercase;letter-spacing:.06em;margin:12px 0 6px}
+.bd .inv{display:grid;grid-template-columns:repeat(6,46px);gap:4px}
+.bd .slot2{position:relative;width:46px;height:46px;background:#8b8b8b;border:3px solid;border-color:#373737 #fff #fff #373737;display:grid;place-items:center}
+.bd .slot2 img{width:32px;height:32px;image-rendering:pixelated;margin:0;border-radius:0}
+.bd .slot2 b{position:absolute;right:2px;bottom:-1px;font:400 16px/1 "Press Start 2P",monospace;font-size:11px;color:#fff;text-shadow:2px 2px 0 #3f3f3f}
+.bd .mnote{margin-top:14px;font:500 14px/1.4 Inter,sans-serif;color:#e8e8e8}.bd .mnote b{color:#ffcc33}
 </style>
 </head>
 <body>
@@ -245,7 +261,7 @@ body.panel-open .legend{display:none}
     <div><h1>Guia do Minerva</h1><small>farm de dinheiro</small></div>
   </div>
   <div class="tools">
-    <button class="btn" id="expand" type="button">Abrir tudo</button>
+    <button class="btn" id="expand" type="button">Mapa</button>
     <button class="btn" id="route" type="button">Shopping Center</button>
     <button class="btn primary" id="farmbtn" type="button">Farm de dinheiro</button>
   </div>
@@ -311,23 +327,7 @@ const MAP = {
    body:`<p>A farm faz <b>PP Up</b>. Cada um vende por <b>2.500</b> no Bank de qualquer loja. Um pack de 64 = <b>160 mil</b>.</p>`
     + shot('img/farm-montada.jpg','A farm montada: fornalha fazendo vidro, Campfire Pot, Brewing Stand com funil e a plantação do lado.')
     + `<div class="big"><div><b>2.500</b><small>cada PP Up</small></div><div><b>160 mil</b><small>pack de 64</small></div></div>`,
-   children:[
-    {id:'pp-itens', label:'Itens que precisa', meta:'leek, Vivichoke, garrafa', img:'leek',
-     body:flow([['img/leek.png','<b>Medicinal Leek</b>: nasce em rio, fácil de achar no começo.'],['img/vivi-seed.png','<b>Vivichoke Seed</b>: planta e cresce o Vivichoke.']])
-      + `<div class="tip"><b>Garrafa d'água:</b> fornalha recebendo areia faz vidro → vidro vira garrafa → enche de água.</div>`, link:['plant']},
-    {id:'pp-passo', label:'Passo a passo', meta:'4 telas, de cima pra baixo', img:'brew',
-     body:flow([
-      ['img/farm-02.png','<b>1. Campfire Pot:</b> garrafa d\'água + Medicinal Leek = Medicinal Brew.'],
-      ['img/farm-03.png','<b>2. Funil:</b> leva a Medicinal Brew pro Brewing Stand.'],
-      ['img/farm-04.png','<b>3. Brewing Stand:</b> Vivichoke no funil de cima. A Brew vira PP Up.'],
-      ['img/farm-05.png','<b>4. Funil de saída:</b> os PP Up saem prontos.']]), link:['pp-filtro']},
-    {id:'pp-filtro', label:'Truque do filtro', meta:'só PP Up no funil', img:'ppup',
-     body:`<p>No funil de saída, deixe <b>só PP Up dentro</b>.</p><p>Assim a Medicinal Brew não sai direto pro funil: só sai o item quando estiver <b>pronto</b>.</p>` + shot('img/farm-05.png','Funil de saída só com PP Up.')},
-    {id:'pp-rende', label:'Quanto rende', meta:'lucro por PP Up', ic:'gold_ingot',
-     body:`<div class="big"><div><b>~520</b><small>custo de 1 PP Up</small></div><div><b>~1.980</b><small>lucro de 1 PP Up</small></div><div><b>3 / 20s</b><small>por Brewing Stand</small></div><div><b>1 = 3</b><small>1 Vivichoke faz 3 PP Up</small></div></div>
-      <table><tbody><tr><td>Garrafa d'água</td><td class="n">20</td></tr><tr><td>Bone meal (~4)</td><td class="n">~480</td></tr><tr><td>Blaze powder (1 faz 60)</td><td class="n">~20</td></tr></tbody></table>
-      <p><b>Por hora:</b> <span class="soon">EM BREVE</span></p>`},
-   ]},
+   children:[]},
   {id:'plant', label:'Plantação', meta:'Leek e Vivichoke', color:C.plant, img:'vivi',
    body:shot('img/farm-07.jpg','Leek e Vivichoke plantados lado a lado.'),
    children:[
@@ -365,14 +365,13 @@ const MAP = {
    children:[
     {id:'xp', label:'XP com mel', meta:'mel do shopping → XP', ic:'honey_bottle', body:SOON('Farm de dinheiro → mel → itens de XP.')},
     {id:'gimmi', label:'Gimmighoul', meta:'Pasture Block', ic:'pasture_block', body:`<p><img src="img/ic/pasture_block.png" alt="Pasture Block" style="width:40px;height:40px;image-rendering:pixelated;vertical-align:middle"> <b>Pasture Block</b>: o bloco onde o Gimmighoul fica.</p>` + shot('img/gimmighoul.jpg','Gimmighoul no Pasture Block.') + SOON('Farm de Gimmighoul.')},
-    {id:'video', label:'Vídeo da farm', meta:'montando passo a passo', ic:'painting', body:`<video controls preload="none" poster="video/poster.jpg" playsinline style="width:100%;border-radius:10px;border:2px solid var(--ink)"><source src="video/farm-dinheiro.mp4" type="video/mp4"></video>`},
    ]},
   ]
 };
 const byId={}, parentOf={};
 (function index(n,p){byId[n.id]=n; if(p) parentOf[n.id]=p; (n.children||[]).forEach(c=>{c.color=c.color||n.color; index(c,n)})})(MAP,null);
 const branches=MAP.children;
-const SIDES={right:['pp','plant'], left:['setup','shop','soon']};
+const SIDES={right:['plant','soon'], left:['setup','shop']};
 const BX=330, LX=640, ROW=64, GAP=54;
 const pos={root:{x:0,y:0}};
 for(const [side,ids] of Object.entries(SIDES)){
@@ -383,6 +382,7 @@ for(const [side,ids] of Object.entries(SIDES)){
     b.children.forEach((c,j)=>{pos[c.id]={x:dir*LX,y:y+j*ROW+ROW/2}});
     pos[id]={x:dir*BX,y:(y+h/2)*0.55}; b.side=dir; y+=h+GAP;});
 }
+pos.pp={x:0,y:-190}; byId.pp.side=1;
 const ROOTSVG=`<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 16a14 14 0 0 1 28 0z" fill="#d6402f"/><circle cx="16" cy="16" r="14" fill="none" stroke="#1d2321" stroke-width="2.5"/><path d="M2 16h28" stroke="#1d2321" stroke-width="2.5"/><circle cx="16" cy="16" r="4.5" fill="#f3eee2" stroke="#1d2321" stroke-width="2.5"/></svg>`;
 const markOf=n=>n.id==='root'?ROOTSVG:(n.img?`<img src="${I[n.img]}" alt="">`:(n.ic?`<img src="img/ic/${n.ic}.png" alt="">`:(n.mark||'•')));
 const world=document.getElementById('world'), svg=document.getElementById('links');
@@ -434,7 +434,7 @@ function onNode(id){
 function focusNode(id,anim){const p=parentOf[id]; if(p&&p.id!=='root') setBranch(p.id,true); openPanel(id); panTo(id,anim); els[id].focus({preventScroll:true});}
 const stage=document.getElementById('stage');
 let tx=0,ty=0,k=1,moved=false;
-function apply(anim){world.style.transition=anim?'transform .5s cubic-bezier(.2,.8,.2,1)':'none'; world.style.transform=`translate(${tx}px,${ty}px) scale(${k})`; const u=document.getElementById('upfarm'); if(u) u.style.display=(ty-380*k)>innerHeight*0.45?'none':'';}
+function apply(anim){world.style.transition=anim?'transform .5s cubic-bezier(.2,.8,.2,1)':'none'; world.style.transform=`translate(${tx}px,${ty}px) scale(${k})`; const u=document.getElementById('upfarm'); if(u) u.style.display=(ty+(window.FDB||-380)*k)>innerHeight*0.45?'none':'';}
 function viewCenter(){const open=panel.classList.contains('open'); const pw=open&&innerWidth>760?(panel.offsetWidth+20):0; const sheet=open&&innerWidth<=760?innerHeight*.78:0; return {x:(innerWidth-pw)/2,y:(innerHeight-sheet)/2+(innerWidth<=760?(sheet?75:85):30)}}
 function panTo(id,anim){const c=viewCenter(),p=pos[id]; tx=c.x-p.x*k; ty=c.y-p.y*k; apply(anim&&!matchMedia('(prefers-reduced-motion:reduce)').matches);}
 function fit(anim){
@@ -460,8 +460,8 @@ stage.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){touches.set
 addEventListener('pointermove',e=>{if(touches.has(e.pointerId)){touches.set(e.pointerId,e); if(touches.size===2&&pinch0){const [a,b]=[...touches.values()]; const d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY); zoomAt((pinch0.k*d/pinch0.d)/k,(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2); moved=true;}}});
 addEventListener('pointerup',e=>{touches.delete(e.pointerId); if(touches.size<2) pinch0=null;});
 const expBtn=document.getElementById('expand');
-expBtn.onclick=()=>{const all=openSet.size<branches.length; branches.forEach(b=>setBranch(b.id,all)); expBtn.textContent=all?'Fechar tudo':'Abrir tudo'; fit(true);};
-document.getElementById('route').onclick=()=>{document.getElementById('pclose').click(); k=Math.min(1,(innerWidth-40)/(MOB?380:1950)); tx=innerWidth/2; ty=(MOB?175:90)-(MOB?420:440)*k; apply(true);};
+expBtn.onclick=()=>{document.getElementById('pclose').click(); fit(true);};
+document.getElementById('route').onclick=()=>{document.getElementById('pclose').click(); const W=sb.offsetWidth; k=Math.min(1,(innerWidth-40)/(W+40)); const x0=sb.offsetLeft, y0=sb.offsetTop; tx=20-x0*k+(innerWidth-40-W*k)/2; ty=(MOB?175:90)-y0*k; apply(true);};
 document.getElementById('farmbtn').onclick=()=>{document.getElementById('pclose').click(); showFD(true);};
 const q=document.getElementById('q')||document.createElement('input');
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
@@ -479,7 +479,7 @@ q.addEventListener('keydown',e=>{if(e.key==='Enter'){const f=document.querySelec
 const lista=document.getElementById('lista');
 lista.innerHTML='<h2>Todos os tópicos</h2>'+branches.map(b=>`<h3>${b.label}</h3><ul>`+b.children.map(c=>`<li><button type="button" data-go="${c.id}">${c.label}: ${c.meta}</button></li>`).join('')+'</ul>').join('');
 lista.addEventListener('click',e=>{const g=e.target.closest('[data-go]'); if(g) focusNode(g.dataset.go,true)});
-addEventListener('resize',()=>{if((innerWidth<=760)!==MOB){location.reload();return} if(typeof layoutFD==='function'){layoutFD(); layoutVB();} fit(false)});
+addEventListener('resize',()=>{if((innerWidth<=760)!==MOB){location.reload();return} if(typeof layoutFD==='function'){layoutCards(); layoutFD(); layoutVB(); layoutCards();} fit(false)});
 fit(false);
 document.querySelectorAll('.node.root .pill,.node.branch:not(.feature) .pill').forEach((n,i)=>{n.style.animation=`enter .5s ${i*.04}s cubic-bezier(.2,.8,.2,1) backwards`;});
 const start=location.hash.slice(1);
@@ -503,19 +503,16 @@ const FD=[
 ];
 
 const ic=(n,t)=>`<img class="mi" src="img/ic/${n}.png" alt="${t}" title="${t}">`, icm=(k,t)=>`<img class="mi" src="${I[k]}" alt="${t}" title="${t}">`;
-const MAT=`<div class="fc mat" data-n="mat"><div class="t">Materiais pra construir</div>
-<div class="shopnote">Quase tudo dá pra <b>comprar na vila do Shopping Center</b>, até o ${ic('blaze_rod','Blaze Rod')} blaze rod (2,5 mil no Wilderness Trader).</div>
-<table class="mt"><tbody>
-<tr><td>${ic('hopper','Funil')} Funil</td><td>4</td><td>5 ${ic('iron_ingot','Ferro')} + 1 ${ic('chest','Baú')}</td></tr>
-<tr><td>${ic('chest','Baú')} Baú</td><td>1</td><td>8 ${ic('oak_planks','Tábuas')}</td></tr>
-<tr><td>${ic('furnace','Fornalha')} Fornalha</td><td>1</td><td>8 ${ic('cobblestone','Pedregulho')}</td></tr>
-<tr><td>${ic('brewing_stand','Brewing Stand')} Brewing Stand</td><td>1</td><td>1 ${ic('blaze_rod','Blaze Rod')} + 3 ${ic('cobblestone','Pedregulho')}</td></tr>
-<tr><td>${icm('pot2','Campfire Pot')} Campfire Pot</td><td>1</td><td>5 ${ic('copper_ingot','Cobre')} + 1 ${ic('glass','Vidro')} + 2 ${icm('apr','Apricorn (qualquer cor)')}</td></tr>
-<tr><td>${ic('campfire','Fogueira')} Fogueira</td><td>1</td><td>3 ${ic('oak_log','Tronco')} + 3 ${ic('stick','Graveto')} + 1 ${ic('coal','Carvão')}</td></tr>
-</tbody></table>
-<div class="tot"><b>TOTAL</b><span>20 ${ic('iron_ingot','Ferro')}</span><span>13 ${ic('oak_log','Troncos')}</span><span>11 ${ic('cobblestone','Pedregulho')}</span><span>5 ${ic('copper_ingot','Cobre')}</span><span>1 ${ic('blaze_rod','Blaze Rod')}</span><span>1 ${ic('glass','Vidro')}</span><span>2 ${icm('apr','Apricorn')}</span><span>1 ${ic('coal','Carvão')}</span></div>
-<div class="tot"><b>FERRAMENTAS</b><span>${ic('crafting_table','Bancada')} bancada</span><span>${ic('iron_hoe','Enxada')} enxada</span><span>${ic('water_bucket','Balde d\'água')} balde d'água</span></div>
-<div class="tot"><b>GASTA ENQUANTO FUNCIONA</b><span>${ic('blaze_powder','Blaze Powder')} liga o Brewing Stand</span><span>${ic('sand','Areia')} 1 areia = 1 garrafa</span><span>${ic('coal','Carvão')} fornalha</span><span>${icm('leek','Medicinal Leek')} 1 por PP Up</span><span>${icm('vivi','Vivichoke')} 1 faz 3 PP Up</span><span>${ic('bone','Osso')} 1 = 3 bone meal (3 no ${icm('leek','Leek')}, 7 no ${icm('vivi','Vivichoke')})</span></div>
+const sl=(src,n,t)=>`<div class="slot2" title="${t}"><img src="${src}" alt="${t}">${n>1?`<b>${n}</b>`:''}</div>`;
+const S_=(n,c,t)=>sl(`img/ic/${n}.png`,c,t), SM=(k,c,t)=>sl(I[k],c,t);
+const MAT=`<div class="fc mat" data-n="mat"><div class="t">Materiais</div>
+<div class="mh">Blocos da farm</div>
+<div class="inv">${S_('hopper',4,'4 Funis')}${S_('chest',1,'Baú')}${S_('furnace',1,'Fornalha')}${S_('brewing_stand',1,'Brewing Stand')}${SM('pot2',1,'Campfire Pot')}${S_('campfire',1,'Fogueira')}</div>
+<div class="mh">Recursos pra craftar</div>
+<div class="inv">${S_('iron_ingot',20,'20 Ferro')}${S_('oak_log',13,'13 Troncos')}${S_('cobblestone',11,'11 Pedregulho')}${S_('copper_ingot',5,'5 Cobre')}${S_('blaze_rod',1,'Blaze Rod')}${S_('glass',1,'Vidro')}${SM('apr',2,'2 Apricorns')}${S_('coal',1,'Carvão')}</div>
+<div class="mh">Pra manter rodando</div>
+<div class="inv">${S_('sand',1,'Areia')}${S_('coal',1,'Carvão')}${S_('blaze_powder',1,'Blaze Powder (liga o Brewing Stand)')}${SM('leek',1,'Medicinal Leek')}${SM('vivi',1,'Vivichoke')}${S_('bone',1,'Osso (vira bone meal)')}</div>
+<div class="mnote">Tudo à venda na vila do <b>Shopping Center</b>, até o blaze rod.</div>
 </div>`;
 function annSVG(g){
   const M=56, MT=g.a.some(a=>a.s==='t')?M:8, MB=g.a.some(a=>a.s==='b')?M:8, H=g.h+MT+MB, FS=21;
@@ -555,14 +552,14 @@ function layoutFD(){
     if(A&&V){const x1=A.offsetLeft+A.offsetWidth, y1=A.offsetTop+A.offsetHeight/2, x2=V.offsetLeft, y2=Math.max(V.offsetTop+20,y1); d+=`<path d="M${x1},${y1} L${x2},${y2}" stroke="#b7861b" marker-end="url(#ah-venda)"/>`;}
     sv.innerHTML=sv.querySelector('defs').outerHTML+d;}
   fd.style.width=FW+'px'; fd.style.height=FH+'px';
-  fd.style.left=(-FW/2)+'px'; fd.style.top=(-FH-380)+'px';
+  window.FDB=(window.MAPTOP||-200)-150; fd.style.left=(-FW/2)+'px'; fd.style.top=(FDB-FH)+'px';
 }
 function showFD(anim){
   layoutFD();
   const top=MOB?170:80;
-  if(MOB){k=1; tx=innerWidth/2-0*k; ty=top-(-FH-380)*k+0; apply(anim); return;}
+  if(MOB){k=1; tx=innerWidth/2; ty=top-(FDB-FH)*k; apply(anim); return;}
   k=Math.min(1.1,(innerWidth-40)/FW,(innerHeight-top-20)/FH);
-  tx=innerWidth/2; ty=top+(innerHeight-top-20)/2-(-FH/2-380)*k; apply(anim);
+  tx=innerWidth/2; ty=top+(innerHeight-top-20)/2-(FDB-FH/2)*k; apply(anim);
 }
 fd.addEventListener('click',e=>{const i=e.target.closest('img'); if(i&&!moved){const z=document.getElementById('zoomimg'); z.querySelector('img').src=i.src; z.classList.add('on');}});
 
@@ -580,15 +577,54 @@ const SHOP=[
 const sb=document.createElement('div'); sb.id='sb'; sb.className='bd'+(MOB?' mob':'');
 sb.innerHTML=`<div class="sbh"><img src="img/shopping-fachada.jpg" alt="Fachada do Department Store" class="sbimg"><div><h3 class="sbt">O que comprar no Shopping Center</h3><p class="sbp">Todo shopping vende igual. Quase tudo pra montar a farm está aqui, até o blaze rod. Vale morar nessa vila.</p></div></div><div class="sbg">`+SHOP.map(c=>`<div class="fc gui" style="border-color:${c.c}"><div class="t" style="color:${c.c}">${c.t}</div>${c.p?`<p class="cp">${c.p}</p>`:''}${c.g.a.length?annSVG(c.g):`<img src="${c.g.src}" alt="${c.t}" loading="lazy">`}</div>`).join('')+`</div>`;
 world.appendChild(sb);
-function layoutSB(){const W=MOB?360:1900; sb.style.width=W+'px'; sb.style.left=(-W/2)+'px'; sb.style.top=(MOB?420:440)+'px';}
+function layoutSB(){const W=MOB?360:1900; sb.style.width=W+'px'; if(MOB){sb.style.left=(-W/2)+'px'; sb.style.top='1400px';} else {sb.style.left=(-1700-W)+'px'; sb.style.top='-500px';}}
 layoutSB();
 sb.addEventListener('click',e=>{const i=e.target.closest('img'); if(i&&!moved){const z=document.getElementById('zoomimg'); z.querySelector('img').src=i.src; z.classList.add('on');}});
 
 const vb=document.createElement('div'); vb.id='vb'; vb.className='bd'+(MOB?' mob':'');
 vb.innerHTML=`<h3 class="sbt">▶ Vídeo: montando a farm</h3><video controls preload="metadata" poster="video/poster.jpg" playsinline><source src="video/farm-dinheiro.mp4" type="video/mp4"></video>`;
 world.appendChild(vb); vb.querySelector('video').addEventListener('pointerdown',e=>e.stopPropagation());
-function layoutVB(){const W=MOB?360:1000; vb.style.width=W+'px'; vb.style.left=(-W/2)+'px'; const H=vb.offsetHeight||((W-40)*0.5625+90); vb.style.top=(-FH-380-H-40)+'px';}
-function startView(){layoutFD(); layoutVB(); branches.forEach(b=>setBranch(b.id,true)); expBtn.textContent='Fechar tudo'; if(MOB){showFD(false);return} layoutFD(); fit(false);}
+function layoutVB(){const W=MOB?360:1000; vb.style.width=W+'px'; vb.style.left=(-W/2)+'px'; const H=vb.offsetHeight||((W-40)*0.5625+90); vb.style.top=(FDB-FH-H-40)+'px';}
+
+/* ===== mapa com tudo aberto: cada tópico vira um cartão ===== */
+const CARDBODY={
+ 'sh-achar':`<div class="g2">${[['img/store-card.jpg','1. Store Card: Blue Apricorn, ferro e papel'],['img/kanto-table.png','2. Mesa de Cartografia de Kanto'],['img/mapa-craft.png','3. Mapa vazio + Store Card na mesa'],['img/mapa-vila.jpg','4. Mostra a vila com o Shopping']].map(([i,c])=>`<figure><div class="shot"><img src="${i}" alt="${c}" loading="lazy"></div><figcaption>${c}</figcaption></figure>`).join('')}</div>`,
+};
+const WIDE={'sh-achar':560};
+const cards={};
+branches.forEach(b=>b.children.forEach(c=>{
+  els[c.id].style.display='none'; if(paths[c.id]) paths[c.id].remove();
+  const d=document.createElement('div'); d.className='lc'; d.dataset.id=c.id; d.style.borderColor=b.color;
+  d.style.width=(WIDE[c.id]||340)+'px';
+  d.innerHTML=`<div class="lct">${markOf(c)}<span>${c.label}</span></div><div class="lcb">${CARDBODY[c.id]||c.body}</div>`;
+  world.appendChild(d); cards[c.id]=d;
+  d.addEventListener('click',e=>{const i=e.target.closest('img'); if(i&&!moved&&i.closest('.shot')){const z=document.getElementById('zoomimg'); z.querySelector('img').src=i.src; z.classList.add('on');}});
+}));
+const lcSvg=document.createElementNS('http://www.w3.org/2000/svg','g'); svg.appendChild(lcSvg);
+function layoutCards(){
+  const GX=40, CX=560;
+  for(const [side,ids] of Object.entries(SIDES)){
+    const dir=side==='right'?1:-1;
+    const groups=ids.map(id=>byId[id].children.map(c=>cards[c.id]));
+    const hs=groups.map(g=>g.reduce((t,el)=>t+el.offsetHeight,0)+GX*(g.length-1));
+    const total=hs.reduce((a,b)=>a+b,0)+90*(ids.length-1);
+    let y=-total/2;
+    ids.forEach((id,gi)=>{let yy=y; groups[gi].forEach(el=>{const w=el.offsetWidth; el.style.top=yy+'px'; el.style.left=(dir>0?CX:-CX-w)+'px'; yy+=el.offsetHeight+GX;});
+      pos[id]={x:dir*BX,y:y+hs[gi]/2}; els[id].style.top=pos[id].y+'px'; y+=hs[gi]+90;});
+  }
+  els.pp.style.left=pos.pp.x+'px'; els.pp.style.top=pos.pp.y+'px';
+  Object.entries(paths).forEach(([k,p])=>{if(parentOf[k]&&parentOf[k].id==='root') p.setAttribute('d',curve(pos.root,pos[k]))});
+  let d='';
+  branches.forEach(b=>b.children.forEach(c=>{const el=cards[c.id], a=pos[b.id]; const ex=b.side>0?el.offsetLeft:el.offsetLeft+el.offsetWidth, ey=el.offsetTop+28;
+    const sx=a.x+b.side*150, mx=(sx+ex)/2; d+=`<path d="M${sx},${a.y} C${mx},${a.y} ${mx},${ey} ${ex},${ey}" style="stroke:${b.color}"/>`;}));
+  d+=`<path d="M0,${pos.pp.y-30} L0,${window.FDB||-380}" style="stroke:var(--red);stroke-dasharray:8 8"/>`;
+  lcSvg.innerHTML=d;
+  window.MAPTOP=mapBox().y0;
+}
+onNode=function(id){ if(id==='pp'){document.getElementById('pclose').click(); showFD(true); return;} panTo(id,true); };
+function mapBox(){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9; Object.values(cards).forEach(el=>{x0=Math.min(x0,el.offsetLeft);x1=Math.max(x1,el.offsetLeft+el.offsetWidth);y0=Math.min(y0,el.offsetTop);y1=Math.max(y1,el.offsetTop+el.offsetHeight)}); y0=Math.min(y0,pos.pp.y-40); return {x0,x1,y0,y1};}
+fit=function(anim){const b=mapBox(), top=MOB?170:80; k=Math.max(.5,Math.min(1,(innerWidth-40)/(b.x1-b.x0+40))); tx=innerWidth/2-(b.x0+b.x1)/2*k; ty=top+(innerHeight-top)/2-(pos.pp.y+60)*k; apply(anim);};
+function startView(){layoutCards(); layoutFD(); layoutVB(); layoutCards(); if(MOB){showFD(false);return} fit(false);}
 setTimeout(startView,80);
 addEventListener('load',()=>{if(!panel.classList.contains('open')) startView()});
 document.getElementById('upfarm').onclick=()=>{document.getElementById('pclose').click(); showFD(true);};
