@@ -1,0 +1,36 @@
+- main [ref=f4e60]:
+  - generic [ref=f4e61]:
+    - link "← VOLTAR" [ref=f4e62] [cursor=pointer]:
+      - /url: "#"
+    - heading "Plantação" [level=1] [ref=f4e63]
+    - paragraph [ref=f4e64]: Os dois ingredientes da farm de dinheiro.
+    - generic [ref=f4e65]:
+      - generic [ref=f4e66]: "1"
+      - generic [ref=f4e67]:
+        - img "Vivichoke Seeds"
+        - paragraph [ref=f4e68]: Vivichoke Seed plantada na terra arada vira Vivichoke.
+    - generic [ref=f4e72]:
+      - generic [ref=f4e73]: "2"
+      - generic [ref=f4e74]:
+        - img "Medicinal Leek"
+        - paragraph [ref=f4e75]: Medicinal Leek.
+    - generic [ref=f4e79]:
+      - generic [ref=f4e80]: "3"
+      - generic [ref=f4e81]:
+        - img "Leek plantado na água"
+        - paragraph [ref=f4e82]: O Leek planta em cima de água parada.
+    - generic [ref=f4e86]:
+      - generic [ref=f4e87]: "4"
+      - generic [ref=f4e88]:
+        - img "Leek e Vivichoke plantados" [ref=f4e89]
+        - paragraph [ref=f4e90]: Os dois plantados lado a lado.
+    - generic [ref=f4e91]:
+      - heading "Bone meal pra crescer" [level=3] [ref=f4e92]
+      - generic [ref=f4e93]:
+        - generic [ref=f4e94]:
+          - generic [ref=f4e95]: "3"
+          - generic [ref=f4e96]: bone meal no Leek
+        - generic [ref=f4e97]:
+          - generic [ref=f4e98]: "7"
+          - generic [ref=f4e99]: bone meal no Vivichoke
+    - generic [ref=f4e100]: Não deixa plantar? Falta luz (precisa 8 ou mais, vê no F3) ou a água não é fonte.

@@ -3,547 +3,242 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mapa do Cobbleverse: farms, dinheiro e rotas</title>
-<meta name="description" content="Mapa mental pra competição de Cobbleverse: farm de PP Up, Relic Coins, apricorns, cura, EXP e a ordem do que construir.">
-<meta property="og:title" content="Mapa do Cobbleverse: farms, dinheiro e rotas">
-<meta property="og:description" content="Explore as farms e rotas do Cobbleverse clicando nos galhos do mapa.">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#f3eee2">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f3eee2' stroke='%231d2321' stroke-width='3'/%3E%3Cpath d='M2 16h28' stroke='%231d2321' stroke-width='3'/%3E%3Cpath d='M2 16a14 14 0 0 1 28 0z' fill='%23d6402f' stroke='%231d2321' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23f3eee2' stroke='%231d2321' stroke-width='3'/%3E%3C/svg%3E">
+<title>Guia Cobbleverse do Minerva</title>
+<meta name="description" content="Guia de Cobbleverse com prints: farm de dinheiro de PP Up, plantação, Shopping Center e mais.">
+<meta property="og:title" content="Guia Cobbleverse do Minerva">
+<meta property="og:image" content="img/farm-06.jpg">
+<meta name="theme-color" content="#1e2420">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --paper:#f3eee2; --paper-2:#ebe4d3; --card:#fffdf7; --ink:#1d2321; --muted:#5b625d; --line:#cfc6b1;
-  --red:#d6402f; --red-ink:#a92c1e; --teal:#1f7a6d; --gold:#b7861b; --blue:#2c5d8f; --green:#4c7a2a; --brown:#8a5a2b;
-  --shadow:0 1px 0 rgba(29,35,33,.08),0 8px 24px -12px rgba(29,35,33,.25);
-  --font-d:"Bricolage Grotesque",system-ui,sans-serif; --font:"Inter",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
-}
+:root{--bg:#1e2420;--bg2:#272e29;--panel:#c6c6c6;--dark:#373737;--ink:#1d1d1d;--txt:#f2f2ee;--muted:#b9c0b8;--gold:#ffcc33;--green:#55c26a;--red:#e2533f;--pix:"Press Start 2P",monospace;--sans:"Inter",system-ui,sans-serif}
 *{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--font);overflow:hidden;-webkit-font-smoothing:antialiased}
-.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:10px;z-index:50;text-decoration:none}
-.skip:focus{top:12px}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-header{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:16px;padding:14px 20px;background:linear-gradient(var(--paper) 70%,rgba(243,238,226,0))}
-.brand{display:flex;align-items:center;gap:10px;min-width:0}
-.brand svg{flex:none}
-.brand h1{font:800 clamp(18px,2.1vw,24px)/1.1 var(--font-d);margin:0;letter-spacing:-.01em;white-space:nowrap}
-.brand small{display:block;font:500 12px/1.3 var(--mono);color:var(--muted)}
-.tools{margin-left:auto;display:flex;gap:8px;align-items:center}
-.search{position:relative}
-.search input{font:500 15px var(--font);height:44px;width:min(240px,30vw);padding:0 14px 0 38px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
-.search input:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 3px rgba(44,93,143,.25)}
-.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);pointer-events:none}
-.btn{font:600 14px var(--font);height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s;white-space:nowrap}
-.btn:hover{transform:translateY(-1px);box-shadow:0 3px 0 var(--ink)}
-.btn:active{transform:translateY(1px);box-shadow:none}
-.btn.primary{background:var(--red);border-color:var(--red-ink);color:#fff}
-.btn.primary:hover{box-shadow:0 3px 0 var(--red-ink)}
-#stage{position:fixed;inset:0;cursor:grab;touch-action:none}
-#stage.dragging{cursor:grabbing}
-#world{position:absolute;left:0;top:0;transform-origin:0 0}
-#links{position:absolute;overflow:visible;left:0;top:0;pointer-events:none}
-#links path{fill:none;stroke:var(--line);stroke-width:2.5;stroke-linecap:round;transition:stroke .25s,opacity .3s}
-#links path.hot{stroke:var(--ink)}
-.grid-bg{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(circle at 1px 1px,rgba(29,35,33,.13) 1px,transparent 0);background-size:26px 26px}
-.node{position:absolute;text-align:left;transform:translate(-50%,-50%);border:none;font:inherit;color:inherit;cursor:pointer;background:none;padding:0}
-.node .pill{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--ink);border-radius:999px;padding:10px 16px 10px 10px;box-shadow:var(--shadow);transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s,background .2s,opacity .3s;white-space:nowrap}
-.node:hover .pill{transform:translateY(-2px);box-shadow:0 2px 0 var(--ink),0 12px 28px -14px rgba(29,35,33,.4)}
-.node:active .pill{transform:translateY(1px)}
-.node .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff;font:700 13px var(--mono)}
-.node .dot img{width:22px;height:22px;image-rendering:pixelated}
-.node .lbl{font:600 15px/1.2 var(--font)}
-.node .meta{display:block;font:500 11px/1.2 var(--mono);color:var(--muted);margin-top:2px}
-.node.branch .pill{padding:12px 20px 12px 12px}
-.node.branch .lbl{font:800 19px/1.1 var(--font-d)}
-.node.branch .dot{width:38px;height:38px}
-.node.feature .pill{background:#fff1ec;border-color:var(--red-ink);border-width:2.5px}
-.node.feature .dot{width:46px;height:46px}
-.node.feature .dot img{width:32px;height:32px}
-.node.root .pill{padding:16px 26px 16px 16px;background:var(--ink);color:var(--paper)}
-.node.root .lbl{font:800 26px/1.05 var(--font-d)}
-.node.root .meta{color:#c9c2b2}
-.node.root .dot{width:48px;height:48px;background:var(--paper)}
-.node.active .pill{background:#fff4d6;outline:3px solid var(--gold);outline-offset:2px}
-.node.dim .pill{opacity:.32}
-.node.hit .pill{outline:3px solid var(--red);outline-offset:2px}
-.node.leaf.side-r{transform:translate(0,-50%)}
-.node.leaf.side-l{transform:translate(-100%,-50%)}
-.node.leaf{opacity:0;pointer-events:none;transition:opacity .3s}
-.node.leaf.show{opacity:1;pointer-events:auto}
-.node .count{font:500 11px var(--mono);background:var(--paper-2);border-radius:999px;padding:2px 8px;color:var(--muted)}
-.node .star{font:700 11px var(--mono);color:var(--red-ink);background:#fbe3df;border-radius:999px;padding:2px 8px}
-aside{position:fixed;z-index:30;top:84px;right:20px;bottom:20px;width:min(440px,calc(100vw - 40px));background:var(--card);border:1.5px solid var(--ink);border-radius:20px;box-shadow:0 20px 50px -24px rgba(29,35,33,.5);display:flex;flex-direction:column;transform:translateX(calc(100% + 40px));transition:transform .35s cubic-bezier(.2,.8,.2,1),width .25s;visibility:hidden}
-aside.open{transform:none;visibility:visible}
-aside.wide{width:min(560px,calc(100vw - 40px))}
-.panel-head{padding:20px 22px 14px;border-bottom:1.5px dashed var(--line);display:flex;gap:12px;align-items:flex-start}
-.panel-head .dot{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 14px var(--mono);flex:none}
-.panel-head .dot img{width:28px;height:28px;image-rendering:pixelated}
-.panel-head h2{font:800 24px/1.1 var(--font-d);margin:2px 0 4px}
-.crumb{font:500 12px var(--mono);color:var(--muted)}
-.close{margin-left:auto;width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;transition:transform .15s,border-color .15s}
-.close:hover{border-color:var(--ink);transform:rotate(90deg)}
-.panel-body{padding:16px 22px 24px;overflow:auto;flex:1}
-.panel-body p{margin:0 0 12px}
-.panel-body h3{font:700 13px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 8px}
-.panel-body ul,.panel-body ol{margin:0 0 12px;padding-left:20px}
-.panel-body li{margin:4px 0}
-.panel-body code{font:500 13px var(--mono);background:var(--paper-2);padding:2px 6px;border-radius:6px;word-break:break-all}
-.panel-body table{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 12px}
-.panel-body th,.panel-body td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--paper-2)}
-.panel-body th{font:600 12px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-.panel-body td.n{font:500 14px var(--mono);text-align:right;white-space:nowrap}
-.tip{background:#eef5f3;border-left:4px solid var(--teal);padding:10px 12px;border-radius:8px;margin:12px 0;font-size:15px}
-.warn{background:#fbefe0;border-left:4px solid var(--gold);padding:10px 12px;border-radius:8px;margin:12px 0;font-size:15px}
-.go{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.go button{font:600 14px var(--font);min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;text-align:left;transition:transform .15s,border-color .15s}
-.go button:hover{border-color:var(--ink);transform:translateY(-2px)}
-.src{font-size:13px;color:var(--muted)}
-.src a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.5 var(--sans)}
+body{background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:32px 32px;min-height:100vh}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+img{max-width:100%;display:block;image-rendering:auto}
+.wrap{max-width:980px;margin:0 auto;padding:24px 18px 60px}
+.pix{font-family:var(--pix);letter-spacing:.02em}
 
-/* farm visual: telas do Minecraft */
-.gui{background:#c6c6c6;border:3px solid #fff;border-right-color:#555;border-bottom-color:#555;outline:2px solid #1d2321;border-radius:4px;padding:10px 12px 12px;margin:0 auto;max-width:420px}
-.gui-t{font:700 14px var(--mono);color:#3f3f3f;margin-bottom:8px;display:flex;align-items:center;gap:8px}
-.gui-t .tag{font:700 11px var(--mono);background:#3f3f3f;color:#fff;border-radius:4px;padding:1px 6px}
-.gui-b{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.gui-col{display:flex;flex-direction:column;align-items:center;gap:6px}
-.slots{display:flex;gap:4px}
-.slot{position:relative;width:48px;height:48px;background:#8b8b8b;border:2px solid #373737;border-right-color:#fff;border-bottom-color:#fff;display:grid;place-items:center;flex:none}
-.slot img{width:36px;height:36px;image-rendering:pixelated}
-.slot img.glass{filter:grayscale(1) brightness(1.9) contrast(.9);opacity:.85}
-.slot b{position:absolute;right:2px;bottom:0;font:700 15px var(--mono);color:#fff;text-shadow:2px 2px 0 #3f3f3f}
-.slot.out{width:56px;height:56px;outline:3px solid var(--gold)}
-.slot.empty{opacity:.55}
-.mini{font:700 12px var(--mono);color:#3f3f3f}
-.gui-arrow{font:800 26px var(--mono);color:#555}
-.gui-n{margin:10px 0 0!important;font:500 14px/1.4 var(--font);color:#2b2b2b}
-.flow-arrow{display:flex;align-items:center;gap:10px;margin:6px auto;max-width:420px;padding-left:18px}
-.flow-arrow svg{flex:none}
-.flow-arrow span{font:600 14px var(--font);color:var(--ink);background:#fff4d6;border:1px solid #e7cf8a;border-radius:8px;padding:6px 10px}
-.money{display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--paper);border-radius:14px;padding:14px 16px;margin:8px auto 0;max-width:420px}
-.money img{width:40px;height:40px;image-rendering:pixelated;background:#fff;border-radius:8px;padding:4px}
-.money b{font:800 22px var(--font-d);display:block}
-.money small{font:500 13px var(--mono);color:#c9c2b2}
-.upgrade{border:2px dashed var(--red);border-radius:14px;padding:12px;margin-top:14px;background:#fff7f4}
-.upgrade>.lbl{font:700 12px var(--mono);color:var(--red-ink);text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px;display:block}
+/* painel estilo Minecraft */
+.mc{background:var(--panel);color:var(--ink);border:4px solid;border-color:#fff #555 #555 #fff;box-shadow:0 0 0 3px #111;border-radius:2px}
+.slot{background:#8b8b8b;border:3px solid;border-color:#373737 #fff #fff #373737}
 
-.hint{position:fixed;left:20px;bottom:20px;z-index:15;font:500 13px var(--mono);color:var(--muted);background:rgba(255,253,247,.9);border:1px solid var(--line);border-radius:12px;padding:10px 14px;max-width:340px}
-.zoom{position:fixed;left:20px;bottom:100px;z-index:15;display:flex;flex-direction:column;gap:6px}
-.zoom button{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--ink);background:var(--card);font:700 20px var(--mono);cursor:pointer;transition:transform .15s}
-.zoom button:hover{transform:translateY(-2px)}
-.legend{position:fixed;right:20px;bottom:20px;z-index:15;display:flex;gap:12px;font:500 12px var(--mono);color:var(--muted);background:rgba(255,253,247,.9);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.legend span{display:flex;align-items:center;gap:6px}
-.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
-body.panel-open .legend{display:none}
+/* tela inicial: mapa */
+header.top{text-align:center;padding:10px 0 6px}
+header.top h1{font:400 clamp(16px,3.4vw,26px)/1.4 var(--pix);margin:0;color:var(--gold);text-shadow:3px 3px 0 #000}
+header.top p{margin:10px 0 0;color:var(--muted);font-size:15px}
+#map{position:relative;margin-top:22px}
+#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#lines path{stroke:#6e7a70;stroke-width:3;fill:none;stroke-dasharray:6 6}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;position:relative}
+.center{grid-column:2;grid-row:2;display:grid;place-items:center;text-align:center;padding:22px 14px}
+.center b{font:400 13px/1.7 var(--pix)}
+.center small{display:block;margin-top:8px;font:600 13px var(--sans);color:#3d3d3d}
+.tile{display:flex;flex-direction:column;text-decoration:none;cursor:pointer;transition:transform .15s}
+.tile:hover{transform:translateY(-3px)}
+.tile:active{transform:translateY(1px)}
+.tile .thumb{height:118px;overflow:hidden;border-bottom:3px solid #555;background:#3a3a3a;display:grid;place-items:center}
+.tile .thumb img{width:100%;height:100%;object-fit:cover}
+.tile .thumb .big{font:400 34px var(--pix);color:var(--gold);text-shadow:3px 3px 0 #000}
+.tile .body{padding:10px 12px 12px}
+.tile h2{font:400 11px/1.6 var(--pix);margin:0 0 6px}
+.tile p{margin:0;font-size:14px;color:#2f2f2f;line-height:1.35}
+.tile.hot{box-shadow:0 0 0 3px #111,0 0 0 7px var(--gold)}
+.tag{display:inline-block;font:400 8px/1 var(--pix);padding:5px 6px;margin-left:6px;vertical-align:middle;background:var(--dark);color:#fff}
+.tag.gold{background:var(--gold);color:#000}
+.tag.soon{background:#6b6b6b}
+
+/* tela de tópico */
+.topic[hidden]{display:none}
+.back{display:inline-flex;align-items:center;gap:8px;font:400 10px var(--pix);padding:12px 14px;min-height:44px;text-decoration:none;color:var(--ink)}
+.back:hover{filter:brightness(1.07)}
+.topic h1{font:400 clamp(15px,3vw,22px)/1.5 var(--pix);color:var(--gold);text-shadow:3px 3px 0 #000;margin:22px 0 6px}
+.topic .lead{color:var(--muted);margin:0 0 22px;font-size:16px}
+.step{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+.num{font:400 14px var(--pix);width:44px;height:44px;display:grid;place-items:center;background:var(--gold);color:#000;box-shadow:0 0 0 3px #111}
+.card{padding:10px}
+.card img{cursor:zoom-in;margin:0 auto}
+.cap{margin:10px 4px 2px;font-weight:600;font-size:16px;color:var(--ink)}
+.cap b{color:#7a1d10}
+.arrow{display:flex;justify-content:center;padding:8px 0 8px 58px}
+.arrow svg{filter:drop-shadow(3px 3px 0 #000)}
+.box{padding:14px 16px;margin-top:18px}
+.box h3{font:400 11px/1.6 var(--pix);margin:0 0 10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.stat{padding:10px 12px}
+.stat .v{font:400 14px/1.4 var(--pix);color:#0f5a1e}
+.stat .k{font-size:14px;color:#2b2b2b;margin-top:6px}
+.cost{width:100%;border-collapse:collapse;font-size:15px}
+.cost td{padding:7px 4px;border-bottom:2px solid #a9a9a9}
+.cost td:last-child{text-align:right;font-weight:700}
+.cost tr.total td{border-bottom:0;color:#0f5a1e;font-size:16px}
+.soon-box{padding:22px;text-align:center}
+.soon-box b{font:400 12px var(--pix)}
+.alert{padding:12px 14px;margin-top:18px;background:#3a2a1a;border:3px solid var(--gold);color:#ffe9b0;font-weight:600}
+.buy{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.buy span{background:#8b8b8b;color:#fff;padding:6px 9px;font-weight:700;font-size:14px;border:2px solid;border-color:#373737 #ddd #ddd #373737;text-shadow:1px 1px 0 #333}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* zoom */
+#zoom{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;place-items:center;z-index:50;padding:14px;cursor:zoom-out}
+#zoom.on{display:grid}
+#zoom img{max-height:92vh;width:auto;box-shadow:0 0 0 4px #fff}
+
 @media (max-width:760px){
-  header{flex-wrap:wrap;padding:12px 14px;gap:10px}
-  .tools{width:100%;margin:0;flex-wrap:wrap}
-  .search{flex:1 1 100%}.search input{width:100%}
-  .tools .btn{flex:1 1 0;padding:0 8px;font-size:13px}
-  .brand h1{font-size:18px}
-  aside,aside.wide{top:auto;left:0;right:0;bottom:0;width:100%;height:78vh;border-radius:20px 20px 0 0;transform:translateY(105%)}
-  aside.open{transform:none}
-  .hint,.legend{display:none}
-  .zoom{bottom:16px;left:14px}
-  .slot{width:42px;height:42px}.slot img{width:30px;height:30px}
+  .grid{grid-template-columns:1fr 1fr;gap:14px}
+  .center{grid-column:1 / -1;grid-row:auto;order:-2;padding:14px}
+  .tile.hot{grid-column:1 / -1;order:-1}
+  .tile:last-child{grid-column:1 / -1}
+  .tile:last-child .thumb{height:64px}
+  .tile.hot .thumb{height:130px}
+  #lines{display:none}
+  .tile .thumb{height:92px}
+  .tile p{font-size:13px}
+  .step{grid-template-columns:1fr}
+  .num{width:38px;height:38px;font-size:12px}
+  .arrow{padding-left:0}
+  .pair{grid-template-columns:1fr}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(214,64,47,.45)}50%{box-shadow:0 0 0 10px rgba(214,64,47,0)}}
-.node.feature .pill{animation:pulse 2.6s ease-in-out 3}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-/* PP Up: prints reais; estilos restritos ao painel da farm. */
-aside.pp-panel{width:min(820px,calc(100vw - 40px));background:#c6c6c6;border:3px solid #fff;border-right-color:#555;border-bottom-color:#555;border-radius:0;box-shadow:0 0 0 2px #222}
-.pp-panel .panel-head{border-bottom:2px solid #777;padding:14px 16px;background:#b4b4b4}
-.pp-panel .panel-head h2{font:700 22px/1.2 ui-monospace,monospace}
-.pp-panel .close{border-radius:0;border:2px outset #eee;background:#c6c6c6}
-.pp-panel .panel-body{padding:16px;color:#222;overscroll-behavior:contain}
-.pp-guide{font:16px/1.45 system-ui,sans-serif}
-.pp-step{margin:0;display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:14px;align-items:center}
-.pp-step a{display:block;min-width:0;border:2px solid #444;background:#222;line-height:0}
-.pp-step img{display:block;width:100%;height:auto}
-.pp-step figcaption{min-width:0}
-.pp-step figcaption strong{display:block;margin-bottom:6px;font:700 15px/1.35 ui-monospace,monospace}
-.pp-step figcaption span{display:block}
-.pp-down{font:700 32px/1 ui-monospace,monospace;text-align:center;color:#3d542f;margin:10px 184px 10px 0}
-.pp-numbers{margin-top:22px;border:2px inset #eee;background:#dedede;padding:12px}
-.pp-numbers .pp-sale,.pp-numbers .pp-profit{margin:0}
-.pp-sale>b,.pp-profit>b{display:block;font:700 19px/1.4 ui-monospace,monospace}
-.pp-sale>span,.pp-profit>span{display:block;margin-top:3px}
-.pp-numbers dl{margin:12px 0}
-.pp-numbers dl>div{padding:9px 0;border-top:1px solid #aaa}
-.pp-numbers dt{font-size:13px;color:#494949}
-.pp-numbers dd{margin:2px 0 0}
-.pp-profit{border-top:2px solid #7c9765;padding-top:12px;color:#24451d}
-@media(max-width:760px){
-aside.pp-panel{left:0;right:0;bottom:0;top:auto;width:100%;height:78vh;height:78dvh}
-.pp-panel .panel-body{padding:12px}
-.pp-step{grid-template-columns:minmax(0,1fr);gap:8px}
-.pp-step figcaption{padding:0 2px}
-.pp-step figcaption strong{margin-bottom:3px}
-.pp-down{margin:12px 0}
-}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<a class="skip" href="#lista">Pular pra versão em lista</a>
-<div class="grid-bg" aria-hidden="true"></div>
-<header>
-  <div class="brand">
-    <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#f3eee2" stroke="#1d2321" stroke-width="2.5"/><path d="M2 16a14 14 0 0 1 28 0z" fill="#d6402f" stroke="#1d2321" stroke-width="2.5"/><circle cx="16" cy="16" r="4.5" fill="#f3eee2" stroke="#1d2321" stroke-width="2.5"/></svg>
-    <div><h1>Mapa do Cobbleverse</h1><small>farms, dinheiro e rotas pra competição</small></div>
+
+<div id="home" class="wrap">
+  <header class="top">
+    <h1>GUIA COBBLEVERSE</h1>
+    <p>Clica num quadrado pra abrir o passo a passo.</p>
+  </header>
+  <div id="map">
+    <svg id="lines" aria-hidden="true"></svg>
+    <div class="grid" id="grid"></div>
   </div>
-  <div class="tools">
-    <label class="search"><span class="sr">Buscar no mapa</span>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5b625d" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-      <input id="q" type="search" placeholder="Buscar: pp up, gimmighoul, mint…" autocomplete="off">
-    </label>
-    <button class="btn" id="expand" type="button">Abrir tudo</button>
-    <button class="btn" id="route" type="button">Rota sugerida</button>
-    <button class="btn primary" id="farmbtn" type="button">Farm de dinheiro</button>
-  </div>
-</header>
-<main id="stage" aria-label="Mapa mental interativo. Arraste pra mover, role pra dar zoom.">
-  <div id="world"><svg id="links" aria-hidden="true"></svg></div>
-</main>
-<div class="zoom" aria-label="Zoom">
-  <button type="button" id="zin" aria-label="Aproximar">+</button>
-  <button type="button" id="zout" aria-label="Afastar">−</button>
-  <button type="button" id="zfit" aria-label="Centralizar mapa" style="font-size:14px">◎</button>
 </div>
-<p class="hint">Comece pela <b>Farm de dinheiro</b>. Clique num galho pra abrir os tópicos; arraste pra mover.</p>
-<div class="legend" aria-hidden="true">
-  <span><i style="background:var(--red)"></i>farm de dinheiro</span>
-  <span><i style="background:var(--ink)"></i>antes de jogar</span>
-  <span><i style="background:var(--gold)"></i>dinheiro</span>
-  <span><i style="background:var(--green)"></i>farms</span>
-  <span><i style="background:var(--blue)"></i>EXP</span>
-  <span><i style="background:var(--teal)"></i>base</span>
-  <span><i style="background:var(--brown)"></i>rota</span>
-</div>
-<aside id="panel" aria-live="polite" aria-labelledby="ptitle">
-  <div class="panel-head">
-    <div class="dot" id="pdot"></div>
-    <div><div class="crumb" id="pcrumb"></div><h2 id="ptitle"></h2></div>
-    <button class="close" id="pclose" type="button" aria-label="Fechar painel"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1d2321" stroke-width="2.5" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  </div>
-  <div class="panel-body" id="pbody"></div>
-</aside>
-<section id="lista" class="sr" tabindex="-1" aria-label="Todos os tópicos em lista"></section>
+
+<main id="topics"></main>
+
+<div id="zoom" role="dialog" aria-label="Imagem ampliada"><img alt=""></div>
+
 <script>
-const P='data:image/png;base64,';
-const I={
- leek:P+'iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAP1BMVEUAAAAWTytVTUSPgnZOXjZyMEddJjnIuKuEP1efXnWRS2Pn3tNtglGtwpLU37bu7u6iznyEvWxZo1I4hz0ZYzUphIUiAAAAAXRSTlMAQObYZgAAAF5JREFUeNqNTdUBAzEUOo8bsP+qdXv9unjQ6czQbTzO+fVnH5SIz38AoMb8NoDzjCF8AN5eM4dm6YnMj4P9Lp2+Y0aTLd9qyX9IiLtF9uAtcviYFos4Z4FlvU2L3OYVxg4EL2gIxCoAAAAASUVORK5CYII=',
- brew:P+'iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAALVBMVEUAAABcjsEaUUchd2kqmIUtu6GKrM8jgG4gcmMkg3LTbEioRiSWNhXT5PayzutaOtDDAAAAAXRSTlMAQObYZgAAAGBJREFUeNpiwAEAVcyFAcAgDERRkjtc9t+2ilb5D0kp5bMf2KTmt4tMaLU8V3thSq1HG+Oe35RqQAL6ib6iWUTF6lwB2ywdIeMI8O0ToqPXAaJgcB4THgnefT1FdPak3jeOlgKXApAtcAAAAABJRU5ErkJggg==',
- vivi:P+'iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAALVBMVEUAAABNdRvA0ViixzR0nCZ9dSmcmTff62CxsUHHyk+b2ed5zN9ipcZJhaUxW4daZOTmAAAAAXRSTlMAQObYZgAAAHJJREFUeNp1yTFyoEAUxFDpU1RBwv3PSbIRo/Xk9svUzV+UDQ4Q8GBzD7o7BhRE5zsE+nQljuqwqlY+/fPIML/u/dxkbtyLoVDPMyMYpmt1fp2ta8m8Qz9Ne5mdDFcCXQrCE4Upvgg8VKK8IOwJYOcv/gMGQDpeuH6z9QAAAABJRU5ErkJggg==',
- ppup:P+'iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAMFBMVEUAAADf79+/17/3v2+nv6fTlMy3jyc9oqCzYKiPVzd4QnJNWE1dQjJQNUw3PjdFMCTW2HGpAAAAAXRSTlMAQObYZgAAAF5JREFUeNpjQAJcq1YtADNWhIZ2gRlLQ0NjwYwboaG9YMavjo77YMbJVavmg2juaWYzMx+AGG7GaSlghpN4oQqEUSgOZZSXo4rwTCov1/wAZPCfTE6bA2Iw/AcCBgYAnoMjuo+g+TsAAAAASUVORK5CYII=',
- ppmax:P+'iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAMFBMVEUAAAA8WycrQxq84oZNgxp3rEuxa7fy3eDcvcHEpalGOzxiTQn06nXWqy9gUFKCaAkMX1qMAAAAAXRSTlMAQObYZgAAAFtJREFUeNp1zcUBACEMRFFkcOu/2lVc/i0PCdmXvro5+KeQGvgvV8H9NxqwFJ4cq0CRnlAhQnABCNgCRnAuhDANtHrSA0g5gnzS5ycU/426l1EILgToB5/8ffMNdT8EUeod/JMAAAAASUVORK5CYII=',
- root:P+'iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAGFBMVEUAAABuQgDQoFjgyIDAm0+IWBC2gzdKLQCiOtCPAAAAAXRSTlMAQObYZgAAAFJJREFUeNqVTIMBADEM7CHN/hO/7S+CU/lzAOx3itjvEnMDRDB2gBgLAKAvZM1NHKx1t43OMzl6qsPkRWCiB5aEfkrWOjlyzGaHZRmRzL727/K0mdABirUsYssAAAAASUVORK5CYII=',
- pot:P+'iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAPFBMVEUAAABoEQ+CGxqeKSe5NjTKPzfqVUX/dFm1Lit/WzygdU3Ajl1sbGx2dnZhYWF0r8Wz4+rs+PjP7PFEfpNk00rUAAAAAXRSTlMAQObYZgAAAH5JREFUeNptzAkKAjEMheGXvY463e5/V0OogOAHheSnLYB+4OhjrPdrrtG/OzDvewFjV9g58hrMPCtkGWvNmWc3ZgI49nE9Wzhl0HY9ytU0MphHO8KNQCIeycPdRAggFsvZVKU+BYlJ4iRcQUV/bmQxdTVRFkIhrr0eHFTw1wf1mQWQ4n99WAAAAABJRU5ErkJggg=='
-};
-const slot=(k,n,alt,cls='')=>`<span class="slot ${cls}" title="${alt}"><img src="${I[k==='glass'?'brew':k]}" alt="${alt}" class="${k==='glass'?'glass':''}">${n?`<b>${n}</b>`:''}</span>`;
-const gui=(title,tag,inner,note)=>`<div class="gui"><div class="gui-t">${title}${tag?`<span class="tag">${tag}</span>`:''}</div><div class="gui-b">${inner}</div>${note?`<p class="gui-n">${note}</p>`:''}</div>`;
-const down=t=>`<div class="flow-arrow"><svg width="28" height="36" viewBox="0 0 28 36" aria-hidden="true"><path d="M14 2v26M5 20l9 10 9-10" fill="none" stroke="#1d2321" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${t}</span></div>`;
-const money=(k,big,small)=>`<div class="money"><img src="${I[k]}" alt=""><div><b>${big}</b><small>${small}</small></div></div>`;
+const ARROW='<div class="arrow" aria-hidden="true"><svg width="40" height="44" viewBox="0 0 10 11" shape-rendering="crispEdges"><path fill="#ffcc33" d="M4 0h2v6h2v1H7v1H6v1H4V8H3V7H2V6h2z"/></svg></div>';
+const step=(n,img,cap,alt)=>`<div class="step"><div class="num">${n}</div><div class="mc card"><img src="${img}" alt="${alt||''}" loading="lazy"><p class="cap">${cap}</p></div></div>`;
+const flow=list=>list.map((s,i)=>step(i+1,...s)).join(ARROW);
 
-const S = {
-  cobbletoolkit:['Cobbletoolkit — Cobbleverse Farming Guide','https://cobbletoolkit.pages.dev/guides/cobbleverse/farming'],
-  lumy:['Lumyverse — Making Money in Cobbleverse','https://www.lumyverse.com/cobbleverse/making-money-in-cobbleverse'],
-  pocket:['Pocketcraft — Top 10 farms (Cobblemon 1.7)','https://pocketcraft.net/tutorials/top-10-farms'],
-  relicwiki:['Cobblemon Wiki — Relic Coin','https://wiki.cobblemon.com/index.php/Relic_Coin'],
-  relicdrops:['Pocketcraft — quem dropa Relic Coin','https://pocketcraft.net/item-drops/relic-coin'],
-  apricorn:['CommonSenseGamer — farm de apricorn','https://commonsensegamer.com/cobblemon-how-to-farm-more-apricorns/'],
-  expcandy:['Cobblemon.gg Wiki — Exp. Candy','https://wiki.cobblemon.gg/items/exp-candy'],
-  keys:['Lumyverse — mapas e chaves de estruturas','https://www.lumyverse.com/en/?p=3492'],
-  ppup:['Cobblemon Wiki — PP Up','https://wiki.cobblemon.com/index.php/PP_Up'],
-  bigroot:['Cobblemon Wiki — Big Root','https://wiki.cobblemon.com/index.php?title=Big_Root'],
-};
-const src=(...k)=>`<p class="src">Fontes: ${k.map(x=>`<a href="${S[x][1]}" target="_blank" rel="noopener">${S[x][0]}</a>`).join(' · ')}</p>`;
-const C={money:'var(--gold)',farm:'var(--green)',exp:'var(--blue)',base:'var(--teal)',route:'var(--brown)',pp:'var(--red)'};
+const TOPICS=[
+ {id:'texturas', title:'Antes de jogar', short:'Textura obrigatória', icon:'!',
+  html:`<p class="lead">Faz isso antes de entrar no servidor.</p>
+  <div class="mc box"><h3>1. Ativar as texturas</h3><p>Opções → Pacotes de Recursos → passa os packs pra coluna da <b>direita</b>.</p></div>
+  <div class="alert">OBRIGATÓRIO: o pack <b>E19 – Minimap Icons</b>. Ele mostra os Pokémon no minimapa.</div>
+  <div class="mc box"><h3>Sumiu textura ou Pokémon?</h3><p>Na tela de packs, segura <b>T</b> por 2 segundos.</p></div>`},
 
-const FARM = "<div class=\"pp-guide\"><figure class=\"pp-step\"><a href=\"prints/farm-06-visao-geral-com-plantacao.png\" target=\"_blank\" rel=\"noopener\" aria-label=\"Ampliar print: Visão geral\"><img src=\"prints/farm-06-visao-geral-com-plantacao.png\" alt=\"Visão geral: Farm montada, com a plantação ao lado.\" decoding=\"async\"></a><figcaption><strong>1. Visão geral</strong><span>Farm montada, com a plantação ao lado.</span></figcaption></figure><div class=\"pp-down\" aria-hidden=\"true\">↓</div><figure class=\"pp-step\"><a href=\"prints/farm-07-leek-e-vivichoke-plantados.png\" target=\"_blank\" rel=\"noopener\" aria-label=\"Ampliar print: Plantação\"><img src=\"prints/farm-07-leek-e-vivichoke-plantados.png\" alt=\"Plantação: Leek na água + Vivichoke na terra arada.\" loading=\"lazy\" decoding=\"async\"></a><figcaption><strong>2. Plantação</strong><span><b>Leek na água</b> + <b>Vivichoke na terra arada</b>.</span></figcaption></figure><div class=\"pp-down\" aria-hidden=\"true\">↓</div><figure class=\"pp-step\"><a href=\"prints/farm-02-campfire-pot.png\" target=\"_blank\" rel=\"noopener\" aria-label=\"Ampliar print: Campfire Pot\"><img src=\"prints/farm-02-campfire-pot.png\" alt=\"Campfire Pot: Garrafa de vidro + Medicinal Leek = Medicinal Brew.\" loading=\"lazy\" decoding=\"async\"></a><figcaption><strong>3. Campfire Pot</strong><span>Garrafa de vidro + Medicinal Leek = <b>Medicinal Brew</b>.</span></figcaption></figure><div class=\"pp-down\" aria-hidden=\"true\">↓</div><figure class=\"pp-step\"><a href=\"prints/farm-03-funil-medicinal-brew.png\" target=\"_blank\" rel=\"noopener\" aria-label=\"Ampliar print: Funil embaixo do pote\"><img src=\"prints/farm-03-funil-medicinal-brew.png\" alt=\"Funil embaixo do pote: O funil puxa a Medicinal Brew.\" loading=\"lazy\" decoding=\"async\"></a><figcaption><strong>4. Funil embaixo do pote</strong><span>O funil puxa a <b>Medicinal Brew</b>.</span></figcaption></figure><div class=\"pp-down\" aria-hidden=\"true\">↓</div><figure class=\"pp-step\"><a href=\"prints/farm-04-brewing-stand.png\" target=\"_blank\" rel=\"noopener\" aria-label=\"Ampliar print: Brewing Stand\"><img src=\"prints/farm-04-brewing-stand.png\" alt=\"Brewing Stand: Vivichoke em cima transforma a Brew em PP Up.\" loading=\"lazy\" decoding=\"async\"></a><figcaption><strong>5. Brewing Stand</strong><span><b>Vivichoke em cima</b> transforma a Brew em <b>PP Up</b>.</span></figcaption></figure><div class=\"pp-down\" aria-hidden=\"true\">↓</div><figure class=\"pp-step\"><a href=\"prints/farm-05-funil-pp-up.png\" target=\"_blank\" rel=\"noopener\" aria-label=\"Ampliar print: Funil de saída\"><img src=\"prints/farm-05-funil-pp-up.png\" alt=\"Funil de saída: Os PP Up prontos ficam no funil de saída.\" loading=\"lazy\" decoding=\"async\"></a><figcaption><strong>6. Funil de saída</strong><span>Os <b>PP Up prontos</b> ficam no funil de saída.</span></figcaption></figure>\n<div class=\"pp-numbers\">\n<p class=\"pp-sale\"><b>2.500 por PP Up</b><span>Venda no Bank de qualquer loja.</span></p>\n<dl>\n<div><dt>Bone meal pra crescer</dt><dd>Leek: <b>3</b> · Vivichoke: <b>7</b></dd></div>\n<div><dt>Rendimento</dt><dd>1 Vivichoke = <b>3 PP Up</b><br>Leek: <b>~2,7 por colheita</b> (1 volta pra replantar)</dd></div>\n<div><dt>Gasto por PP Up</dt><dd><b>~4,1 bone meal</b> (~1,4 osso)<br>Osso na loja: <b>350</b></dd></div>\n<div><dt>Lucro por PP Up</dt><dd><b>~2.000</b></dd></div>\n</dl>\n<p class=\"pp-profit\"><b>1 stack de osso → ~95 mil de lucro</b><span>64 ossos = 22.400 → ~47 PP Up</span></p>\n</div></div>";
+ {id:'farm', title:'Farm de dinheiro', short:'PP Up · o mais importante', img:'img/farm-04.png', hot:true,
+  html:`<p class="lead">A farm de dinheiro paga tudo: XP, pokébolas e as compras do Shopping Center. Monta ela primeiro.</p>
+  ${flow([
+   ['img/farm-06.jpg','Visão geral: a farm e a plantação do lado.','Farm de PP Up vista de fora'],
+   ['img/farm-01.jpg','A farm montada: <b>Campfire Pot</b> em cima, <b>Brewing Stand</b> embaixo.','Farm montada'],
+   ['img/farm-02.png','<b>Campfire Pot:</b> water bottle (ou garrafa de vidro) + <b>Medicinal Leek</b> = Medicinal Brew.','Tela do Campfire Pot'],
+   ['img/farm-03.png','<b>Funil</b> embaixo do pote puxa a Medicinal Brew.','Funil com Medicinal Brew'],
+   ['img/farm-04.png','<b>Brewing Stand:</b> <b>Vivichoke</b> em cima. A Brew vira <b>PP Up</b>.','Tela do Brewing Stand'],
+   ['img/farm-05.png','<b>Funil de saída</b> junta os PP Up. Vende no <b>Bank</b> de qualquer loja.','Funil com PP Up']
+  ])}
+  <div class="mc box"><h3>Quanto rende</h3><div class="stats">
+   <div class="mc stat"><div class="v">2.500</div><div class="k">cada PP Up no Bank</div></div>
+   <div class="mc stat"><div class="v">~1.980</div><div class="k">de lucro por PP Up</div></div>
+   <div class="mc stat"><div class="v">3 / 20s</div><div class="k">PP Up por Brewing Stand</div></div>
+   <div class="mc stat"><div class="v">1 = 3</div><div class="k">1 Vivichoke faz 3 PP Up</div></div>
+  </div></div>
+  <div class="mc box"><h3>Custo de 1 PP Up</h3><table class="cost"><tbody>
+   <tr><td>Water bottle</td><td>20</td></tr>
+   <tr><td>Bone meal (~4,1)</td><td>~480</td></tr>
+   <tr><td>Blaze powder (1 faz 60)</td><td>~20</td></tr>
+   <tr class="total"><td>Total</td><td>~520</td></tr></tbody></table></div>
+  <div class="mc box soon-box"><b>RENDIMENTO POR HORA</b><span class="tag soon">EM BREVE</span></div>`},
 
-const MAP = {
-  id:'root', label:'Cobbleverse', meta:'guia da competição', color:'var(--ink)',
-  body:`<p>Este mapa junta o que vale construir e fazer numa competição de Cobbleverse. Cada galho é uma área; clique pra abrir os tópicos.</p>
-  <div class="tip"><b>Resumo:</b> ative o E19 Minimap Icons, monte a <b>farm de PP Up</b> e pegue um Gimmighoul pro Pasture Block.</div>
-  <h3>Como testar no superflat</h3>
-  <ol><li>Crie o mundo no criativo e monte a farm.</li><li>Troque pra sobrevivência com <code>/gamemode survival</code>.</li><li>Deixe rodando uns 20 minutos e conte o que saiu.</li></ol>
-  <div class="warn">Preços do banco conferidos no Cobbleverse 1.8.1. O dono do servidor pode mudar tudo no <code>config/cobbledollars/bank.json</code>.</div>`,
-  children:[
-  {id:'pp', label:'Farm de dinheiro', meta:'PP Up · a farm do Luís', color:C.pp, img:'ppup', feature:true, wide:true,
-   body:FARM,
-   children:[
-    {id:'pp-in', label:'De onde vem cada item', meta:'leek, garrafa, Vivichoke', img:'vivi',
-     body:`<table><thead><tr><th>Item</th><th>Por PP Up</th><th>Como conseguir</th></tr></thead><tbody>
-     <tr><td>Medicinal Leek</td><td>1</td><td>Farm em cima da água</td></tr>
-     <tr><td>Garrafa de vidro</td><td>1</td><td>Areia → fornalha → vidro → 3 garrafas</td></tr>
-     <tr><td>Vivichoke</td><td>1 a cada 3</td><td>Sementes por troca com aldeão; plante perto da base</td></tr>
-     <tr><td>Blaze powder</td><td>1 a cada 60</td><td>Blaze no Nether</td></tr>
-     <tr><td>Energy Root (upgrade)</td><td>1 a cada 3</td><td>Farm de Big Root no escuro</td></tr></tbody></table>`, link:['leek','energyroot']},
-    {id:'pp-auto', label:'Deixar mais rápida', meta:'combustível e mais stands', img:'brew',
-     body:`<ul><li><b>Combustível automático:</b> funil do lado do Brewing Stand com blaze powder. 1 blaze dura 60 poções.</li><li><b>Mais Brewing Stands:</b> o Brewing Stand faz 3 poções a cada 20 segundos e é o gargalo. Um pote alimenta 2 ou 3 stands em paralelo.</li><li><b>Upgrade PP Max:</b> segundo Brewing Stand com Energy Root embaixo do funil de saída (+1.000 por poção).</li></ul>
-     <div class="warn">HP Up, Protein e as outras vitaminas também saem do PP Up, mas vendem pelo mesmo 2.500. Não compensa.</div>`, link:['pp','energyroot']},
-    {id:'pp-sell', label:'Onde vender', meta:'Bank de qualquer loja', img:'ppmax',
-     body:`<p>Abra qualquer CobbleMerchant (inclusive os do Shopping Center) e escolha <b>Bank</b>.</p><table><tbody><tr><td>PP Up</td><td class="n">2.500</td></tr><tr><td>PP Max</td><td class="n">3.500</td></tr></tbody></table>`, link:['bank','spend']},
-   ]},
-  {id:'setup', label:'Antes de jogar', meta:'texturas obrigatórias', color:'var(--ink)', mark:'!',
-   body:`<p>Depois de baixar o modpack, ative os resource packs antes de entrar no servidor. O mais importante é o <b>E19 Minimap Icons</b>.</p>
-   <h3>Como ativar</h3>
-   <ol><li>No menu do jogo: <b>Opções → Pacotes de Recursos</b>.</li><li>Passe os packs da lista da esquerda pra da direita (ativos).</li><li>Clique em <b>Done</b> e espere recarregar.</li></ol>
-   <div class="tip">Pokémon ou texturas sumiram? Segure <b>T</b> por 2 segundos na tela de packs que o Cobbleverse arruma sozinho.</div>`,
-   children:[
-    {id:'e19', label:'E19 Minimap Icons', meta:'Pokémon no minimapa', star:'obrigatório',
-     body:`<p><b>Essa textura é de suma importância.</b> Ela mostra os Pokémon no minimapa do Xaero com o ícone de cada um. Sem ela, você não sabe o que tem por perto e perde shiny e lendário passando do lado.</p>
-     <ol><li>Opções → Pacotes de Recursos.</li><li>Ative <b>E19 – Minimap Icons</b> (autor: Emery319).</li><li>Deixe ele <b>acima</b> do COBBLEVERSE Main Resource Pack na lista da direita.</li></ol>
-     <div class="warn">Confira se ele está na coluna da direita (ativa). Na coluna da esquerda ele não faz nada.</div>`},
-    {id:'packs', label:'Outras texturas', meta:'recomendadas',
-     body:`<table><thead><tr><th>Pack</th><th>O que faz</th></tr></thead><tbody>
-     <tr><td>COBBLEVERSE Main Resource Pack</td><td>Pack principal do modpack</td></tr>
-     <tr><td>Cobblemon Interface</td><td>Interface no estilo dos jogos de Pokémon</td></tr>
-     <tr><td>Interface Modded</td><td>Mesma interface nos outros mods</td></tr>
-     <tr><td>COBBLEVERSE x RCTmod</td><td>Skins animadas dos treinadores</td></tr>
-     <tr><td>Cobblemon 3D Poké Rods</td><td>Varas de pesca em 3D</td></tr>
-     <tr><td>Classic Grass Pack</td><td>Grama no estilo Pokémon</td></tr>
-     <tr><td>Fresh Animations / Fresh Moves</td><td>Animações dos mobs e olhos animados</td></tr>
-     <tr><td>Better Leaves</td><td>Folhas mais cheias</td></tr>
-     <tr><td>COBBLEVERSE Soundtrack</td><td>Músicas de fundo</td></tr></tbody></table>
-     <div class="tip">PC fraco? Desligue Fresh Animations e Better Leaves primeiro. O E19 nunca.</div>`, link:['e19']},
-   ]},
-  {id:'money', label:'Dinheiro', meta:'CobbleDollars', color:C.money, mark:'$',
-   body:`<p>O dinheiro vem do mod CobbleDollars. Você ganha batalhando e vendendo itens no <b>Bank</b> de qualquer CobbleMerchant.</p>
-   <div class="tip">Melhores fontes: <b>farm de PP Up</b> e <b>Relic Coins</b> (Gimmighoul no Pasture).</div>` + src('cobbletoolkit','lumy'),
-   children:[
-    {id:'gimmi', label:'Farm de Relic Coin', meta:'Gimmighoul no Pasture', star:'top',
-     body:`<p>Com o mod <b>Pasture Loot</b>, um Pokémon no Pasture Block solta de vez em quando os itens que ele dropa. O Gimmighoul solta <b>Relic Coins</b>.</p>
-     <ol><li>Capture um Gimmighoul. A forma Roaming é spawn comum no Overworld (nível 5–30).</li><li>Coloque num Pasture Block com funil e baú embaixo.</li><li>Compacte as moedas antes de vender.</li></ol>
-     <table><thead><tr><th>Item</th><th>Moedas</th><th class="n">Vende por</th></tr></thead><tbody>
-     <tr><td>Relic Coin</td><td>1</td><td class="n">50</td></tr><tr><td>Relic Coin Pouch</td><td>9</td><td class="n">475</td></tr><tr><td>Relic Coin Sack</td><td>81</td><td class="n">4.500</td></tr></tbody></table>
-     <div class="warn">Relic Coins também evoluem o Gimmighoul em Gholdengo (o Lumyverse fala em 100 moedas, o wiki do Cobblemon em 999). Confira no servidor antes de vender tudo.</div>` + src('cobbletoolkit','relicdrops','relicwiki','lumy')},
-    {id:'bank', label:'Tabela do banco', meta:'o que vende e por quanto',
-     body:`<p>Abra qualquer CobbleMerchant e escolha <b>Bank</b>. Valores do Cobbleverse 1.8.1:</p>
-     <table><thead><tr><th>Item</th><th class="n">CobbleDollars</th></tr></thead><tbody>
-     <tr><td>Soul Feather</td><td class="n">30.000</td></tr>
-     <tr><td>Elytra</td><td class="n">25.000</td></tr>
-     <tr><td>Penas Glacier, Thunder, Ember</td><td class="n">5.000</td></tr>
-     <tr><td>Relic Coin Sack</td><td class="n">4.500</td></tr>
-     <tr><td>Bloco de esmeralda</td><td class="n">3.750</td></tr>
-     <tr><td>PP Max</td><td class="n">3.500</td></tr>
-     <tr><td>PP Up e vitaminas (HP Up, Protein, Iron, Calcium, Zinc, Carbos)</td><td class="n">2.500</td></tr>
-     <tr><td>Max Elixir / Max Revive</td><td class="n">1.125 / 1.000</td></tr>
-     <tr><td>Full Restore / Elixir</td><td class="n">750</td></tr>
-     <tr><td>Max Potion</td><td class="n">625</td></tr>
-     <tr><td>Revive / Max Ether</td><td class="n">500</td></tr>
-     <tr><td>Relic Coin Pouch</td><td class="n">475</td></tr>
-     <tr><td>Esmeralda</td><td class="n">400</td></tr>
-     <tr><td>Hyper / Super / Potion</td><td class="n">375 / 175 / 50</td></tr>
-     <tr><td>Ether</td><td class="n">300</td></tr>
-     <tr><td>Comidas (Poké Cake 120 até frutas 5)</td><td class="n">5–120</td></tr></tbody></table>`},
-    {id:'battle', label:'Batalhas', meta:'selvagens e treinadores',
-     body:`<p>Derrotar Pokémon selvagens e treinadores NPC dá CobbleDollars. Quanto mais forte o treinador, mais paga.</p>
-     <div class="tip">Deixe o <b>Trainer Card</b> no inventário principal, não na mochila. É ele que faz os treinadores aparecerem perto de você.</div>` + src('cobbletoolkit','lumy')},
-    {id:'villagers', label:'Trocas com aldeões', meta:'esmeralda → bloco',
-     body:`<p>Esmeralda vende só por <b>400</b> na 1.8.1. Vale como extra, não como farm principal.</p>
-     <ul><li>Compacte: 9 soltas dão 3.600, o bloco dá <b>3.750</b>.</li><li>Elytra vende por <b>25.000</b>: vale explorar End Cities.</li></ul>
-     <div class="warn">Farm com dupe só se o servidor permitir. Pergunte antes.</div>`, link:['iron']},
-    {id:'spend', label:'Onde gastar', meta:'lojas e Shopping Center',
-     body:`<table><thead><tr><th>Loja</th><th>Onde fica</th><th>Preço</th></tr></thead><tbody>
-     <tr><td>CobbleMerchant básico</td><td>Vitrine ao lado de um aldeão sem profissão</td><td>Mais caro</td></tr>
-     <tr><td>Poké Mart</td><td>Prédio de telhado azul nas vilas</td><td>Um pouco mais barato</td></tr>
-     <tr><td>Shopping Center</td><td>Vilas grandes, vários andares</td><td>Mais barato, tem TMs e Rare Candy</td></tr></tbody></table>
-     <h3>Achar a vila com Shopping Center</h3>
-     <p><b>Com comando</b> (OP ou cheats):</p><p><code>/locate structure bca:village/default_large</code></p>
-     <p>Essa vila sempre nasce com o Department Store no centro (conferido nos arquivos do Cobbleverse 1.8.1). Clique nas coordenadas do chat pra teleportar.</p>
-     <p><b>Sem comando:</b> crafte o <b>Store Card</b> e coloque na Cartography Table de Kanto com um mapa. A receita aparece no REI.</p>` + src('lumy','keys')},
-   ]},
-  {id:'farms', label:'Farms úteis', meta:'recursos pro time', color:C.farm, mark:'✿',
-   body:`<p>Farms que economizam horas: pokébolas, cura, naturezas e iscas. As lentas (mints, berries, energy root) valem ser começadas cedo.</p>`+src('pocket'),
-   children:[
-    {id:'apricorn', label:'Apricorns', meta:'pokébolas', star:'dia 1',
-     body:`<ol><li>Colha apricorns na natureza: às vezes cai uma <b>semente</b>.</li><li>Plante na terra e use farinha de osso.</li><li>Cada árvore dá 8 apricorns que voltam a crescer.</li></ol>
-     <div class="tip">Faça uma fileira de cada cor (7 cores) perto da base.</div>` + src('apricorn','pocket')},
-    {id:'leek', label:'Medicinal Leek', meta:'cura e farm de PP Up', star:'dia 1', img:'leek',
-     body:`<p>Entra em quase todo item de cura e é a base da <b>farm de PP Up</b>. Leva menos de 5 minutos pra montar.</p>
-     <ul><li>Plante direto em cima de qualquer bloco de água.</li></ul>` + src('pocket'), link:['pp']},
-    {id:'energyroot', label:'Energy Root', meta:'upgrade pra PP Max', img:'root',
-     body:`<p>Nasce da <b>Big Root</b>, uma raiz pendurada no teto de cavernas rasas (mais comum em Y=62). 1 em cada 4 raízes já nasce como Energy Root.</p>
-     <ol><li>Quebre Big Roots e Energy Roots no teto de cavernas (qualquer ferramenta).</li><li>Monte uma sala <b>escura</b> com teto de terra largo (5×5 ou mais).</li><li>Plante as Big Roots <b>embaixo</b> da terra, presas no teto.</li><li>Elas se espalham pros lados; cada raiz nova tem 1/4 de chance de ser Energy Root.</li><li>Farinha de osso força a raiz a espalhar.</li><li>Colha as Energy Roots e deixe algumas Big Roots pra continuar.</li></ol>
-     <div class="tip">Diglett, Dugtrio e Bellsprout também dropam Big Root.</div>` + src('bigroot'), link:['pp']},
-    {id:'revival', label:'Revival Herb', meta:'revives',
-     body:`<ul><li>Use farinha de osso num <b>Petilil</b>: sai uma Revival Herb na hora.</li><li>Também aparece em Lush Caves.</li></ul>` + src('pocket')},
-    {id:'mints', label:'Mints', meta:'mudar natureza',
-     body:`<ul><li>Quebre mints selvagens pra pegar sementes e plante com farinha de osso.</li><li>3 mints de uma cor + 1 de outra: sobe o atributo das 3 e desce o da 1. Ex: 3 vermelhas + 1 ciano = Adamant.</li></ul>` + src('pocket')},
-    {id:'berries', label:'Berries', meta:'EVs, amizade, shiny',
-     body:`<p>As raras só saem por <b>mutação</b>, plantando berries diferentes lado a lado. É demorado: comece cedo.</p>` + src('pocket')},
-    {id:'honey', label:'Mel', meta:'Poké Snacks',
-     body:`<ul><li><b>Semi-automática:</b> Vespiquen no Pasture Block, clique com uma garrafa.</li><li><b>Automática:</b> árvore Saccharine com Combee.</li></ul>` + src('pocket')},
-    {id:'grains', label:'Hearty Grains', meta:'culinária',
-     body:`<p>Só nasce em pântano e volta a crescer depois de colher.</p>` + src('pocket')},
-    {id:'iron', label:'Farm de ferro', meta:'ferramentas e bolas',
-     body:`<p>Farm de golem padrão. Uns 30 minutos AFK rendem mais ferro do que você vai usar.</p>` + src('pocket')},
-   ]},
-  {id:'exp', label:'EXP e time', meta:'subir de nível rápido', color:C.exp, mark:'↑',
-   body:`<p>Time forte primeiro abre os ginásios e treinadores que pagam mais.</p>`,
-   children:[
-    {id:'victini', label:'Victini no Pasture', meta:'farm de itens raros', star:'top',
-     body:`<p>Victini no Pasture Block solta gemas de fogo, Nether Stars, Rare Candies, Ability Capsules e Patches. É lendário, então é difícil de pegar.</p>` + src('cobbletoolkit')},
-    {id:'candies', label:'EXP Candies', meta:'quanto cada uma dá',
-     body:`<table><thead><tr><th>Candy</th><th class="n">EXP</th></tr></thead><tbody><tr><td>XS</td><td class="n">100</td></tr><tr><td>S</td><td class="n">800</td></tr><tr><td>M</td><td class="n">3.000</td></tr><tr><td>L</td><td class="n">10.000</td></tr><tr><td>XL</td><td class="n">30.000</td></tr></tbody></table><p>Compre no Shopping Center ou ache em loot.</p>` + src('expcandy'), link:['spend']},
-    {id:'loot', label:'Loot de estruturas', meta:'Ancient Cities',
-     body:`<p>Baús de estrutura dão EXP Candies e Rare Candies. As <b>Ancient Cities</b> são as melhores. Leve lã pra não acordar o Warden.</p>` + src('cobbletoolkit')},
-    {id:'sculk', label:'Farm de sculk', meta:'candies de EXP e IV',
-     body:`<p>Leve um bloco de sculk pra base: ele espalha sempre que um mob morre perto.</p>` + src('pocket')},
-    {id:'trainers', label:'Treinadores e ginásios', meta:'EXP + dinheiro',
-     body:`<p>Treinadores dão EXP e dinheiro ao mesmo tempo. Ginásios de Kanto como Brock, Misty, Lt. Surge e Erika aparecem pelo mundo.</p>`, link:['battle']},
-   ]},
-  {id:'base', label:'Base', meta:'o que montar primeiro', color:C.base, mark:'⌂',
-   body:`<p>Deixe pastures, plantações e a farm de PP Up perto uns dos outros.</p>`,
-   children:[
-    {id:'pasture', label:'Pasture Blocks', meta:'coração das farms',
-     body:`<ul><li>Uma ala só de pastures (Gimmighoul, Victini, Vespiquen…).</li><li>Funil e baú embaixo de cada um.</li></ul>` + src('cobbletoolkit'), link:['gimmi','victini','honey']},
-    {id:'storage', label:'Armazenamento', meta:'baús por categoria',
-     body:`<p>Separe baús por: pokébolas, cura, culinária, itens de venda e drops dos pastures.</p>`},
-    {id:'plots', label:'Plantações', meta:'água, escuro e pântano',
-     body:`<ul><li>Leek: em cima da água.</li><li>Big Root / Energy Root: teto de terra no escuro.</li><li>Hearty Grains: pântano.</li><li>Apricorns, berries e Vivichoke: terra comum.</li></ul>`, link:['leek','energyroot','grains','apricorn']},
-   ]},
-  {id:'route', label:'Rota sugerida', meta:'ordem pra competição', color:C.route, mark:'→',
-   body:`<p>Uma ordem pra não perder tempo. Clique numa etapa pra ver o que ela abre.</p>`,
-   children:[
-    {id:'r1', label:'1. Primeiro dia', meta:'texturas, bolas e cura',
-     body:`<ol><li>Antes de entrar: ative o E19 Minimap Icons.</li><li>Plante apricorns e Medicinal Leek perto do spawn.</li><li>Batalhe tudo: é dinheiro e EXP ao mesmo tempo.</li></ol>`, link:['e19','apricorn','leek','battle']},
-    {id:'r2', label:'2. Montar a farm de PP Up', meta:'dinheiro principal',
-     body:`<p>Campfire Pot, Brewing Stand e dois funis. Arranje Vivichoke e blaze powder.</p>`, link:['pp','pp-in']},
-    {id:'r3', label:'3. Pegar um Gimmighoul', meta:'dinheiro parado',
-     body:`<p>Cada hora no Pasture Block é dinheiro acumulando.</p>`, link:['gimmi','pasture']},
-    {id:'r4', label:'4. Começar as lentas', meta:'energy root, mints, berries',
-     body:`<p>Plante agora e esqueça até precisar. A Energy Root libera o upgrade pra PP Max.</p>`, link:['energyroot','mints','berries']},
-    {id:'r5', label:'5. Subir o time', meta:'Shopping Center, loot, ginásios',
-     body:`<p>Com dinheiro entrando, ache a vila com Shopping Center, compre candies e vá atrás dos ginásios.</p>`, link:['spend','candies','loot','trainers']},
-    {id:'r6', label:'Não fazer', meta:'erros comuns',
-     body:`<ul><li>Vender todas as Relic Coins sem saber quantas o Gholdengo pede.</li><li>Vender moedas e esmeraldas soltas: compacte.</li><li>Comprar no CobbleMerchant básico.</li><li>Usar dupe sem perguntar.</li></ul>`, link:['gimmi','spend']},
-   ]},
-  ]
-};
-const byId={}, parentOf={};
-(function index(n,p){byId[n.id]=n; if(p) parentOf[n.id]=p; (n.children||[]).forEach(c=>{c.color=c.color||n.color; index(c,n)})})(MAP,null);
-const branches=MAP.children;
-const SIDES={right:['pp','money','farms'], left:['route','setup','base','exp']};
-const BX=330, LX=640, ROW=64, GAP=54;
-const pos={root:{x:0,y:0}};
-for(const [side,ids] of Object.entries(SIDES)){
-  const dir=side==='right'?1:-1;
-  const total=ids.reduce((s,id)=>s+byId[id].children.length*ROW,0)+GAP*(ids.length-1);
-  let y=-total/2;
-  ids.forEach(id=>{const b=byId[id], h=b.children.length*ROW;
-    b.children.forEach((c,j)=>{pos[c.id]={x:dir*LX,y:y+j*ROW+ROW/2}});
-    pos[id]={x:dir*BX,y:(y+h/2)*0.55}; b.side=dir; y+=h+GAP;});
+ {id:'plantacao', title:'Plantação', short:'Leek e Vivichoke', img:'img/farm-07.jpg',
+  html:`<p class="lead">Os dois ingredientes da farm de dinheiro.</p>
+  ${flow([
+   ['img/vivi-seed.png','<b>Vivichoke Seed</b> plantada na terra arada vira <b>Vivichoke</b>.','Vivichoke Seeds'],
+   ['img/leek.png','<b>Medicinal Leek</b>.','Medicinal Leek'],
+   ['img/leek-plantar.jpg','O Leek planta em cima de <b>água parada</b>.','Leek plantado na água'],
+   ['img/farm-07.jpg','Os dois plantados lado a lado.','Leek e Vivichoke plantados']
+  ])}
+  <div class="mc box"><h3>Bone meal pra crescer</h3><div class="stats">
+   <div class="mc stat"><div class="v">3</div><div class="k">bone meal no Leek</div></div>
+   <div class="mc stat"><div class="v">7</div><div class="k">bone meal no Vivichoke</div></div></div></div>
+  <div class="alert">Não deixa plantar? Falta luz (precisa 8 ou mais, vê no F3) ou a água não é fonte.</div>`},
+
+ {id:'bonemeal', title:'Bone meal', short:'Comprar osso', icon:'+',
+  html:`<p class="lead">Usa o dinheiro da farm pra comprar osso.</p>
+  <div class="mc box"><div class="stats">
+   <div class="mc stat"><div class="v">350</div><div class="k">1 osso na loja</div></div>
+   <div class="mc stat"><div class="v">1 = 3</div><div class="k">1 osso vira 3 bone meal</div></div>
+   <div class="mc stat"><div class="v">~47</div><div class="k">PP Up com 1 stack de osso</div></div></div></div>`},
+
+ {id:'shopping', title:'Shopping Center', short:'Chegar o mais cedo possível', img:'img/mapa-vila.jpg',
+  html:`<p class="lead">Lá se compra tudo. Quanto antes chegar, melhor.</p>
+  <div class="mc box"><h3>O que tem lá</h3><div class="buy">
+   <span>Pokébolas 200</span><span>Great Ball 600</span><span>Ultra Ball 800</span><span>Water bottle 20</span><span>Blaze powder 1.200</span><span>EXP Candy</span><span>Pedras de evolução</span></div></div>
+  <h1 style="font-size:13px;margin-top:26px">Como achar</h1>
+  ${flow([
+   ['img/store-card.jpg','Faz o <b>Store Card</b>.','Craft do Store Card'],
+   ['img/kanto-table.png','Usa a <b>Kanto Cartography Table</b>.','Kanto Cartography Table'],
+   ['img/mapa-craft.png','<b>Mapa em branco + Store Card</b> na mesa = mapa da vila.','Mapa em branco mais Store Card'],
+   ['img/mapa-vila.jpg','O mapa mostra a vila com o <b>Shopping Center</b>.','Mapa da vila com o Shopping Center']
+  ])}`},
+
+ {id:'xp', title:'XP', short:'Mel → itens de XP', icon:'XP', soon:true,
+  html:`<p class="lead">A farm de dinheiro → mel → itens de XP.</p><div class="mc box soon-box"><b>PASSO A PASSO</b><span class="tag soon">EM BREVE</span></div>`},
+
+ {id:'video', title:'Vídeo da farm', short:'Montando passo a passo', icon:'▶', soon:true,
+  html:`<div class="mc box soon-box"><b>VÍDEO DA FARM</b><span class="tag soon">EM BREVE</span></div>`},
+
+ {id:'gimmighoul', title:'Gimmighoul', short:'Pasture Block', img:'img/gimmighoul.jpg', soon:true,
+  html:`<div class="mc card"><img src="img/gimmighoul.jpg" alt="Gimmighoul" loading="lazy"><p class="cap">Gimmighoul no Pasture Block.</p></div><div class="mc box soon-box"><b>FARM DE GIMMIGHOUL</b><span class="tag soon">EM BREVE</span></div>`}
+];
+
+/* tela inicial */
+const grid=document.getElementById('grid');
+const order=['texturas','farm','plantacao','bonemeal','CENTER','shopping','xp','gimmighoul','video'];
+grid.innerHTML=order.map(id=>{
+  if(id==='CENTER') return `<div class="mc center"><div><b>COBBLE<br>VERSE</b><small>guia do Minerva</small></div></div>`;
+  const t=TOPICS.find(x=>x.id===id);
+  const thumb=t.img?`<img src="${t.img}" alt="" loading="lazy">`:`<span class="big">${t.icon}</span>`;
+  const tag=t.hot?'<span class="tag gold">DESTAQUE</span>':(t.soon?'<span class="tag soon">EM BREVE</span>':'');
+  return `<a class="mc tile${t.hot?' hot':''}" href="#${t.id}" data-id="${t.id}"><div class="thumb">${thumb}</div><div class="body"><h2>${t.title}${tag}</h2><p>${t.short}</p></div></a>`;
+}).join('');
+
+/* linhas do mapa */
+function drawLines(){
+  const svg=document.getElementById('lines'), map=document.getElementById('map');
+  const c=map.querySelector('.center'); if(!c||getComputedStyle(svg).display==='none'){svg.innerHTML='';return}
+  const m=map.getBoundingClientRect(), cr=c.getBoundingClientRect();
+  const cx=cr.left+cr.width/2-m.left, cy=cr.top+cr.height/2-m.top;
+  svg.innerHTML=[...map.querySelectorAll('.tile')].map(t=>{const r=t.getBoundingClientRect(); const x=r.left+r.width/2-m.left, y=r.top+r.height/2-m.top; return `<path d="M${cx},${cy} L${x},${y}"/>`}).join('');
 }
-const ROOTSVG=`<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 16a14 14 0 0 1 28 0z" fill="#d6402f"/><circle cx="16" cy="16" r="14" fill="none" stroke="#1d2321" stroke-width="2.5"/><path d="M2 16h28" stroke="#1d2321" stroke-width="2.5"/><circle cx="16" cy="16" r="4.5" fill="#f3eee2" stroke="#1d2321" stroke-width="2.5"/></svg>`;
-const markOf=n=>n.id==='root'?ROOTSVG:(n.img?`<img src="${I[n.img]}" alt="">`:(n.mark||'•'));
-const world=document.getElementById('world'), svg=document.getElementById('links');
-const els={}, paths={};
-function mkNode(n,kind){
-  const b=document.createElement('button'); b.type='button'; b.className='node '+kind+(n.feature?' feature':''); b.dataset.id=n.id;
-  const count=n.children?`<span class="count">${n.children.length}</span>`:'';
-  const star=n.star?`<span class="star">${n.star}</span>`:'';
-  const dotStyle=kind==='root'?'':(n.img?'background:#fff;border:1.5px solid var(--line)':`background:${n.color}`);
-  b.innerHTML=`<span class="pill"><span class="dot" style="${dotStyle}">${markOf(n)}</span><span><span class="lbl">${n.label}</span><span class="meta">${n.meta||''}</span></span>${star}${count}</span>`;
-  b.style.left=pos[n.id].x+'px'; b.style.top=pos[n.id].y+'px';
-  b.setAttribute('aria-label',`${n.label}${n.meta?': '+n.meta:''}`);
-  b.addEventListener('click',e=>{e.stopPropagation(); if(moved) return; onNode(n.id)});
-  world.appendChild(b); els[n.id]=b;
+
+/* telas dos tópicos */
+const topics=document.getElementById('topics');
+topics.innerHTML=TOPICS.map(t=>`<section class="topic wrap" id="t-${t.id}" hidden><a class="mc back" href="#">← VOLTAR</a><h1>${t.title}</h1>${t.html}</section>`).join('');
+
+function route(){
+  const id=location.hash.slice(1);
+  const t=TOPICS.find(x=>x.id===id);
+  document.getElementById('home').hidden=!!t;
+  document.querySelectorAll('.topic').forEach(s=>s.hidden=!t||s.id!=='t-'+id);
+  window.scrollTo(0,0);
+  if(!t) requestAnimationFrame(drawLines);
 }
-const curve=(a,b)=>{const mx=(a.x+b.x)/2; return `M${a.x},${a.y} C${mx},${a.y} ${mx},${b.y} ${b.x},${b.y}`};
-function mkPath(from,to){const p=document.createElementNS('http://www.w3.org/2000/svg','path'); p.setAttribute('d',curve(pos[from],pos[to])); svg.appendChild(p); paths[to]=p; return p;}
-mkNode(MAP,'root');
-branches.forEach(b=>{mkPath('root',b.id); mkNode(b,'branch');
-  b.children.forEach(c=>{mkPath(b.id,c.id).style.opacity=0; mkNode(c,'leaf'); els[c.id].classList.add(b.side>0?'side-r':'side-l'); els[c.id].tabIndex=-1;})});
-const openSet=new Set();
-function setBranch(id,on){const b=byId[id]; if(!b.children||id==='root') return; on?openSet.add(id):openSet.delete(id);
-  b.children.forEach(c=>{els[c.id].classList.toggle('show',on); paths[c.id].style.opacity=on?1:0; els[c.id].tabIndex=on?0:-1});}
-const panel=document.getElementById('panel');
-function openPanel(id){
-  const n=byId[id], p=parentOf[id];
-  document.getElementById('ptitle').textContent=n.label;
-  document.getElementById('pcrumb').textContent=p?(p.id==='root'?'Cobbleverse':'Cobbleverse › '+p.label):'Começo';
-  const dot=document.getElementById('pdot'); dot.style.background=n.img?'#fff':(id==='root'?'var(--ink)':n.color); dot.style.border=n.img?'1.5px solid var(--line)':'none'; dot.innerHTML=id==='root'?'◓':markOf(n);
-  let html=n.body||'';
-  const rel=[...(n.children||[]).map(c=>c.id),...(n.link||[])];
-  if(rel.length) html+=`<h3>${n.children?'Neste galho':'Ligado a'}</h3><div class="go">`+rel.map(r=>`<button type="button" data-go="${r}">${byId[r].label}<span style="display:block;font:500 11px var(--mono);color:var(--muted)">${byId[r].meta||''}</span></button>`).join('')+`</div>`;
-  document.getElementById('pbody').innerHTML=html; document.getElementById('pbody').scrollTop=0;
-  panel.classList.toggle('wide',!!n.wide);
-  panel.classList.toggle('pp-panel',id==='pp');
-  panel.classList.add('open'); document.body.classList.add('panel-open');
-  Object.values(els).forEach(e=>e.classList.remove('active')); els[id].classList.add('active');
-  Object.entries(paths).forEach(([k,pth])=>pth.classList.toggle('hot',k===id||(p&&k===p.id)||(n.link||[]).includes(k)));
-  history.replaceState(null,'','#'+id);
-}
-document.getElementById('pbody').addEventListener('click',e=>{const g=e.target.closest('[data-go]'); if(g) focusNode(g.dataset.go,true)});
-document.getElementById('pclose').addEventListener('click',()=>{panel.classList.remove('open');document.body.classList.remove('panel-open');Object.values(els).forEach(e=>e.classList.remove('active'));history.replaceState(null,'',location.pathname)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape') document.getElementById('pclose').click()});
-function onNode(id){
-  const n=byId[id];
-  if(n.children&&id!=='root') setBranch(id,!openSet.has(id)||!els[id].classList.contains('active'));
-  openPanel(id);
-  if(n.children&&id!=='root'){const ys=n.children.map(c=>pos[c.id].y); pos['_'+id]={x:(pos[id].x+pos[n.children[0].id].x+n.side*260)/2,y:(Math.min(...ys)+Math.max(...ys))/2}; if(k>.8) k=.8; panTo('_'+id,true);}
-}
-function focusNode(id,anim){const p=parentOf[id]; if(p&&p.id!=='root') setBranch(p.id,true); openPanel(id); panTo(id,anim); els[id].focus({preventScroll:true});}
-const stage=document.getElementById('stage');
-let tx=0,ty=0,k=1,moved=false;
-function apply(anim){world.style.transition=anim?'transform .5s cubic-bezier(.2,.8,.2,1)':'none'; world.style.transform=`translate(${tx}px,${ty}px) scale(${k})`;}
-function viewCenter(){const open=panel.classList.contains('open'); const pw=open&&innerWidth>760?(panel.offsetWidth+20):0; const sheet=open&&innerWidth<=760?innerHeight*.78:0; return {x:(innerWidth-pw)/2,y:(innerHeight-sheet)/2+(innerWidth<=760?(sheet?75:85):30)}}
-function panTo(id,anim){const c=viewCenter(),p=pos[id]; tx=c.x-p.x*k; ty=c.y-p.y*k; apply(anim&&!matchMedia('(prefers-reduced-motion:reduce)').matches);}
-function fit(anim){
-  const vis=Object.keys(pos).filter(id=>id[0]!=='_'&&(!parentOf[id]||parentOf[id].id==='root'||openSet.has(parentOf[id].id)));
-  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
-  vis.forEach(id=>{const p=pos[id], leaf=parentOf[id]&&parentOf[id].id!=='root', w=leaf?290:(id==='root'?340:320);
-    const l=leaf?(p.x>0?p.x:p.x-w):p.x-w/2, r=leaf?(p.x>0?p.x+w:p.x):p.x+w/2;
-    x0=Math.min(x0,l);x1=Math.max(x1,r);y0=Math.min(y0,p.y-40);y1=Math.max(y1,p.y+40);});
-  const top=innerWidth<=760?170:90, w=innerWidth-40, h=innerHeight-top-80;
-  k=Math.max(.18,Math.min(1.15,Math.min(w/(x1-x0),h/(y1-y0))));
-  tx=innerWidth/2-(x0+x1)/2*k; ty=top+h/2-(y0+y1)/2*k; apply(anim);}
-let drag=null;
-stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,tx,ty,id:e.pointerId}; moved=false;});
-addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id) return; const dx=e.clientX-drag.x,dy=e.clientY-drag.y; if(Math.abs(dx)+Math.abs(dy)>5){moved=true;stage.classList.add('dragging')} if(moved){tx=drag.tx+dx;ty=drag.ty+dy;apply(false)}});
-addEventListener('pointerup',()=>{drag=null;stage.classList.remove('dragging');setTimeout(()=>moved=false,0)});
-function zoomAt(f,cx,cy){const nk=Math.max(.18,Math.min(2.2,k*f)); tx=cx-(cx-tx)*(nk/k); ty=cy-(cy-ty)*(nk/k); k=nk; apply(false);}
-stage.addEventListener('wheel',e=>{e.preventDefault(); zoomAt(Math.exp(-e.deltaY*.0015),e.clientX,e.clientY)},{passive:false});
-document.getElementById('zin').onclick=()=>zoomAt(1.2,innerWidth/2,innerHeight/2);
-document.getElementById('zout').onclick=()=>zoomAt(1/1.2,innerWidth/2,innerHeight/2);
-document.getElementById('zfit').onclick=()=>fit(true);
-const touches=new Map(); let pinch0=null;
-stage.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){touches.set(e.pointerId,e); if(touches.size===2){const [a,b]=[...touches.values()]; pinch0={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),k}; drag=null;}}});
-addEventListener('pointermove',e=>{if(touches.has(e.pointerId)){touches.set(e.pointerId,e); if(touches.size===2&&pinch0){const [a,b]=[...touches.values()]; const d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY); zoomAt((pinch0.k*d/pinch0.d)/k,(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2); moved=true;}}});
-addEventListener('pointerup',e=>{touches.delete(e.pointerId); if(touches.size<2) pinch0=null;});
-const expBtn=document.getElementById('expand');
-expBtn.onclick=()=>{const all=openSet.size<branches.length; branches.forEach(b=>setBranch(b.id,all)); expBtn.textContent=all?'Fechar tudo':'Abrir tudo'; fit(true);};
-document.getElementById('route').onclick=()=>{setBranch('route',true); openPanel('route'); panTo('route',true);};
-document.getElementById('farmbtn').onclick=()=>{setBranch('pp',true); openPanel('pp'); panTo('pp',true);};
-const q=document.getElementById('q');
-const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-q.addEventListener('input',()=>{
-  const v=norm(q.value.trim());
-  Object.values(els).forEach(e=>e.classList.remove('hit','dim'));
-  if(!v) return;
-  const hits=Object.values(byId).filter(n=>n.id!=='root'&&norm(n.label+' '+(n.meta||'')+' '+(n.body||'').replace(/<[^>]+>/g,' ')).includes(v));
-  const hitIds=new Set(hits.map(h=>h.id));
-  hits.forEach(h=>{const p=parentOf[h.id]; if(p&&p.id!=='root') setBranch(p.id,true);});
-  Object.entries(els).forEach(([id,e])=>{if(hitIds.has(id)) e.classList.add('hit'); else if(id!=='root') e.classList.add('dim');});
-  clearTimeout(window._fitT); window._fitT=setTimeout(()=>fit(true),250);
-});
-q.addEventListener('keydown',e=>{if(e.key==='Enter'){const f=document.querySelector('.node.hit'); if(f) focusNode(f.dataset.id,true);}});
-const lista=document.getElementById('lista');
-lista.innerHTML='<h2>Todos os tópicos</h2>'+branches.map(b=>`<h3>${b.label}</h3><ul>`+b.children.map(c=>`<li><button type="button" data-go="${c.id}">${c.label}: ${c.meta}</button></li>`).join('')+'</ul>').join('');
-lista.addEventListener('click',e=>{const g=e.target.closest('[data-go]'); if(g) focusNode(g.dataset.go,true)});
-addEventListener('resize',()=>fit(false));
-fit(false);
-document.querySelectorAll('.node.root .pill,.node.branch:not(.feature) .pill').forEach((n,i)=>{n.style.animation=`enter .5s ${i*.04}s cubic-bezier(.2,.8,.2,1) backwards`;});
-const start=location.hash.slice(1);
-if(start&&byId[start]) setTimeout(()=>focusNode(start,false),50);
+addEventListener('hashchange',route); addEventListener('resize',drawLines); addEventListener('load',drawLines);
+route();
+
+/* zoom nas prints */
+const zoom=document.getElementById('zoom'), zimg=zoom.querySelector('img');
+topics.addEventListener('click',e=>{const i=e.target.closest('.card img'); if(i){zimg.src=i.src; zimg.alt=i.alt; zoom.classList.add('on')}});
+zoom.addEventListener('click',()=>zoom.classList.remove('on'));
+addEventListener('keydown',e=>{if(e.key==='Escape') zoom.classList.remove('on')});
 </script>
 </body>
 </html>
-

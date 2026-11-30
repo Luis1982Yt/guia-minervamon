@@ -1,0 +1,62 @@
+- generic [active] [ref=f4e1]:
+  - generic [ref=f4e2]:
+    - banner [ref=f4e3]:
+      - heading "GUIA COBBLEVERSE" [level=1] [ref=f4e4]
+      - paragraph [ref=f4e5]: Clica num quadrado pra abrir o passo a passo.
+    - generic [ref=f4e7]:
+      - link "! Antes de jogar Textura obrigatória" [ref=f4e8] [cursor=pointer]:
+        - /url: "#texturas"
+        - generic [ref=f4e9]: "!"
+        - generic [ref=f4e11]:
+          - heading "Antes de jogar" [level=2] [ref=f4e12]
+          - paragraph [ref=f4e13]: Textura obrigatória
+      - link [ref=f4e14] [cursor=pointer]:
+        - /url: "#farm"
+        - generic [ref=f4e16]:
+          - heading "Farm de dinheiro DESTAQUE" [level=2] [ref=f4e17]:
+            - text: Farm de dinheiro
+            - generic [ref=f4e18]: DESTAQUE
+          - paragraph [ref=f4e19]: PP Up · o mais importante
+      - link [ref=f4e20] [cursor=pointer]:
+        - /url: "#plantacao"
+        - generic [ref=f4e22]:
+          - heading "Plantação" [level=2] [ref=f4e23]
+          - paragraph [ref=f4e24]: Leek e Vivichoke
+      - link "+ Bone meal Comprar osso" [ref=f4e25] [cursor=pointer]:
+        - /url: "#bonemeal"
+        - generic [ref=f4e26]: +
+        - generic [ref=f4e28]:
+          - heading "Bone meal" [level=2] [ref=f4e29]
+          - paragraph [ref=f4e30]: Comprar osso
+      - generic [ref=f4e32]:
+        - generic [ref=f4e33]: COBBLEVERSE
+        - generic [ref=f4e34]: guia do Minerva
+      - link [ref=f4e35] [cursor=pointer]:
+        - /url: "#shopping"
+        - generic [ref=f4e37]:
+          - heading "Shopping Center" [level=2] [ref=f4e38]
+          - paragraph [ref=f4e39]: Chegar o mais cedo possível
+      - link "XP XP EM BREVE Mel → itens de XP" [ref=f4e40] [cursor=pointer]:
+        - /url: "#xp"
+        - generic [ref=f4e41]: XP
+        - generic [ref=f4e43]:
+          - heading "XP EM BREVE" [level=2] [ref=f4e44]:
+            - text: XP
+            - generic [ref=f4e45]: EM BREVE
+          - paragraph [ref=f4e46]: Mel → itens de XP
+      - link [ref=f4e47] [cursor=pointer]:
+        - /url: "#gimmighoul"
+        - generic [ref=f4e49]:
+          - heading "Gimmighoul EM BREVE" [level=2] [ref=f4e50]:
+            - text: Gimmighoul
+            - generic [ref=f4e51]: EM BREVE
+          - paragraph [ref=f4e52]: Pasture Block
+      - link "▶ Vídeo da farm EM BREVE Montando passo a passo" [ref=f4e53] [cursor=pointer]:
+        - /url: "#video"
+        - generic [ref=f4e54]: ▶
+        - generic [ref=f4e56]:
+          - heading "Vídeo da farm EM BREVE" [level=2] [ref=f4e57]:
+            - text: Vídeo da farm
+            - generic [ref=f4e58]: EM BREVE
+          - paragraph [ref=f4e59]: Montando passo a passo
+  - main

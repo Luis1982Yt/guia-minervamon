@@ -1,0 +1,70 @@
+- main [ref=f1e53]:
+  - generic [ref=f1e54]:
+    - link "← VOLTAR" [ref=f1e55] [cursor=pointer]:
+      - /url: "#"
+    - heading "Farm de dinheiro" [level=1] [ref=f1e56]
+    - paragraph [ref=f1e57]: "A farm de dinheiro paga tudo: XP, pokébolas e as compras do Shopping Center. Monta ela primeiro."
+    - generic [ref=f1e58]:
+      - generic [ref=f1e59]: "1"
+      - generic [ref=f1e60]:
+        - img "Farm de PP Up vista de fora"
+        - paragraph [ref=f1e61]: "Visão geral: a farm e a plantação do lado."
+    - generic [ref=f1e65]:
+      - generic [ref=f1e66]: "2"
+      - generic [ref=f1e67]:
+        - img "Farm montada"
+        - paragraph [ref=f1e68]: "A farm montada: Campfire Pot em cima, Brewing Stand embaixo."
+    - generic [ref=f1e72]:
+      - generic [ref=f1e73]: "3"
+      - generic [ref=f1e74]:
+        - img "Tela do Campfire Pot"
+        - paragraph [ref=f1e75]: "Campfire Pot: water bottle (ou garrafa de vidro) + Medicinal Leek = Medicinal Brew."
+    - generic [ref=f1e79]:
+      - generic [ref=f1e80]: "4"
+      - generic [ref=f1e81]:
+        - img "Funil com Medicinal Brew"
+        - paragraph [ref=f1e82]: Funil embaixo do pote puxa a Medicinal Brew.
+    - generic [ref=f1e86]:
+      - generic [ref=f1e87]: "5"
+      - generic [ref=f1e88]:
+        - img "Tela do Brewing Stand" [ref=f1e89]
+        - paragraph [ref=f1e90]: "Brewing Stand: Vivichoke em cima. A Brew vira PP Up."
+    - generic [ref=f1e94]:
+      - generic [ref=f1e95]: "6"
+      - generic [ref=f1e96]:
+        - img "Funil com PP Up"
+        - paragraph [ref=f1e97]: Funil de saída junta os PP Up. Vende no Bank de qualquer loja.
+    - generic [ref=f1e98]:
+      - heading "Quanto rende" [level=3] [ref=f1e99]
+      - generic [ref=f1e100]:
+        - generic [ref=f1e101]:
+          - generic [ref=f1e102]: "2.500"
+          - generic [ref=f1e103]: cada PP Up no Bank
+        - generic [ref=f1e104]:
+          - generic [ref=f1e105]: ~1.980
+          - generic [ref=f1e106]: de lucro por PP Up
+        - generic [ref=f1e107]:
+          - generic [ref=f1e108]: 3 / 20s
+          - generic [ref=f1e109]: PP Up por Brewing Stand
+        - generic [ref=f1e110]:
+          - generic [ref=f1e111]: 1 = 3
+          - generic [ref=f1e112]: 1 Vivichoke faz 3 PP Up
+    - generic [ref=f1e113]:
+      - heading "Custo de 1 PP Up" [level=3] [ref=f1e114]
+      - table [ref=f1e115]:
+        - rowgroup [ref=f1e116]:
+          - row [ref=f1e117]:
+            - cell "Water bottle" [ref=f1e118]
+            - cell "20" [ref=f1e119]
+          - row [ref=f1e120]:
+            - cell "Bone meal (~4,1)" [ref=f1e121]
+            - cell "~480" [ref=f1e122]
+          - row [ref=f1e123]:
+            - cell "Blaze powder (1 faz 60)" [ref=f1e124]
+            - cell "~20" [ref=f1e125]
+          - row [ref=f1e126]:
+            - cell "Total" [ref=f1e127]
+            - cell "~520" [ref=f1e128]
+    - generic [ref=f1e129]:
+      - text: RENDIMENTO POR HORA
+      - generic [ref=f1e130]: EM BREVE

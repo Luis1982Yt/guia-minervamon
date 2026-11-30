@@ -1,0 +1,54 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - heading "GUIA COBBLEVERSE" [level=1] [ref=e4]
+      - paragraph [ref=e5]: Clica num quadrado pra abrir o passo a passo.
+    - generic [ref=e7]:
+      - link "! Antes de jogar Textura obrigatória" [ref=e8] [cursor=pointer]:
+        - /url: "#texturas"
+        - generic [ref=e9]: "!"
+        - generic [ref=e11]:
+          - heading "Antes de jogar" [level=2] [ref=e12]
+          - paragraph [ref=e13]: Textura obrigatória
+      - link [ref=e14] [cursor=pointer]:
+        - /url: "#farm"
+        - generic [ref=e16]:
+          - heading "Farm de dinheiro DESTAQUE" [level=2] [ref=e17]:
+            - text: Farm de dinheiro
+            - generic [ref=e18]: DESTAQUE
+          - paragraph [ref=e19]: PP Up · o mais importante
+      - link [ref=e20] [cursor=pointer]:
+        - /url: "#plantacao"
+        - generic [ref=e22]:
+          - heading "Plantação" [level=2] [ref=e23]
+          - paragraph [ref=e24]: Leek e Vivichoke
+      - link "+ Bone meal Comprar osso" [ref=e25] [cursor=pointer]:
+        - /url: "#bonemeal"
+        - generic [ref=e26]: +
+        - generic [ref=e28]:
+          - heading "Bone meal" [level=2] [ref=e29]
+          - paragraph [ref=e30]: Comprar osso
+      - generic [ref=e32]:
+        - generic [ref=e33]: COBBLEVERSE
+        - generic [ref=e34]: guia do Minerva
+      - link [ref=e35] [cursor=pointer]:
+        - /url: "#shopping"
+        - generic [ref=e37]:
+          - heading "Shopping Center" [level=2] [ref=e38]
+          - paragraph [ref=e39]: Chegar o mais cedo possível
+      - link "XP XP EM BREVE Mel → itens de XP" [ref=e40] [cursor=pointer]:
+        - /url: "#xp"
+        - generic [ref=e41]: XP
+        - generic [ref=e43]:
+          - heading "XP EM BREVE" [level=2] [ref=e44]:
+            - text: XP
+            - generic [ref=e45]: EM BREVE
+          - paragraph [ref=e46]: Mel → itens de XP
+      - link [ref=e47] [cursor=pointer]:
+        - /url: "#gimmighoul"
+        - generic [ref=e49]:
+          - heading "Gimmighoul EM BREVE" [level=2] [ref=e50]:
+            - text: Gimmighoul
+            - generic [ref=e51]: EM BREVE
+          - paragraph [ref=e52]: Pasture Block
+  - main
