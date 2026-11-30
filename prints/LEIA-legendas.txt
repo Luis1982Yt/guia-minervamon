@@ -1,0 +1,20 @@
+Prints pro guia do Cobbleverse (servidor do Minerva) - precisam aparecer na tela do guia
+
+01-vivichoke-seeds.png ............ Vivichoke Seed plantado vira Vivichoke
+02-medicinal-leek.png ............. Medicinal Leek (item)
+03-como-plantar-medicinal-leek.png  Como plantar Medicinal Leek (em cima da agua)
+04-kanto-cartography-table.png .... Kanto Cartography Table
+05-store-card-craft.png ........... Craft do Store Card
+06-mapa-vila-shopping-center.png .. Mapa da vila com o Shopping Center gigante
+07-mapa-em-branco-mais-store-card.png  Mapa em branco + Store Card (na Kanto Cartography Table) = mapa da vila
+
+Farm de PP Up (de cima pra baixo):
+farm-01-vista-da-farm.png ......... Vista da farm montada
+farm-02-campfire-pot.png .......... Campfire Pot: garrafa de vidro + Medicinal Leek -> Medicinal Brew
+farm-03-funil-medicinal-brew.png .. Funil embaixo do pote puxa a Medicinal Brew
+farm-04-brewing-stand.png ......... Brewing Stand: Vivichoke em cima -> PP Up
+farm-05-funil-pp-up.png ........... Funil de saida com os PP Up
+
+08-gimmighoul-pasture.png ......... Gimmighoul (forma bau) - pra farm de Pasture Block (Relic Coins), parte futura do guia
+farm-06-visao-geral-com-plantacao.png  Imagem de tudo: farm (pote, brewing stand) + plantacao do lado
+farm-07-leek-e-vivichoke-plantados.png  Itens plantados: Medicinal Leek na agua + Vivichoke na terra arada
