@@ -189,6 +189,12 @@ body.panel-open .legend{display:none}
 #fd .mt th{text-align:left;font:700 11px "IBM Plex Mono",monospace;color:#b9c0b8;padding:4px;border-bottom:1px solid #555}
 #fd .mt td{padding:5px 4px;border-bottom:1px solid #3d423e;vertical-align:top}
 #fd .mt td:nth-child(2){font-weight:800;color:#ffcc33;text-align:center}
+#fd .fc img.mi,#fd .mi{width:26px;height:26px;image-rendering:pixelated;vertical-align:middle;display:inline-block;margin:0;border-radius:0}
+#fd .tot span img.mi{width:22px;height:22px;margin:-3px 0}
+#fd .mt.gasta{margin-top:10px}
+#fd .mt.gasta th{color:#ffcc33}
+#fd .mt.gasta td:first-child{white-space:nowrap;font-weight:700;color:#fff;text-align:left}
+#fd .mt.gasta td:nth-child(2){font-weight:500;color:#e8e8e8;text-align:left}
 #fd .tot{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:6px}
 #fd .tot b{width:100%;font:700 11px "IBM Plex Mono",monospace;color:#ffcc33}
 #fd .tot span{background:#444a45;border:1px solid #666;border-radius:6px;padding:3px 7px;font:600 12.5px Inter,sans-serif}
@@ -257,6 +263,8 @@ const I={
  ppup:P+'iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAMFBMVEUAAADf79+/17/3v2+nv6fTlMy3jyc9oqCzYKiPVzd4QnJNWE1dQjJQNUw3PjdFMCTW2HGpAAAAAXRSTlMAQObYZgAAAF5JREFUeNpjQAJcq1YtADNWhIZ2gRlLQ0NjwYwboaG9YMavjo77YMbJVavmg2juaWYzMx+AGG7GaSlghpN4oQqEUSgOZZSXo4rwTCov1/wAZPCfTE6bA2Iw/AcCBgYAnoMjuo+g+TsAAAAASUVORK5CYII=',
  ppmax:P+'iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAMFBMVEUAAAA8WycrQxq84oZNgxp3rEuxa7fy3eDcvcHEpalGOzxiTQn06nXWqy9gUFKCaAkMX1qMAAAAAXRSTlMAQObYZgAAAFtJREFUeNp1zcUBACEMRFFkcOu/2lVc/i0PCdmXvro5+KeQGvgvV8H9NxqwFJ4cq0CRnlAhQnABCNgCRnAuhDANtHrSA0g5gnzS5ycU/426l1EILgToB5/8ffMNdT8EUeod/JMAAAAASUVORK5CYII=',
  root:P+'iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAGFBMVEUAAABuQgDQoFjgyIDAm0+IWBC2gzdKLQCiOtCPAAAAAXRSTlMAQObYZgAAAFJJREFUeNqVTIMBADEM7CHN/hO/7S+CU/lzAOx3itjvEnMDRDB2gBgLAKAvZM1NHKx1t43OMzl6qsPkRWCiB5aEfkrWOjlyzGaHZRmRzL727/K0mdABirUsYssAAAAASUVORK5CYII=',
+ apr:P+'iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAARVBMVEUAAACLFRX/vLH///+MXhJ9TwOqdhHAjBeiWiOAQByPTSFsNBZcLhUzKydbTEWWg3R5aF1GOzX/WTnbSS24KCikGxtsFxeDOjhaAAAAAXRSTlMAQObYZgAAAGxJREFUeNqNykcCgEAIQ9HE3hVGuP9J7XU5f8cjiIykQOQ9LahMMo23MCSpyjiMww2maaLHX9r2HOiZDENbN4cwnBD6vq3qKktg5K4Jy4rJugJwm+8sL8p8Fz5A5EX+m5gDx70LdzI6vnwPsW2bPQkILn/OYgAAAABJRU5ErkJggg==',
+ pot2:P+'iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAM1BMVEUAAACCGxqeKSe5NjTKPzfqVUX/dFnP7PHs+Piz4+qgdU1/WzzAjl1hYWF2dnZsbGxoEQ+UsHUDAAAAAXRSTlMAQObYZgAAAG1JREFUeNqdzEUCAkAIBdChp1Duf1q/nSvfhqb9iW4eVe9xOPYYRIXare/ZM2PucCs0JOZaMdaaQxwNNR+BoxjDTasVszmYmykznhSxIlcRvjzFijIQ8LUhLG8b6KiYKAvhw0XRpb4e3FoX7acT1u0D1DdZl2kAAAAASUVORK5CYII=',
  pot:P+'iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAPFBMVEUAAABoEQ+CGxqeKSe5NjTKPzfqVUX/dFm1Lit/WzygdU3Ajl1sbGx2dnZhYWF0r8Wz4+rs+PjP7PFEfpNk00rUAAAAAXRSTlMAQObYZgAAAH5JREFUeNptzAkKAjEMheGXvY463e5/V0OogOAHheSnLYB+4OhjrPdrrtG/OzDvewFjV9g58hrMPCtkGWvNmWc3ZgI49nE9Wzhl0HY9ytU0MphHO8KNQCIeycPdRAggFsvZVKU+BYlJ4iRcQUV/bmQxdTVRFkIhrr0eHFTw1wf1mQWQ4n99WAAAAABJRU5ErkJggg=='
 };
 const slot=(k,n,alt,cls='')=>`<span class="slot ${cls}" title="${alt}"><img src="${I[k==='glass'?'brew':k]}" alt="${alt}" class="${k==='glass'?'glass':''}">${n?`<b>${n}</b>`:''}</span>`;
@@ -481,11 +489,19 @@ const MAT=`<div class="fc mat" data-n="mat"><div class="t">Materiais pra constru
 <tr><td>Baú</td><td>1</td><td>8 tábuas</td></tr>
 <tr><td>Fornalha</td><td>1</td><td>8 pedregulho</td></tr>
 <tr><td>Brewing Stand</td><td>1</td><td>1 blaze rod + 3 pedregulho</td></tr>
-<tr><td>Campfire Pot</td><td>1</td><td>5 cobre + 1 vidro + 2 apricorns</td></tr>
+<tr><td><img class="mi" src="${I.pot2}" alt="Campfire Pot" title="Campfire Pot"></td><td>1</td><td>5 cobre + 1 vidro + 2 <img class="mi" src="${I.apr}" alt="Apricorn (qualquer cor)" title="Apricorn (qualquer cor)"></td></tr>
 <tr><td>Fogueira</td><td>1</td><td>3 troncos + 3 gravetos + 1 carvão (o pote vai em cima)</td></tr>
 </tbody></table>
-<div class="tot"><b>TOTAL</b><span>20 ferro</span><span>13 troncos</span><span>11 pedregulho</span><span>5 cobre</span><span>1 blaze rod</span><span>1 vidro</span><span>2 apricorns</span><span>1 carvão</span></div>
-<div class="tot gasta"><b>PRA FUNCIONAR</b><span>areia</span><span>carvão</span><span>Medicinal Leek</span><span>Vivichoke</span><span>blaze powder</span><span>osso (bone meal)</span></div></div>`;
+<div class="tot"><b>TOTAL</b><span>20 ferro</span><span>13 troncos</span><span>11 pedregulho</span><span>5 cobre</span><span>1 blaze rod</span><span>1 vidro</span><span>2 <img class="mi" src="${I.apr}" alt="Apricorn (qualquer cor)" title="Apricorn (qualquer cor)"></span><span>1 carvão</span></div>
+<div class="tot"><b>FERRAMENTAS</b><span>bancada de trabalho</span><span>enxada (terra arada)</span><span>balde d'água (fonte pro leek e pras garrafas)</span></div>
+<table class="mt gasta"><thead><tr><th colspan="2">GASTA ENQUANTO FUNCIONA</th></tr></thead><tbody>
+<tr><td>blaze powder</td><td><b>liga o Brewing Stand</b>. 1 dura 20 ciclos = 60 PP Up</td></tr>
+<tr><td>carvão</td><td>liga a fornalha. 1 carvão = 8 vidros</td></tr>
+<tr><td>areia</td><td>1 areia = 1 vidro = 1 garrafa</td></tr>
+<tr><td><img class="mi" src="${I.leek}" alt="Medicinal Leek" title="Medicinal Leek"></td><td>1 por PP Up</td></tr>
+<tr><td><img class="mi" src="${I.vivi}" alt="Vivichoke" title="Vivichoke"></td><td>1 faz 3 PP Up</td></tr>
+<tr><td>osso</td><td>1 osso = 3 bone meal. 3 no <img class="mi" src="${I.leek}" alt="Leek">, 7 no <img class="mi" src="${I.vivi}" alt="Vivichoke"></td></tr>
+</tbody></table></div></div>`;
 function annSVG(g){
   const M=56, MT=g.a.some(a=>a.s==='t')?M:8, MB=g.a.some(a=>a.s==='b')?M:8, H=g.h+MT+MB, FS=21;
   let o=`<svg class="ann" viewBox="0 ${-MT} ${g.w} ${H}" role="img" aria-label="${g.a.map(a=>a.l).join(', ')}"><image href="${g.src}" x="0" y="0" width="${g.w}" height="${g.h}" preserveAspectRatio="none" style="image-rendering:pixelated"/>`;
@@ -499,7 +515,7 @@ function annSVG(g){
 }
 const MOB=innerWidth<=760;
 const IW=MOB?340:640, IS=IW/640;
-const DESK={mat:[30,680],1:[30,165],2:[30,420],3:[380,730],4:[1120,30],5:[1120,330],6:[400,20],7:[760,10],8:[740,730],9:[1120,520]};
+const DESK={mat:[1490,20],1:[30,165],2:[30,420],3:[380,730],4:[1120,30],5:[1120,330],6:[400,20],7:[760,10],8:[740,730],9:[1120,520]};
 const fd=document.createElement('div'); fd.id='fd'; if(MOB) fd.classList.add('mob');
 const IX=MOB?10:390, IY=MOB?100:300;
 let h=`<h2>Farm de dinheiro${MOB?'':'<small>siga as setas</small>'}</h2>`;
@@ -514,7 +530,7 @@ let FW,FH;
 function layoutFD(){
   const cards=[...fd.querySelectorAll('.fc')];
   if(MOB){let y=IY+IW*0.5625+16; cards.forEach(c=>{c.style.left='10px';c.style.top=y+'px';c.style.width=IW+'px';y+=c.offsetHeight+10}); FW=IW+20; FH=y+10;}
-  else{cards.forEach(c=>{const [x,y]=DESK[c.dataset.n];c.style.left=x+'px';c.style.top=y+'px'}); FW=1490; FH=Math.max(...cards.map(c=>c.offsetTop+c.offsetHeight))+30;
+  else{cards.forEach(c=>{const [x,y]=DESK[c.dataset.n];c.style.left=x+'px';c.style.top=y+'px'}); FW=1850; FH=Math.max(...cards.map(c=>c.offsetTop+c.offsetHeight))+30;
     const sv=fd.querySelector('svg.fl'); let d='';
     FD.forEach(c=>{const el=fd.querySelector(`.fc[data-n="${c.n}"]`); const sx=IX+c.hx, sy=IY+c.hy;
       const L=el.offsetLeft,T=el.offsetTop,R=L+el.offsetWidth,B=T+el.offsetHeight;

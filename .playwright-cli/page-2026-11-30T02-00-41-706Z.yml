@@ -1,0 +1,329 @@
+- generic [active] [ref=e1]:
+  - link "Pular pra versão em lista" [ref=e2] [cursor=pointer]:
+    - /url: "#lista"
+  - banner [ref=e3]:
+    - generic [ref=e9]:
+      - heading "Guia Cobbleverse" [level=1] [ref=e10]
+      - generic [ref=e11]: farm de dinheiro do Luís
+    - generic [ref=e12]:
+      - generic [ref=e13]:
+        - generic [ref=e14]: Buscar no mapa
+        - searchbox "Buscar no mapa" [ref=e15]
+      - button "Abrir tudo" [ref=e16] [cursor=pointer]
+      - button "Shopping Center" [ref=e17] [cursor=pointer]
+      - button "Farm de dinheiro" [ref=e18] [cursor=pointer]
+  - main "Mapa mental interativo. Arraste pra mover, role pra dar zoom." [ref=e19]:
+    - generic:
+      - 'button "Cobbleverse: guia do Minerva" [ref=e20] [cursor=pointer]':
+        - generic [ref=e21]:
+          - generic [ref=e27]:
+            - text: Cobbleverse
+            - generic [ref=e28]: guia do Minerva
+          - generic [ref=e29]: "5"
+      - 'button "Farm de dinheiro: PP Up · o mais importante" [ref=e30] [cursor=pointer]':
+        - generic [ref=e31]:
+          - generic [ref=e33]:
+            - text: Farm de dinheiro
+            - generic [ref=e34]: PP Up · o mais importante
+          - generic [ref=e35]: "4"
+      - 'button "Itens que precisa: leek, Vivichoke, garrafa" [ref=e36] [cursor=pointer]':
+        - generic [ref=e39]:
+          - text: Itens que precisa
+          - generic [ref=e40]: leek, Vivichoke, garrafa
+      - 'button "Passo a passo: 4 telas, de cima pra baixo" [ref=e41] [cursor=pointer]':
+        - generic [ref=e44]:
+          - text: Passo a passo
+          - generic [ref=e45]: 4 telas, de cima pra baixo
+      - 'button "Truque do filtro: só PP Up no funil" [ref=e46] [cursor=pointer]':
+        - generic [ref=e49]:
+          - text: Truque do filtro
+          - generic [ref=e50]: só PP Up no funil
+      - 'button "Quanto rende: lucro por PP Up" [ref=e51] [cursor=pointer]':
+        - generic [ref=e52]:
+          - generic [ref=e53]: $
+          - generic [ref=e54]:
+            - text: Quanto rende
+            - generic [ref=e55]: lucro por PP Up
+      - 'button "Plantação: Leek e Vivichoke" [ref=e56] [cursor=pointer]':
+        - generic [ref=e57]:
+          - generic [ref=e59]:
+            - text: Plantação
+            - generic [ref=e60]: Leek e Vivichoke
+          - generic [ref=e61]: "4"
+      - 'button "Medicinal Leek: planta na água"':
+        - generic:
+          - generic:
+            - text: Medicinal Leek
+            - generic: planta na água
+      - 'button "Vivichoke: planta na terra arada"':
+        - generic:
+          - generic:
+            - text: Vivichoke
+            - generic: planta na terra arada
+      - 'button "Bone meal: 3 no Leek, 7 no Vivichoke"':
+        - generic:
+          - generic: +
+          - generic:
+            - text: Bone meal
+            - generic: 3 no Leek, 7 no Vivichoke
+      - 'button "Não deixa plantar?: luz ou água"':
+        - generic:
+          - generic: "!"
+          - generic:
+            - text: Não deixa plantar?
+            - generic: luz ou água
+      - 'button "Shopping Center: chegar o mais cedo possível" [ref=e62] [cursor=pointer]':
+        - generic [ref=e63]:
+          - generic [ref=e64]: ⌂
+          - generic [ref=e65]:
+            - text: Shopping Center
+            - generic [ref=e66]: chegar o mais cedo possível
+          - generic [ref=e67]: "3"
+      - 'button "Como achar: Store Card + mesa de Kanto"':
+        - generic:
+          - generic: →
+          - generic:
+            - text: Como achar
+            - generic: Store Card + mesa de Kanto
+      - 'button "O que vende: 1º e 2º andar"':
+        - generic:
+          - generic: $
+          - generic:
+            - text: O que vende
+            - generic: 1º e 2º andar
+      - 'button "Morar na vila: berries no último andar"':
+        - generic:
+          - generic: ⌂
+          - generic:
+            - text: Morar na vila
+            - generic: berries no último andar
+      - 'button "Antes de jogar: textura obrigatória" [ref=e68] [cursor=pointer]':
+        - generic [ref=e69]:
+          - generic [ref=e70]: "!"
+          - generic [ref=e71]:
+            - text: Antes de jogar
+            - generic [ref=e72]: textura obrigatória
+          - generic [ref=e73]: "1"
+      - 'button "E19 Minimap Icons: obrigatório"':
+        - generic:
+          - generic: "!"
+          - generic:
+            - text: E19 Minimap Icons
+            - generic: obrigatório
+      - 'button "Em breve: XP, Gimmighoul, vídeo" [ref=e74] [cursor=pointer]':
+        - generic [ref=e75]:
+          - generic [ref=e76]: …
+          - generic [ref=e77]:
+            - text: Em breve
+            - generic [ref=e78]: XP, Gimmighoul, vídeo
+          - generic [ref=e79]: "3"
+      - 'button "XP com mel: mel do shopping → XP"':
+        - generic:
+          - generic: XP
+          - generic:
+            - text: XP com mel
+            - generic: mel do shopping → XP
+      - 'button "Gimmighoul: Pasture Block"':
+        - generic:
+          - generic: G
+          - generic:
+            - text: Gimmighoul
+            - generic: Pasture Block
+      - 'button "Vídeo da farm: montando passo a passo"':
+        - generic:
+          - generic: ▶
+          - generic:
+            - text: Vídeo da farm
+            - generic: montando passo a passo
+      - generic [ref=e80]:
+        - heading "Farm de dinheiro siga as setas" [level=2] [ref=e81]:
+          - text: Farm de dinheiro
+          - generic [ref=e82]: siga as setas
+        - img "Farm de PP Up montada" [ref=e84]
+        - generic [ref=e94]:
+          - generic [ref=e95]: Baú com areia
+          - img "areia (o funil leva pra fornalha)" [ref=e96]
+        - generic [ref=e102]:
+          - generic [ref=e103]: Fornalha
+          - img "areia chega aqui, carvão, sai o vidro" [ref=e104]:
+            - generic [ref=e108]: areia chega aqui
+            - generic [ref=e111]: carvão
+            - generic [ref=e114]: sai o vidro
+        - generic [ref=e115]:
+          - generic [ref=e116]: Garrafa d'água
+          - img "3 vidros em V, 3 garrafas" [ref=e117]:
+            - generic [ref=e121]: 3 vidros em V
+            - generic [ref=e124]: 3 garrafas
+          - paragraph [ref=e125]: Depois enche as garrafas na água.
+        - generic [ref=e126]:
+          - generic [ref=e127]: Campfire Pot
+          - img "garrafa d'água, Medicinal Leek, sai a Medicinal Brew" [ref=e128]:
+            - generic [ref=e132]: garrafa d'água
+            - generic [ref=e135]: Medicinal Leek
+            - generic [ref=e138]: sai a Medicinal Brew
+        - generic [ref=e139]:
+          - generic [ref=e140]: Funil do pote
+          - img "Medicinal Brew indo pro Brewing Stand" [ref=e141]
+        - generic [ref=e146]:
+          - generic [ref=e147]: Funil de cima
+          - img "Vivichoke (desce pro Brewing Stand)" [ref=e148]
+        - generic [ref=e153]:
+          - generic [ref=e154]: Brewing Stand
+          - img "blaze powder, Vivichoke, Medicinal Brew, vira PP Up" [ref=e155]:
+            - generic [ref=e159]: blaze powder
+            - generic [ref=e162]: Vivichoke
+            - generic [ref=e166]: Medicinal Brew
+            - generic [ref=e169]: vira PP Up
+        - generic [ref=e170]:
+          - generic [ref=e171]: Funil de saída
+          - img "deixa só PP Up aqui = filtro" [ref=e172]
+          - paragraph [ref=e180]: Assim só sai o item pronto.
+        - generic [ref=e181]:
+          - generic [ref=e182]: Plantação
+          - img "Plantação" [ref=e183]
+          - paragraph [ref=e184]: "Leek na água, Vivichoke na terra. Bone meal: 3 no Leek, 7 no Vivichoke."
+        - generic [ref=e185]:
+          - generic [ref=e186]: Materiais pra construir
+          - table [ref=e187]:
+            - rowgroup [ref=e188]:
+              - row [ref=e189]:
+                - columnheader "Bloco" [ref=e190]
+                - columnheader "Qtd" [ref=e191]
+                - columnheader "Craft" [ref=e192]
+            - rowgroup [ref=e193]:
+              - row [ref=e194]:
+                - cell "Funil" [ref=e195]
+                - cell "4" [ref=e196]
+                - cell "5 ferro + 1 baú" [ref=e197]
+              - row [ref=e198]:
+                - cell "Baú" [ref=e199]
+                - cell "1" [ref=e200]
+                - cell "8 tábuas" [ref=e201]
+              - row [ref=e202]:
+                - cell "Fornalha" [ref=e203]
+                - cell "1" [ref=e204]
+                - cell "8 pedregulho" [ref=e205]
+              - row [ref=e206]:
+                - cell "Brewing Stand" [ref=e207]
+                - cell "1" [ref=e208]
+                - cell "1 blaze rod + 3 pedregulho" [ref=e209]
+              - row [ref=e210]:
+                - cell [ref=e211]:
+                  - img "Campfire Pot" [ref=e212]
+                - cell "1" [ref=e213]
+                - cell [ref=e214]:
+                  - text: 5 cobre + 1 vidro + 2
+                  - img "Apricorn (qualquer cor)" [ref=e215]
+              - row [ref=e216]:
+                - cell "Fogueira" [ref=e217]
+                - cell "1" [ref=e218]
+                - cell "3 troncos + 3 gravetos + 1 carvão (o pote vai em cima)" [ref=e219]
+          - generic [ref=e220]:
+            - generic [ref=e221]: TOTAL
+            - generic [ref=e222]: 20 ferro
+            - generic [ref=e223]: 13 troncos
+            - generic [ref=e224]: 11 pedregulho
+            - generic [ref=e225]: 5 cobre
+            - generic [ref=e226]: 1 blaze rod
+            - generic [ref=e227]: 1 vidro
+            - generic [ref=e228]:
+              - text: "2"
+              - img "Apricorn (qualquer cor)" [ref=e229]
+            - generic [ref=e230]: 1 carvão
+          - generic [ref=e231]:
+            - generic [ref=e232]: FERRAMENTAS
+            - generic [ref=e233]: bancada de trabalho
+            - generic [ref=e234]: enxada (terra arada)
+            - generic [ref=e235]: balde d'água (fonte pro leek e pras garrafas)
+          - table [ref=e236]:
+            - rowgroup [ref=e237]:
+              - row [ref=e238]:
+                - columnheader "GASTA ENQUANTO FUNCIONA" [ref=e239]
+            - rowgroup [ref=e240]:
+              - row [ref=e241]:
+                - cell "blaze powder" [ref=e242]
+                - cell "liga o Brewing Stand. 1 dura 20 ciclos = 60 PP Up" [ref=e243]
+              - row [ref=e244]:
+                - cell "carvão" [ref=e245]
+                - cell "liga a fornalha. 1 carvão = 8 vidros" [ref=e246]
+              - row [ref=e247]:
+                - cell "areia" [ref=e248]
+                - cell "1 areia = 1 vidro = 1 garrafa" [ref=e249]
+              - row [ref=e250]:
+                - cell [ref=e251]:
+                  - img "Medicinal Leek" [ref=e252]
+                - cell "1 por PP Up" [ref=e253]
+              - row [ref=e254]:
+                - cell [ref=e255]:
+                  - img "Vivichoke" [ref=e256]
+                - cell "1 faz 3 PP Up" [ref=e257]
+              - row [ref=e258]:
+                - cell "osso" [ref=e259]
+                - cell [ref=e260]:
+                  - text: 1 osso = 3 bone meal. 3 no
+                  - img "Leek" [ref=e261]
+                  - text: ", 7 no"
+                  - img "Vivichoke" [ref=e262]
+        - generic [ref=e263]:
+          - generic [ref=e264]:
+            - generic [ref=e265]: "2.500"
+            - text: cada PP Up
+          - generic [ref=e266]:
+            - generic [ref=e267]: 160 mil
+            - text: pack de 64
+          - generic [ref=e268]:
+            - generic [ref=e269]: ~1.980
+            - text: lucro por PP Up
+  - generic "Zoom" [ref=e270]:
+    - button "Aproximar" [ref=e271] [cursor=pointer]: +
+    - button "Afastar" [ref=e272] [cursor=pointer]: −
+    - button "Centralizar mapa" [ref=e273] [cursor=pointer]: ◎
+  - paragraph [ref=e274]: Siga as setas da farm. Arraste pra baixo pra ver o resto do mapa.
+  - generic [aria-hidden] [ref=e275]:
+    - generic [ref=e276]: farm de dinheiro
+    - generic [ref=e278]: plantação
+    - generic [ref=e280]: shopping
+    - generic [ref=e282]: antes de jogar
+    - generic [ref=e284]: em breve
+  - region "Todos os tópicos em lista" [ref=e286]:
+    - heading "Todos os tópicos" [level=2] [ref=e287]
+    - heading "Farm de dinheiro" [level=3] [ref=e288]
+    - list [ref=e289]:
+      - listitem:
+        - 'button "Itens que precisa: leek, Vivichoke, garrafa" [ref=e290]'
+      - listitem:
+        - 'button "Passo a passo: 4 telas, de cima pra baixo" [ref=e291]'
+      - listitem:
+        - 'button "Truque do filtro: só PP Up no funil" [ref=e292]'
+      - listitem:
+        - 'button "Quanto rende: lucro por PP Up" [ref=e293]'
+    - heading "Plantação" [level=3] [ref=e294]
+    - list [ref=e295]:
+      - listitem:
+        - 'button "Medicinal Leek: planta na água" [ref=e296]'
+      - listitem:
+        - 'button "Vivichoke: planta na terra arada" [ref=e297]'
+      - listitem:
+        - 'button "Bone meal: 3 no Leek, 7 no Vivichoke" [ref=e298]'
+      - listitem:
+        - 'button "Não deixa plantar?: luz ou água" [ref=e299]'
+    - heading "Shopping Center" [level=3] [ref=e300]
+    - list [ref=e301]:
+      - listitem:
+        - 'button "Como achar: Store Card + mesa de Kanto" [ref=e302]'
+      - listitem:
+        - 'button "O que vende: 1º e 2º andar" [ref=e303]'
+      - listitem:
+        - 'button "Morar na vila: berries no último andar" [ref=e304]'
+    - heading "Antes de jogar" [level=3] [ref=e305]
+    - list [ref=e306]:
+      - listitem:
+        - 'button "E19 Minimap Icons: obrigatório" [ref=e307]'
+    - heading "Em breve" [level=3] [ref=e308]
+    - list [ref=e309]:
+      - listitem:
+        - 'button "XP com mel: mel do shopping → XP" [ref=e310]'
+      - listitem:
+        - 'button "Gimmighoul: Pasture Block" [ref=e311]'
+      - listitem:
+        - 'button "Vídeo da farm: montando passo a passo" [ref=e312]'
