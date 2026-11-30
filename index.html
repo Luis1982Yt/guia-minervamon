@@ -179,7 +179,10 @@ body.panel-open .legend{display:none}
 #fd .fc p{margin:0;font:500 14.5px/1.35 Inter,sans-serif}
 #fd .fc .miss{border:2px dashed var(--line);border-radius:8px;padding:12px;text-align:center;font:600 12px "IBM Plex Mono",monospace;color:var(--muted);margin-bottom:6px}
 #fd svg.fl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-#fd svg.fl path{fill:none;stroke:var(--red);stroke-width:3.5}
+#fd svg.fl > path{fill:none;stroke-width:4;stroke-linecap:round}
+#fd .flow{position:absolute;width:350px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font:800 16px Inter;color:#555}
+#fd .flow span,#fd .flow i{color:#fff;font:700 13px Inter;font-style:normal;padding:4px 8px;border-radius:7px}
+#fd .flow .plus{background:none!important;color:#555;padding:0}
 #fd .stats{position:absolute;display:flex;gap:10px}
 #fd .stats div{background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:6px 12px;font:500 13px Inter,sans-serif}
 #fd .stats b{display:block;font:800 20px "Bricolage Grotesque",sans-serif;color:var(--red-ink)}
@@ -200,6 +203,10 @@ body.panel-open .legend{display:none}
 #fd .tot span{background:#444a45;border:1px solid #666;border-radius:6px;padding:3px 7px;font:600 12.5px Inter,sans-serif}
 #fd .tot.gasta span{background:#3a2a1a;border-color:#7a5a2a}
 #fd .fc.gui{width:340px}
+#fd .fc{border-width:3px}
+#fd .fc .t{font-size:18px}
+#fd .fc p.cp{margin:0 0 6px;font-size:15px}
+#fd .fc .sm{text-align:center;font:800 18px/1 Inter;color:#7a7f7b;margin:2px 0 4px}
 #fd .dot{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--red);border:2px solid #fff;box-shadow:0 0 0 1.5px var(--ink)}
 #fd.mob .dot{display:none}
 #fd .fc svg.ann{display:block;width:100%;height:auto;margin-bottom:4px}
@@ -467,20 +474,16 @@ document.getElementById('zoomimg').addEventListener('click',e=>e.currentTarget.c
 
 /* ===== diagrama da farm ===== */
 const FD=[
- {n:1,t:'Baú com areia',hx:183,hy:183,g:{src:'img/bau.png',w:524,h:214,a:[{l:'areia (o funil leva pra fornalha)',x:262,s:'b',to:[[45,190],[262,190],[478,190]]}]}},
- {n:2,t:'Fornalha',hx:230,hy:236,g:{src:'img/fornalha.png',w:524,h:214,a:[{l:'areia chega aqui',x:150,s:'t',to:[[187,70]]},{l:'carvão',x:110,s:'b',to:[[187,183]]},{l:'sai o vidro',x:400,s:'b',to:[[368,130]]}]}},
- {n:3,t:'Garrafa d\'água',hx:282,hy:236,g:{src:'img/craft-garrafa.png',w:559,h:232,a:[{l:'3 vidros em V',x:170,s:'b',to:[[173,212]]},{l:'3 garrafas',x:440,s:'t',to:[[402,150]]}]},p:'Depois enche as garrafas na água.'},
- {n:4,t:'Campfire Pot',hx:384,hy:150,g:{src:'img/farm-02.png',w:524,h:238,a:[
-   {l:'garrafa d\'água',x:90,s:'t',to:[[123,80]]},{l:'Medicinal Leek',x:300,s:'t',to:[[172,80]]},{l:'sai a Medicinal Brew',x:400,s:'b',to:[[405,190]]}]}},
- {n:5,t:'Funil do pote',hx:374,hy:190,g:{src:'img/farm-03.png',w:524,h:106,a:[
-   {l:'Medicinal Brew indo pro Brewing Stand',x:262,s:'b',to:[[155,82]]}]}},
- {n:6,t:'Funil de cima',hx:333,hy:118,g:{src:'img/funil-vivichoke.png',w:545,h:150,a:[{l:'Vivichoke (desce pro Brewing Stand)',x:290,s:'b',to:[[165,128]]}]}},
- {n:7,t:'Brewing Stand',hx:332,hy:178,g:{src:'img/farm-04.png',w:524,h:220,a:[
-   {l:'blaze powder',x:85,s:'t',to:[[72,72]]},{l:'Vivichoke',x:330,s:'t',to:[[262,75]]},
-   {l:'Medicinal Brew',x:110,s:'b',to:[[185,178],[260,195]]},{l:'vira PP Up',x:430,s:'b',to:[[328,178]]}]}},
- {n:8,t:'Funil de saída',hx:333,hy:236,g:{src:'img/farm-05.png',w:524,h:106,a:[
-   {l:'deixa só PP Up aqui = filtro',x:262,s:'b',to:[[155,82],[208,82],[262,82],[316,82],[370,82]]}]},p:'Assim só sai o item pronto.'},
- {n:9,t:'Plantação',hx:445,hy:234,img:'img/farm-07.jpg',p:'Leek na água, Vivichoke na terra. Bone meal: 3 no Leek, 7 no Vivichoke.'},
+ {n:'pot',c:'#e0533f',t:'Campfire Pot',from:[[384,150]],p:'Garrafa d\'água + Medicinal Leek → <b>Medicinal Brew</b>.',g:{src:'img/farm-02.png',w:524,h:238,a:[
+   {l:'garrafa d\'água',x:90,s:'t',to:[[123,80]]},{l:'Medicinal Leek',x:300,s:'t',to:[[172,80]]},{l:'Medicinal Brew',x:405,s:'b',to:[[405,190]]}]}},
+ {n:'fpote',c:'#f08c2a',t:'Funil do pote',from:[[374,190]],p:'Joga a Medicinal Brew pro Brewing Stand.',g:{src:'img/farm-03.png',w:524,h:106,a:[{l:'Medicinal Brew',x:155,s:'b',to:[[155,82]]}]}},
+ {n:'fcima',c:'#3fa34d',t:'Funil de cima',from:[[333,118]],p:'Vivichoke em cima do Brewing Stand.',g:{src:'img/funil-vivichoke.png',w:545,h:150,a:[{l:'Vivichoke',x:165,s:'b',to:[[165,128]]}]}},
+ {n:'brew',c:'#2f7fd6',t:'Brewing Stand',from:[[332,178]],p:'Vivichoke fermenta a Medicinal Brew → <b>PP Up</b>.',g:{src:'img/farm-04.png',w:524,h:220,a:[
+   {l:'Vivichoke',x:262,s:'t',to:[[262,75]]},{l:'Medicinal Brew',x:110,s:'b',to:[[185,178],[260,195]]},{l:'PP Up',x:400,s:'b',to:[[328,178]]}]}},
+ {n:'saida',c:'#9b4fd6',t:'Funil de saída',from:[[333,236]],p:'Deixa <b>só PP Up</b> aqui dentro: ele filtra e junta os prontos.',g:{src:'img/farm-05.png',w:524,h:106,a:[
+   {l:'só PP Up = filtro',x:262,s:'b',to:[[155,82],[208,82],[262,82],[316,82],[370,82]]}]}},
+ {n:'garrafa',c:'#7a7f7b',t:'De onde vem a garrafa d\'água',from:[[183,183],[230,236],[282,236]],p:'Baú de areia → fornalha → vidro → garrafa. Enche na água e põe no pote.',imgs:['img/bau.png','img/fornalha.png','img/craft-garrafa.png']},
+ {n:'plant',c:'#1f9e8f',t:'Plantação',from:[[445,234]],img:'img/farm-07.jpg',p:'Leek na água, Vivichoke na terra.'},
 ];
 
 const MAT=`<div class="fc mat" data-n="mat"><div class="t">Materiais pra construir</div>
@@ -515,16 +518,15 @@ function annSVG(g){
 }
 const MOB=innerWidth<=760;
 const IW=MOB?340:640, IS=IW/640;
-const DESK={mat:[1490,20],1:[30,165],2:[30,420],3:[380,730],4:[1120,30],5:[1120,330],6:[400,20],7:[760,10],8:[740,730],9:[1120,520]};
+const DESK={mat:[1490,20],garrafa:[30,240],pot:[1120,30],fpote:[1120,370],fcima:[400,20],brew:[760,10],saida:[740,730],plant:[1120,590]};
 const fd=document.createElement('div'); fd.id='fd'; if(MOB) fd.classList.add('mob');
 const IX=MOB?10:390, IY=MOB?100:300;
 let h=`<h2>Farm de dinheiro${MOB?'':'<small>siga as setas</small>'}</h2>`;
 h+=`<div class="fimg" style="left:${IX}px;top:${IY}px;width:${IW}px"><img src="img/farm-montada.jpg" alt="Farm de PP Up montada"></div>`;
-FD.forEach(c=>{h+=`<div class="dot" style="left:${IX+c.hx*IS}px;top:${IY+c.hy*IS}px"></div>`});
-FD.forEach(c=>{h+=`<div class="fc${c.g?' gui':''}" data-n="${c.n}"><div class="t">${c.t}</div>${c.g?annSVG(c.g):''}${c.img?`<img src="${c.img}" alt="${c.t}" loading="lazy">`:''}${c.miss?`<div class="miss">${c.miss}</div>`:''}${c.p?`<p>${c.p}</p>`:''}</div>`}); h+=MAT;
-h+=`<svg width="0" height="0" style="position:absolute"><defs><marker id="ah2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffcc33"/></marker></defs></svg><svg class="fl" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d6402f" stroke="none"/></marker></defs></svg>`;
+FD.forEach(c=>{h+=`<div class="fc${c.g||c.imgs?' gui':''}" data-n="${c.n}" style="border-color:${c.c};--c:${c.c}"><div class="t" style="color:${c.c}">${c.t}</div>${c.p?`<p class="cp">${c.p}</p>`:''}${c.g?annSVG(c.g):''}${c.img?`<img src="${c.img}" alt="${c.t}" loading="lazy">`:''}${c.imgs?c.imgs.map(x=>`<img src="${x}" alt="" loading="lazy">`).join('<div class="sm">↓</div>'):''}</div>`}); h+=MAT;
+h+=`<svg width="0" height="0" style="position:absolute"><defs><marker id="ah2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffcc33"/></marker></defs></svg><svg class="fl" aria-hidden="true"><defs>${FD.map(c=>`<marker id="ah-${c.n}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c.c}"/></marker>`).join('')}</defs></svg>`;
 if(MOB) h+=`<div class="stats" style="left:10px;top:52px"><div><b>2.500</b>cada PP Up</div><div><b>160 mil</b>pack de 64</div></div>`;
-else h+=`<div class="stats" style="left:28px;top:88px"><div><b>2.500</b>cada PP Up</div><div><b>160 mil</b>pack de 64</div><div><b>~1.980</b>lucro por PP Up</div></div>`;
+else h+=`<div class="flow" style="left:28px;top:150px"><span style="background:#e0533f">Campfire Pot</span>→<span style="background:#f08c2a">Funil</span>→<span style="background:#2f7fd6">Brewing Stand</span><span class="plus">+ <i style="background:#3fa34d">Vivichoke</i></span>→<span style="background:#9b4fd6">Funil de saída</span></div><div class="stats" style="left:28px;top:88px"><div><b>2.500</b>cada PP Up</div><div><b>160 mil</b>pack de 64</div><div><b>~1.980</b>lucro por PP Up</div></div>`;
 fd.innerHTML=h; world.appendChild(fd);
 let FW,FH;
 function layoutFD(){
@@ -532,10 +534,11 @@ function layoutFD(){
   if(MOB){let y=IY+IW*0.5625+16; cards.forEach(c=>{c.style.left='10px';c.style.top=y+'px';c.style.width=IW+'px';y+=c.offsetHeight+10}); FW=IW+20; FH=y+10;}
   else{cards.forEach(c=>{const [x,y]=DESK[c.dataset.n];c.style.left=x+'px';c.style.top=y+'px'}); FW=1850; FH=Math.max(...cards.map(c=>c.offsetTop+c.offsetHeight))+30;
     const sv=fd.querySelector('svg.fl'); let d='';
-    FD.forEach(c=>{const el=fd.querySelector(`.fc[data-n="${c.n}"]`); const sx=IX+c.hx, sy=IY+c.hy;
+    FD.forEach(c=>{const el=fd.querySelector(`.fc[data-n="${c.n}"]`);
       const L=el.offsetLeft,T=el.offsetTop,R=L+el.offsetWidth,B=T+el.offsetHeight;
+      c.from.forEach(([hx,hy])=>{const sx=IX+hx, sy=IY+hy;
       const tx=Math.max(L,Math.min(sx,R)), ty=Math.max(T,Math.min(sy,B));
-      d+=`<path d="M${sx},${sy} L${tx},${ty}" marker-end="url(#ah)"/>`;});
+      d+=`<path d="M${sx},${sy} L${tx},${ty}" stroke="${c.c}" marker-end="url(#ah-${c.n})"/>`;});});
     sv.innerHTML=sv.querySelector('defs').outerHTML+d;}
   fd.style.width=FW+'px'; fd.style.height=FH+'px';
   fd.style.left=(-FW/2)+'px'; fd.style.top=(-FH-380)+'px';
