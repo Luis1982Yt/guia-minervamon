@@ -432,11 +432,11 @@ q.addEventListener('keydown',e=>{if(e.key==='Enter'){const f=document.querySelec
 const lista=document.getElementById('lista');
 lista.innerHTML='<h2>Todos os tópicos</h2>'+branches.map(b=>`<h3>${b.label}</h3><ul>`+b.children.map(c=>`<li><button type="button" data-go="${c.id}">${c.label}: ${c.meta}</button></li>`).join('')+'</ul>').join('');
 lista.addEventListener('click',e=>{const g=e.target.closest('[data-go]'); if(g) focusNode(g.dataset.go,true)});
-addEventListener('resize',()=>{if(!location.hash) showFD(false); else fit(false)});
+addEventListener('resize',()=>{if((innerWidth<=760)!==MOB){location.reload();return} if(typeof layoutFD==='function'&&!panel.classList.contains('open')) showFD(false); else fit(false)});
 fit(false);
 document.querySelectorAll('.node.root .pill,.node.branch:not(.feature) .pill').forEach((n,i)=>{n.style.animation=`enter .5s ${i*.04}s cubic-bezier(.2,.8,.2,1) backwards`;});
 const start=location.hash.slice(1);
-if(start&&byId[start]) setTimeout(()=>focusNode(start,false),50);
+
 document.getElementById('pbody').addEventListener('click',e=>{const i=e.target.closest('.shot img'); if(i){const z=document.getElementById('zoomimg'); z.querySelector('img').src=i.src; z.classList.add('on');}});
 document.getElementById('zoomimg').addEventListener('click',e=>e.currentTarget.classList.remove('on'));
 
@@ -488,8 +488,10 @@ function showFD(anim){
 }
 fd.addEventListener('click',e=>{const i=e.target.closest('img'); if(i&&!moved){const z=document.getElementById('zoomimg'); z.querySelector('img').src=i.src; z.classList.add('on');}});
 
-if(!location.hash) setTimeout(()=>{setBranch('pp',true); showFD(false);},80);
-addEventListener('load',()=>{if(!location.hash) showFD(false)});
+layoutFD();
+history.replaceState(null,'',location.pathname);
+setTimeout(()=>{setBranch('pp',true); showFD(false);},80);
+addEventListener('load',()=>{if(!panel.classList.contains('open')) showFD(false)});
 </script>
 </body>
 </html>
