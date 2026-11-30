@@ -154,6 +154,38 @@ body.panel-open .legend{display:none}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(214,64,47,.45)}50%{box-shadow:0 0 0 10px rgba(214,64,47,0)}}
 .node.feature .pill{animation:pulse 2.6s ease-in-out 3}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* PP Up: prints reais; estilos restritos ao painel da farm. */
+aside.pp-panel{width:min(820px,calc(100vw - 40px));background:#c6c6c6;border:3px solid #fff;border-right-color:#555;border-bottom-color:#555;border-radius:0;box-shadow:0 0 0 2px #222}
+.pp-panel .panel-head{border-bottom:2px solid #777;padding:14px 16px;background:#b4b4b4}
+.pp-panel .panel-head h2{font:700 22px/1.2 ui-monospace,monospace}
+.pp-panel .close{border-radius:0;border:2px outset #eee;background:#c6c6c6}
+.pp-panel .panel-body{padding:16px;color:#222;overscroll-behavior:contain}
+.pp-guide{font:16px/1.45 system-ui,sans-serif}
+.pp-step{margin:0;display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:14px;align-items:center}
+.pp-step a{display:block;min-width:0;border:2px solid #444;background:#222;line-height:0}
+.pp-step img{display:block;width:100%;height:auto}
+.pp-step figcaption{min-width:0}
+.pp-step figcaption strong{display:block;margin-bottom:6px;font:700 15px/1.35 ui-monospace,monospace}
+.pp-step figcaption span{display:block}
+.pp-down{font:700 32px/1 ui-monospace,monospace;text-align:center;color:#3d542f;margin:10px 184px 10px 0}
+.pp-numbers{margin-top:22px;border:2px inset #eee;background:#dedede;padding:12px}
+.pp-numbers .pp-sale,.pp-numbers .pp-profit{margin:0}
+.pp-sale>b,.pp-profit>b{display:block;font:700 19px/1.4 ui-monospace,monospace}
+.pp-sale>span,.pp-profit>span{display:block;margin-top:3px}
+.pp-numbers dl{margin:12px 0}
+.pp-numbers dl>div{padding:9px 0;border-top:1px solid #aaa}
+.pp-numbers dt{font-size:13px;color:#494949}
+.pp-numbers dd{margin:2px 0 0}
+.pp-profit{border-top:2px solid #7c9765;padding-top:12px;color:#24451d}
+@media(max-width:760px){
+aside.pp-panel{left:0;right:0;bottom:0;top:auto;width:100%;height:78vh;height:78dvh}
+.pp-panel .panel-body{padding:12px}
+.pp-step{grid-template-columns:minmax(0,1fr);gap:8px}
+.pp-step figcaption{padding:0 2px}
+.pp-step figcaption strong{margin-bottom:3px}
+.pp-down{margin:12px 0}
+}
 </style>
 </head>
 <body>
@@ -232,28 +264,7 @@ const S = {
 const src=(...k)=>`<p class="src">Fontes: ${k.map(x=>`<a href="${S[x][1]}" target="_blank" rel="noopener">${S[x][0]}</a>`).join(' · ')}</p>`;
 const C={money:'var(--gold)',farm:'var(--green)',exp:'var(--blue)',base:'var(--teal)',route:'var(--brown)',pp:'var(--red)'};
 
-const FARM =
-  gui('1. Campfire Pot','você abastece',
-    `<div class="gui-col"><div class="slots">${slot('glass',57,'Garrafa de vidro')}${slot('leek',57,'Medicinal Leek')}</div><span class="mini">garrafa + leek</span></div><span class="gui-arrow">→</span><div class="gui-col">${slot('brew','','Medicinal Brew','out')}<span class="mini">Medicinal Brew</span></div>`,
-    'Coloque <b>garrafas de vidro</b> e <b>Medicinal Leek</b>. O pote cozinha e sai <b>Medicinal Brew</b>.')
- + down('Funil embaixo do pote puxa a Medicinal Brew')
- + gui('2. Funil','automático', `<div class="slots">${slot('brew',2,'Medicinal Brew')}<span class="slot empty"></span><span class="slot empty"></span></div>`,
-    'Ele leva a Medicinal Brew pras garrafas do Brewing Stand.')
- + down('Brew entra nas 3 garrafas do Brewing Stand')
- + gui('3. Brewing Stand','você abastece',
-    `<div class="gui-col">${slot('vivi',61,'Vivichoke')}<span class="mini">em cima: Vivichoke</span><div class="slots">${slot('brew','','Medicinal Brew')}${slot('brew','','Medicinal Brew')}${slot('ppup','','PP Up','out')}</div><span class="mini">embaixo: vira PP Up</span></div>`,
-    '<b>Vivichoke</b> em cima e <b>blaze powder</b> no combustível. Cada Vivichoke transforma 3 Medicinal Brew em <b>3 PP Up</b>.')
- + down('Funil embaixo puxa o PP Up pronto')
- + gui('4. Funil de saída','coleta', `<div class="slots">${slot('ppup',8,'PP Up')}${slot('ppup','','PP Up')}${slot('ppup','','PP Up')}</div>`,
-    'Pegue os PP Up e venda no <b>Bank</b> de qualquer CobbleMerchant.')
- + down('Vende no Bank')
- + money('ppup','2.500 por PP Up','57 leeks + 57 garrafas + 19 Vivichokes = 142.500')
- + `<div class="upgrade"><span class="lbl">Upgrade: vira PP Max (+40%)</span>`
- + gui('5. Segundo Brewing Stand','upgrade',
-    `<div class="gui-col">${slot('root','','Energy Root')}<span class="mini">em cima: Energy Root</span><div class="slots">${slot('ppup','','PP Up')}${slot('ppup','','PP Up')}${slot('ppmax','','PP Max','out')}</div><span class="mini">PP Up vira PP Max</span></div>`,
-    'Coloque esse Brewing Stand embaixo do funil de saída. 1 <b>Energy Root</b> transforma 3 PP Up em <b>3 PP Max</b>.')
- + money('ppmax','3.500 por PP Max','+1.000 por poção · as mesmas 57 viram 199.500')
- + `</div>`;
+const FARM = "<div class=\"pp-guide\"><figure class=\"pp-step\"><a href=\"prints/farm-06-visao-geral-com-plantacao.png\" target=\"_blank\" rel=\"noopener\" aria-label=\"Ampliar print: Visão geral\"><img src=\"prints/farm-06-visao-geral-com-plantacao.png\" alt=\"Visão geral: Farm montada, com a plantação ao lado.\" decoding=\"async\"></a><figcaption><strong>1. Visão geral</strong><span>Farm montada, com a plantação ao lado.</span></figcaption></figure><div class=\"pp-down\" aria-hidden=\"true\">↓</div><figure class=\"pp-step\"><a href=\"prints/farm-07-leek-e-vivichoke-plantados.png\" target=\"_blank\" rel=\"noopener\" aria-label=\"Ampliar print: Plantação\"><img src=\"prints/farm-07-leek-e-vivichoke-plantados.png\" alt=\"Plantação: Leek na água + Vivichoke na terra arada.\" loading=\"lazy\" decoding=\"async\"></a><figcaption><strong>2. Plantação</strong><span><b>Leek na água</b> + <b>Vivichoke na terra arada</b>.</span></figcaption></figure><div class=\"pp-down\" aria-hidden=\"true\">↓</div><figure class=\"pp-step\"><a href=\"prints/farm-02-campfire-pot.png\" target=\"_blank\" rel=\"noopener\" aria-label=\"Ampliar print: Campfire Pot\"><img src=\"prints/farm-02-campfire-pot.png\" alt=\"Campfire Pot: Garrafa de vidro + Medicinal Leek = Medicinal Brew.\" loading=\"lazy\" decoding=\"async\"></a><figcaption><strong>3. Campfire Pot</strong><span>Garrafa de vidro + Medicinal Leek = <b>Medicinal Brew</b>.</span></figcaption></figure><div class=\"pp-down\" aria-hidden=\"true\">↓</div><figure class=\"pp-step\"><a href=\"prints/farm-03-funil-medicinal-brew.png\" target=\"_blank\" rel=\"noopener\" aria-label=\"Ampliar print: Funil embaixo do pote\"><img src=\"prints/farm-03-funil-medicinal-brew.png\" alt=\"Funil embaixo do pote: O funil puxa a Medicinal Brew.\" loading=\"lazy\" decoding=\"async\"></a><figcaption><strong>4. Funil embaixo do pote</strong><span>O funil puxa a <b>Medicinal Brew</b>.</span></figcaption></figure><div class=\"pp-down\" aria-hidden=\"true\">↓</div><figure class=\"pp-step\"><a href=\"prints/farm-04-brewing-stand.png\" target=\"_blank\" rel=\"noopener\" aria-label=\"Ampliar print: Brewing Stand\"><img src=\"prints/farm-04-brewing-stand.png\" alt=\"Brewing Stand: Vivichoke em cima transforma a Brew em PP Up.\" loading=\"lazy\" decoding=\"async\"></a><figcaption><strong>5. Brewing Stand</strong><span><b>Vivichoke em cima</b> transforma a Brew em <b>PP Up</b>.</span></figcaption></figure><div class=\"pp-down\" aria-hidden=\"true\">↓</div><figure class=\"pp-step\"><a href=\"prints/farm-05-funil-pp-up.png\" target=\"_blank\" rel=\"noopener\" aria-label=\"Ampliar print: Funil de saída\"><img src=\"prints/farm-05-funil-pp-up.png\" alt=\"Funil de saída: Os PP Up prontos ficam no funil de saída.\" loading=\"lazy\" decoding=\"async\"></a><figcaption><strong>6. Funil de saída</strong><span>Os <b>PP Up prontos</b> ficam no funil de saída.</span></figcaption></figure>\n<div class=\"pp-numbers\">\n<p class=\"pp-sale\"><b>2.500 por PP Up</b><span>Venda no Bank de qualquer loja.</span></p>\n<dl>\n<div><dt>Bone meal pra crescer</dt><dd>Leek: <b>3</b> · Vivichoke: <b>7</b></dd></div>\n<div><dt>Rendimento</dt><dd>1 Vivichoke = <b>3 PP Up</b><br>Leek: <b>~2,7 por colheita</b> (1 volta pra replantar)</dd></div>\n<div><dt>Gasto por PP Up</dt><dd><b>~4,1 bone meal</b> (~1,4 osso)<br>Osso na loja: <b>350</b></dd></div>\n<div><dt>Lucro por PP Up</dt><dd><b>~2.000</b></dd></div>\n</dl>\n<p class=\"pp-profit\"><b>1 stack de osso → ~95 mil de lucro</b><span>64 ossos = 22.400 → ~47 PP Up</span></p>\n</div></div>";
 
 const MAP = {
   id:'root', label:'Cobbleverse', meta:'guia da competição', color:'var(--ink)',
@@ -264,7 +275,7 @@ const MAP = {
   <div class="warn">Preços do banco conferidos no Cobbleverse 1.8.1. O dono do servidor pode mudar tudo no <code>config/cobbledollars/bank.json</code>.</div>`,
   children:[
   {id:'pp', label:'Farm de dinheiro', meta:'PP Up · a farm do Luís', color:C.pp, img:'ppup', feature:true, wide:true,
-   body:`<p>Farm empilhada de cima pra baixo: <b>Campfire Pot → funil → Brewing Stand → funil</b>. Cada PP Up vende por <b>2.500</b>.</p>` + FARM + src('ppup'),
+   body:FARM,
    children:[
     {id:'pp-in', label:'De onde vem cada item', meta:'leek, garrafa, Vivichoke', img:'vivi',
      body:`<table><thead><tr><th>Item</th><th>Por PP Up</th><th>Como conseguir</th></tr></thead><tbody>
@@ -464,6 +475,7 @@ function openPanel(id){
   if(rel.length) html+=`<h3>${n.children?'Neste galho':'Ligado a'}</h3><div class="go">`+rel.map(r=>`<button type="button" data-go="${r}">${byId[r].label}<span style="display:block;font:500 11px var(--mono);color:var(--muted)">${byId[r].meta||''}</span></button>`).join('')+`</div>`;
   document.getElementById('pbody').innerHTML=html; document.getElementById('pbody').scrollTop=0;
   panel.classList.toggle('wide',!!n.wide);
+  panel.classList.toggle('pp-panel',id==='pp');
   panel.classList.add('open'); document.body.classList.add('panel-open');
   Object.values(els).forEach(e=>e.classList.remove('active')); els[id].classList.add('active');
   Object.entries(paths).forEach(([k,pth])=>pth.classList.toggle('hot',k===id||(p&&k===p.id)||(n.link||[]).includes(k)));
@@ -534,3 +546,4 @@ if(start&&byId[start]) setTimeout(()=>focusNode(start,false),50);
 </script>
 </body>
 </html>
+
