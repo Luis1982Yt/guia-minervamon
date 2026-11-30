@@ -250,6 +250,8 @@ body.panel-open .legend{display:none}
 .bd .slot2 img{width:32px;height:32px;image-rendering:pixelated;margin:0;border-radius:0}
 .bd .slot2 b{position:absolute;right:2px;bottom:-1px;font:400 16px/1 "Press Start 2P",monospace;font-size:11px;color:#fff;text-shadow:2px 2px 0 #3f3f3f}
 .bd .mnote{margin-top:14px;font:500 14px/1.4 Inter,sans-serif;color:#e8e8e8}.bd .mnote b{color:#ffcc33}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.btn:focus:not(:focus-visible){outline:none}
 </style>
 </head>
 <body>
@@ -275,13 +277,6 @@ body.panel-open .legend{display:none}
   <button type="button" id="zfit" aria-label="Centralizar mapa" style="font-size:14px">◎</button>
 </div>
 <button type="button" id="upfarm">↑ Montagem da farm</button>
-<div class="legend" aria-hidden="true">
-  <span><i style="background:var(--red)"></i>farm de dinheiro</span>
-  <span><i style="background:var(--green)"></i>plantação</span>
-  <span><i style="background:var(--blue)"></i>shopping</span>
-  <span><i style="background:var(--teal)"></i>antes de jogar</span>
-  <span><i style="background:var(--brown)"></i>em breve</span>
-</div>
 <aside id="panel" aria-live="polite" aria-labelledby="ptitle">
   <div class="panel-head">
     <div class="dot" id="pdot"></div>
@@ -351,8 +346,6 @@ const MAP = {
       ['img/mapa-vila.jpg','Vira o mapa da vila com shopping mais perto.']])},
     {id:'sh-loja', label:'O que vende', meta:'1º e 2º andar', ic:'emerald',
      body:`<p>Todo shopping vende as mesmas coisas.</p><ul><li><b>Comida</b> e <b>mel</b> (pro XP depois)</li><li><b>Pokébolas</b></li><li><b>TMs</b> (só alguns)</li><li>Itens X de batalha</li><li>PP Up, poção, revive</li><li><b>Drops do Minecraft</b>: é aqui que compra o <b>osso</b></li><li>PokéNav, Poké Finder</li></ul>`},
-    {id:'sh-morar', label:'Morar na vila', meta:'berries no último andar', ic:'oak_door',
-     body:`<p>No último andar tem <b>várias berries</b>. Não são todas: as de cruzamento não nascem ali.</p>`},
    ]},
   {id:'setup', label:'Antes de jogar', meta:'textura obrigatória', color:C.setup, ic:'writable_book',
    body:`<p>Opções → Pacotes de Recursos.</p>`,
@@ -577,7 +570,7 @@ const SHOP=[
 const sb=document.createElement('div'); sb.id='sb'; sb.className='bd'+(MOB?' mob':'');
 sb.innerHTML=`<div class="sbh"><img src="img/shopping-fachada.jpg" alt="Fachada do Department Store" class="sbimg"><div><h3 class="sbt">O que comprar no Shopping Center</h3><p class="sbp">Todo shopping vende igual. Quase tudo pra montar a farm está aqui, até o blaze rod. Vale morar nessa vila.</p></div></div><div class="sbg">`+SHOP.map(c=>`<div class="fc gui" style="border-color:${c.c}"><div class="t" style="color:${c.c}">${c.t}</div>${c.p?`<p class="cp">${c.p}</p>`:''}${c.g.a.length?annSVG(c.g):`<img src="${c.g.src}" alt="${c.t}" loading="lazy">`}</div>`).join('')+`</div>`;
 world.appendChild(sb);
-function layoutSB(){const W=MOB?360:1900; sb.style.width=W+'px'; if(MOB){sb.style.left=(-W/2)+'px'; sb.style.top='1400px';} else {sb.style.left=(-1700-W)+'px'; sb.style.top='-500px';}}
+function layoutSB(){const W=MOB?360:1900; sb.style.width=W+'px'; if(MOB){sb.style.left=(-W/2)+'px'; sb.style.top='1400px';} else {sb.style.left=(-2600-W)+'px'; sb.style.top='-300px';}}
 layoutSB();
 sb.addEventListener('click',e=>{const i=e.target.closest('img'); if(i&&!moved){const z=document.getElementById('zoomimg'); z.querySelector('img').src=i.src; z.classList.add('on');}});
 
@@ -623,7 +616,7 @@ function layoutCards(){
 }
 onNode=function(id){ if(id==='pp'){document.getElementById('pclose').click(); showFD(true); return;} panTo(id,true); };
 function mapBox(){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9; Object.values(cards).forEach(el=>{x0=Math.min(x0,el.offsetLeft);x1=Math.max(x1,el.offsetLeft+el.offsetWidth);y0=Math.min(y0,el.offsetTop);y1=Math.max(y1,el.offsetTop+el.offsetHeight)}); y0=Math.min(y0,pos.pp.y-40); return {x0,x1,y0,y1};}
-fit=function(anim){const b=mapBox(), top=MOB?170:80; k=Math.max(.5,Math.min(1,(innerWidth-40)/(b.x1-b.x0+40))); tx=innerWidth/2-(b.x0+b.x1)/2*k; ty=top+(innerHeight-top)/2-(pos.pp.y+60)*k; apply(anim);};
+fit=function(anim){const b=mapBox(), top=MOB?170:76, H=innerHeight-top-30; k=Math.min(1,(innerWidth-60)/(b.x1-b.x0),H/(b.y1-b.y0)); tx=innerWidth/2-(b.x0+b.x1)/2*k; ty=top+H/2-(b.y0+b.y1)/2*k; apply(anim);};
 function startView(){layoutCards(); layoutFD(); layoutVB(); layoutCards(); if(MOB){showFD(false);return} fit(false);}
 setTimeout(startView,80);
 addEventListener('load',()=>{if(!panel.classList.contains('open')) startView()});
