@@ -183,6 +183,11 @@ body.panel-open .legend{display:none}
 #fd .stats{position:absolute;display:flex;gap:10px}
 #fd .stats div{background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:6px 12px;font:500 13px Inter,sans-serif}
 #fd .stats b{display:block;font:800 20px "Bricolage Grotesque",sans-serif;color:var(--red-ink)}
+#fd .fc.gui{width:340px}
+#fd .fc svg.ann{display:block;width:100%;height:auto;margin-bottom:4px}
+#fd .fc svg.ann .aw{stroke:#ffcc33;stroke-width:4;fill:none;filter:drop-shadow(0 0 1.5px #000)}
+#fd .fc svg.ann .chip{fill:#1d2321}
+#fd .fc svg.ann .ct{fill:#ffcc33;font-family:Inter,sans-serif;font-weight:700}
 #fd.mob .hs{width:24px;height:24px;margin:-12px 0 0 -12px;font-size:12px;line-height:19px}
 #fd.mob h2{font-size:22px}
 </style>
@@ -442,26 +447,42 @@ document.getElementById('zoomimg').addEventListener('click',e=>e.currentTarget.c
 
 /* ===== diagrama da farm ===== */
 const FD=[
- {n:1,t:'Baú com areia',hx:183,hy:183,miss:'falta print do baú',p:'Coloca a areia aqui. O funil leva pra fornalha.'},
- {n:2,t:'Fornalha',hx:230,hy:236,miss:'falta print da fornalha',p:'Areia vira vidro.'},
- {n:3,t:'Garrafa d\'água',hx:282,hy:236,p:'Vidro vira garrafa. Enche de água.'},
- {n:4,t:'Campfire Pot',hx:384,hy:150,img:'img/farm-02.png',p:'Garrafa d\'água + Medicinal Leek = Medicinal Brew.'},
- {n:5,t:'Funil do pote',hx:374,hy:190,img:'img/farm-03.png',p:'Leva a Medicinal Brew pro Brewing Stand.'},
- {n:6,t:'Funil de cima',hx:333,hy:118,miss:'falta print do funil de cima',p:'Vivichoke aqui. Desce pro Brewing Stand.'},
- {n:7,t:'Brewing Stand',hx:332,hy:178,img:'img/farm-04.png',p:'Brew + Vivichoke = PP Up.'},
- {n:8,t:'Funil de saída',hx:333,hy:236,img:'img/farm-05.png',p:'Sai o PP Up. Deixa só PP Up aqui dentro: é o filtro.'},
- {n:9,t:'Plantação',hx:445,hy:234,img:'img/farm-07.jpg',p:'Leek na água, Vivichoke na terra. Bone meal: 3 e 7.'},
+ {n:1,t:'Baú com areia',hx:183,hy:183,miss:'(sem print do inventário)',p:'Coloca a <b>areia</b> aqui. O funil embaixo leva pra fornalha.'},
+ {n:2,t:'Fornalha',hx:230,hy:236,miss:'(sem print do inventário)',p:'A areia vira <b>vidro</b>.'},
+ {n:3,t:'Garrafa d\'água',hx:282,hy:236,p:'3 vidros = 3 garrafas. Enche na água.'},
+ {n:4,t:'Campfire Pot',hx:384,hy:150,g:{src:'img/farm-02.png',w:524,h:238,a:[
+   {l:'garrafa d\'água',x:90,s:'t',to:[[123,80]]},{l:'Medicinal Leek',x:300,s:'t',to:[[172,80]]},{l:'sai a Medicinal Brew',x:400,s:'b',to:[[405,190]]}]}},
+ {n:5,t:'Funil do pote',hx:374,hy:190,g:{src:'img/farm-03.png',w:524,h:106,a:[
+   {l:'Medicinal Brew indo pro Brewing Stand',x:262,s:'b',to:[[155,82]]}]}},
+ {n:6,t:'Funil de cima',hx:333,hy:118,miss:'(sem print do inventário)',p:'Coloca o <b>Vivichoke</b> aqui. Desce pro Brewing Stand.'},
+ {n:7,t:'Brewing Stand',hx:332,hy:178,g:{src:'img/farm-04.png',w:524,h:220,a:[
+   {l:'blaze powder',x:85,s:'t',to:[[72,72]]},{l:'Vivichoke',x:330,s:'t',to:[[262,75]]},
+   {l:'Medicinal Brew',x:110,s:'b',to:[[185,178],[260,195]]},{l:'vira PP Up',x:430,s:'b',to:[[328,178]]}]}},
+ {n:8,t:'Funil de saída',hx:333,hy:236,g:{src:'img/farm-05.png',w:524,h:106,a:[
+   {l:'deixa só PP Up aqui = filtro',x:262,s:'b',to:[[155,82],[208,82],[262,82],[316,82],[370,82]]}]},p:'Assim só sai o item pronto.'},
+ {n:9,t:'Plantação',hx:445,hy:234,img:'img/farm-07.jpg',p:'Leek na água, Vivichoke na terra. Bone meal: 3 no Leek, 7 no Vivichoke.'},
 ];
+function annSVG(g){
+  const M=56, MT=g.a.some(a=>a.s==='t')?M:8, MB=g.a.some(a=>a.s==='b')?M:8, H=g.h+MT+MB, FS=21;
+  let o=`<svg class="ann" viewBox="0 ${-MT} ${g.w} ${H}" role="img" aria-label="${g.a.map(a=>a.l).join(', ')}"><image href="${g.src}" x="0" y="0" width="${g.w}" height="${g.h}" preserveAspectRatio="none" style="image-rendering:pixelated"/>`;
+  g.a.forEach(a=>{
+    const cw=a.l.length*11.6+22, cx=Math.max(cw/2+2,Math.min(g.w-cw/2-2,a.x)), cy=a.s==='t'?-M+20:g.h+M-20;
+    const ey=a.s==='t'?cy+16:cy-16;
+    a.to.forEach(([x,y])=>{o+=`<path d="M${cx},${ey} L${x},${y+(a.s==='t'?-14:14)}" class="aw" marker-end="url(#ah2)"/>`;});
+    o+=`<rect x="${cx-cw/2}" y="${cy-16}" width="${cw}" height="32" rx="8" class="chip"/><text x="${cx}" y="${cy+7}" text-anchor="middle" font-size="${FS}" class="ct">${a.l}</text>`;
+  });
+  return o+`</svg>`;
+}
 const MOB=innerWidth<=760;
 const IW=MOB?340:640, IS=IW/640;
-const DESK={1:[40,150],2:[40,470],3:[330,670],4:[1090,70],5:[1090,330],6:[440,20],7:[760,20],8:[660,670],9:[1090,560]};
+const DESK={1:[40,250],2:[40,470],3:[300,730],4:[1080,40],5:[1080,370],6:[400,30],7:[700,10],8:[640,730],9:[1080,600]};
 const fd=document.createElement('div'); fd.id='fd'; if(MOB) fd.classList.add('mob');
-const IX=MOB?10:390, IY=MOB?100:250;
+const IX=MOB?10:390, IY=MOB?100:300;
 let h=`<h2>Farm de dinheiro${MOB?'':'<small>siga os números</small>'}</h2>`;
 h+=`<div class="fimg" style="left:${IX}px;top:${IY}px;width:${IW}px"><img src="img/farm-montada.jpg" alt="Farm de PP Up montada"></div>`;
 FD.forEach(c=>{h+=`<div class="hs" style="left:${IX+c.hx*IS}px;top:${IY+c.hy*IS}px">${c.n}</div>`});
-FD.forEach(c=>{h+=`<div class="fc" data-n="${c.n}"><div class="t"><i>${c.n}</i>${c.t}</div>${c.img?`<img src="${c.img}" alt="${c.t}" loading="lazy">`:''}${c.miss?`<div class="miss">${c.miss}</div>`:''}<p>${c.p}</p></div>`});
-h+=`<svg class="fl" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d6402f" stroke="none"/></marker></defs></svg>`;
+FD.forEach(c=>{h+=`<div class="fc${c.g?' gui':''}" data-n="${c.n}"><div class="t"><i>${c.n}</i>${c.t}</div>${c.g?annSVG(c.g):''}${c.img?`<img src="${c.img}" alt="${c.t}" loading="lazy">`:''}${c.miss?`<div class="miss">${c.miss}</div>`:''}${c.p?`<p>${c.p}</p>`:''}</div>`});
+h+=`<svg width="0" height="0" style="position:absolute"><defs><marker id="ah2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffcc33"/></marker></defs></svg><svg class="fl" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d6402f" stroke="none"/></marker></defs></svg>`;
 if(MOB) h+=`<div class="stats" style="left:10px;top:52px"><div><b>2.500</b>cada PP Up</div><div><b>160 mil</b>pack de 64</div></div>`;
 else h+=`<div class="stats" style="left:28px;top:88px"><div><b>2.500</b>cada PP Up</div><div><b>160 mil</b>pack de 64</div><div><b>~1.980</b>lucro por PP Up</div></div>`;
 fd.innerHTML=h; world.appendChild(fd);
@@ -469,7 +490,7 @@ let FW,FH;
 function layoutFD(){
   const cards=[...fd.querySelectorAll('.fc')];
   if(MOB){let y=IY+IW*0.5625+16; cards.forEach(c=>{c.style.left='10px';c.style.top=y+'px';c.style.width=IW+'px';y+=c.offsetHeight+10}); FW=IW+20; FH=y+10;}
-  else{cards.forEach(c=>{const [x,y]=DESK[c.dataset.n];c.style.left=x+'px';c.style.top=y+'px'}); FW=1390; FH=Math.max(...cards.map(c=>c.offsetTop+c.offsetHeight))+30;
+  else{cards.forEach(c=>{const [x,y]=DESK[c.dataset.n];c.style.left=x+'px';c.style.top=y+'px'}); FW=1450; FH=Math.max(...cards.map(c=>c.offsetTop+c.offsetHeight))+30;
     const sv=fd.querySelector('svg.fl'); let d='';
     FD.forEach(c=>{const el=fd.querySelector(`.fc[data-n="${c.n}"]`); const sx=IX+c.hx, sy=IY+c.hy;
       const L=el.offsetLeft,T=el.offsetTop,R=L+el.offsetWidth,B=T+el.offsetHeight;
