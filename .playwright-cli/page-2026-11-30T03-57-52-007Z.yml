@@ -1,0 +1,207 @@
+- generic [active] [ref=f1e1]:
+  - banner [ref=f1e2]:
+    - generic [ref=f1e3]:
+      - heading "Dicas extras RASCUNHO" [level=1] [ref=f1e4]
+      - generic [ref=f1e5]: guia do Minerva · página separada pra aprovar
+    - link "← Voltar pro guia" [ref=f1e6] [cursor=pointer]:
+      - /url: ./
+  - main [ref=f1e7]:
+    - generic [ref=f1e8]:
+      - 'heading "Farm de Gholdengo: dinheiro parado" [level=2] [ref=f1e9]'
+      - paragraph [ref=f1e10]: "Não substitui a farm de PP Up: roda junto, sozinha, enquanto vocês jogam."
+      - generic [ref=f1e11]:
+        - generic [ref=f1e12]:
+          - img "Gimmighoul no Pasture Block" [ref=f1e14]
+          - paragraph [ref=f1e15]: Gimmighoul no Pasture Block. (trocar por print com Gholdengo + baú com ímã)
+        - list [ref=f1e17]:
+          - listitem [ref=f1e18]:
+            - generic [ref=f1e19]: Consegue um Gholdengo (evolui do Gimmighoul juntando moedas).
+          - listitem [ref=f1e20]:
+            - generic [ref=f1e21]: Coloca ele num Pasture Block. Dá pra pôr vários.
+          - listitem [ref=f1e22]:
+            - generic [ref=f1e23]: "Do lado, um baú do Sophisticated Storage com o Ímã avançado: ele puxa as moedas do chão sozinho."
+          - listitem [ref=f1e24]:
+            - generic [ref=f1e25]: Compacta as moedas em Sack e vende no Bank.
+      - heading "Quanto rende, por Gholdengo" [level=3] [ref=f1e26]
+      - generic [ref=f1e27]:
+        - generic [ref=f1e28]:
+          - generic [ref=f1e29]: 7,5
+          - text: drops por hora
+        - generic [ref=f1e30]:
+          - generic [ref=f1e31]: 24–48
+          - text: moedas por drop
+        - generic [ref=f1e32]:
+          - generic [ref=f1e33]: ~15 mil
+          - text: por hora
+        - generic [ref=f1e34]:
+          - generic [ref=f1e35]: ~30 mil
+          - text: por hora com amizade no máximo
+      - generic [ref=f1e36]: Com 50 itens no chão perto do Pasture, ele para de dropar. Por isso o ímã é obrigatório. E o Pasture só produz com o chunk carregado, ou seja, com alguém por perto.
+      - paragraph [ref=f1e37]: Números tirados da config do Pasture Loot do modpack (per_hour = 7.5). O servidor pode ter mudado.
+    - generic [ref=f1e38]:
+      - 'heading "Ímã avançado: receitas" [level=2] [ref=f1e39]'
+      - paragraph [ref=f1e40]: Do mod Sophisticated Storage, que já vem no Cobbleverse. Faz na ordem.
+      - generic [ref=f1e41]:
+        - generic [ref=f1e42]:
+          - generic [ref=f1e43]: Baú do Sophisticated Storage
+          - generic [ref=f1e44]:
+            - generic [ref=f1e45]:
+              - generic "Tábua" [ref=f1e46]:
+                - img "Tábua" [ref=f1e47]
+              - generic "Tábua" [ref=f1e48]:
+                - img "Tábua" [ref=f1e49]
+              - generic "Tábua" [ref=f1e50]:
+                - img "Tábua" [ref=f1e51]
+              - generic "Tábua" [ref=f1e52]:
+                - img "Tábua" [ref=f1e53]
+              - generic "Tocha de redstone" [ref=f1e54]:
+                - img "Tocha de redstone" [ref=f1e55]
+              - generic "Tábua" [ref=f1e56]:
+                - img "Tábua" [ref=f1e57]
+              - generic "Tábua" [ref=f1e58]:
+                - img "Tábua" [ref=f1e59]
+              - generic "Tábua" [ref=f1e60]:
+                - img "Tábua" [ref=f1e61]
+              - generic "Tábua" [ref=f1e62]:
+                - img "Tábua" [ref=f1e63]
+            - generic [ref=f1e64]: →
+            - generic "Baú (Sophisticated)" [ref=f1e65]:
+              - img "Baú (Sophisticated)" [ref=f1e66]
+          - generic [ref=f1e67]: 8 tábuas + 1 tocha de redstone
+        - generic [ref=f1e68]:
+          - generic [ref=f1e69]: Upgrade Base
+          - generic [ref=f1e70]:
+            - generic [ref=f1e71]:
+              - generic "Tábua" [ref=f1e72]:
+                - img "Tábua" [ref=f1e73]
+              - generic "Ferro" [ref=f1e74]:
+                - img "Ferro" [ref=f1e75]
+              - generic "Tábua" [ref=f1e76]:
+                - img "Tábua" [ref=f1e77]
+              - generic "Ferro" [ref=f1e78]:
+                - img "Ferro" [ref=f1e79]
+              - generic "Tábua" [ref=f1e80]:
+                - img "Tábua" [ref=f1e81]
+              - generic "Ferro" [ref=f1e82]:
+                - img "Ferro" [ref=f1e83]
+              - generic "Tábua" [ref=f1e84]:
+                - img "Tábua" [ref=f1e85]
+              - generic "Ferro" [ref=f1e86]:
+                - img "Ferro" [ref=f1e87]
+              - generic "Tábua" [ref=f1e88]:
+                - img "Tábua" [ref=f1e89]
+            - generic [ref=f1e90]: →
+            - generic "Upgrade Base" [ref=f1e91]:
+              - img "Upgrade Base" [ref=f1e92]
+          - generic [ref=f1e93]: 5 tábuas + 4 ferro
+        - generic [ref=f1e94]:
+          - generic [ref=f1e95]: Pickup Upgrade
+          - generic [ref=f1e96]:
+            - generic [ref=f1e97]:
+              - generic "Pistão grudento" [ref=f1e99]:
+                - img "Pistão grudento" [ref=f1e100]
+              - generic "Tábua" [ref=f1e102]:
+                - img "Tábua" [ref=f1e103]
+              - generic "Upgrade Base" [ref=f1e104]:
+                - img "Upgrade Base" [ref=f1e105]
+              - generic "Tábua" [ref=f1e106]:
+                - img "Tábua" [ref=f1e107]
+              - generic "Redstone" [ref=f1e108]:
+                - img "Redstone" [ref=f1e109]
+              - generic "Redstone" [ref=f1e110]:
+                - img "Redstone" [ref=f1e111]
+              - generic "Redstone" [ref=f1e112]:
+                - img "Redstone" [ref=f1e113]
+            - generic [ref=f1e114]: →
+            - generic "Pickup Upgrade" [ref=f1e115]:
+              - img "Pickup Upgrade" [ref=f1e116]
+          - generic [ref=f1e117]: pistão grudento + 2 tábuas + Upgrade Base + 3 redstone
+        - generic [ref=f1e118]:
+          - generic [ref=f1e119]: Magnet Upgrade
+          - generic [ref=f1e120]:
+            - generic [ref=f1e121]:
+              - generic "Pérola do End" [ref=f1e122]:
+                - img "Pérola do End" [ref=f1e123]
+              - generic "Ferro" [ref=f1e124]:
+                - img "Ferro" [ref=f1e125]
+              - generic "Pérola do End" [ref=f1e126]:
+                - img "Pérola do End" [ref=f1e127]
+              - generic "Ferro" [ref=f1e128]:
+                - img "Ferro" [ref=f1e129]
+              - generic "Pickup Upgrade" [ref=f1e130]:
+                - img "Pickup Upgrade" [ref=f1e131]
+              - generic "Ferro" [ref=f1e132]:
+                - img "Ferro" [ref=f1e133]
+              - generic "Redstone" [ref=f1e134]:
+                - img "Redstone" [ref=f1e135]
+              - generic "Lápis" [ref=f1e137]:
+                - img "Lápis" [ref=f1e138]
+            - generic [ref=f1e139]: →
+            - generic "Magnet Upgrade" [ref=f1e140]:
+              - img "Magnet Upgrade" [ref=f1e141]
+          - generic [ref=f1e142]: 2 pérolas do End + 4 ferro + Pickup Upgrade + redstone + lápis
+        - generic [ref=f1e143]:
+          - generic [ref=f1e144]: Ímã avançado
+          - generic [ref=f1e145]:
+            - generic [ref=f1e146]:
+              - generic "Diamante" [ref=f1e148]:
+                - img "Diamante" [ref=f1e149]
+              - generic "Ouro" [ref=f1e151]:
+                - img "Ouro" [ref=f1e152]
+              - generic "Magnet Upgrade" [ref=f1e153]:
+                - img "Magnet Upgrade" [ref=f1e154]
+              - generic "Ouro" [ref=f1e155]:
+                - img "Ouro" [ref=f1e156]
+              - generic "Redstone" [ref=f1e157]:
+                - img "Redstone" [ref=f1e158]
+              - generic "Redstone" [ref=f1e159]:
+                - img "Redstone" [ref=f1e160]
+              - generic "Redstone" [ref=f1e161]:
+                - img "Redstone" [ref=f1e162]
+            - generic [ref=f1e163]: →
+            - generic "Advanced Magnet Upgrade" [ref=f1e164]:
+              - img "Advanced Magnet Upgrade" [ref=f1e165]
+          - generic [ref=f1e166]: diamante + 2 ouro + Magnet Upgrade + 3 redstone
+    - generic [ref=f1e167]:
+      - heading "Moedas viram dinheiro" [level=2] [ref=f1e168]
+      - paragraph [ref=f1e169]: "Sempre vende compactado: a moeda solta vale menos."
+      - generic [ref=f1e170]:
+        - generic [ref=f1e171]:
+          - img "Relic Coin" [ref=f1e172]
+          - generic [ref=f1e173]: "9"
+        - generic [ref=f1e174]: =
+        - img "Relic Coin Pouch" [ref=f1e176]
+        - generic [ref=f1e177]: ·
+        - generic [ref=f1e178]:
+          - img "Relic Coin Pouch" [ref=f1e179]
+          - generic [ref=f1e180]: "9"
+        - generic [ref=f1e181]: =
+        - generic "Relic Coin Sack" [ref=f1e182]:
+          - img "Relic Coin Sack" [ref=f1e183]
+          - generic [ref=f1e184]: "81"
+      - generic [ref=f1e185]:
+        - generic [ref=f1e187]:
+          - generic [ref=f1e188]: "50"
+          - generic [ref=f1e189]: Relic Coin
+        - generic [ref=f1e191]:
+          - generic [ref=f1e192]: "475"
+          - generic [ref=f1e193]: Pouch (9 moedas)
+        - generic [ref=f1e195]:
+          - generic [ref=f1e196]: "4.500"
+          - generic [ref=f1e197]: Sack (81 moedas)
+    - generic [ref=f1e198]:
+      - heading "Outras dicas" [level=2] [ref=f1e199]
+      - paragraph [ref=f1e200]: Coisas rápidas que fazem diferença no começo.
+      - generic [ref=f1e201]:
+        - generic [ref=f1e203]:
+          - generic [ref=f1e204]: Amizade dobra o Pasture
+          - text: Com amizade no máximo, qualquer Pokémon no Pasture solta o dobro de drops.
+        - generic [ref=f1e206]:
+          - generic [ref=f1e207]: Compre no Shopping
+          - text: EXP Candy no Experience Trainer, mel no Food Merchant, osso e blaze rod no Wilderness Trader.
+        - generic [ref=f1e209]:
+          - generic [ref=f1e210]: E19 Minimap Icons
+          - text: "Ative antes de entrar: mostra os Pokémon no minimapa."
+        - generic [ref=f1e212]:
+          - generic [ref=f1e213]: Não deixe item acumular
+          - text: "Funil, baú com ímã ou recolher na mão: item parado no chão trava os Pastures."

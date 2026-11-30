@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia do Minerva: dicas extras (rascunho)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500;700&family=Inter:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3eee2;--card:#fffdf7;--ink:#1d2321;--muted:#5b625d;--line:#cfc6b1;--red:#d6402f;--gold:#b7861b;--teal:#1f7a6d;--blue:#2c5d8f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 Inter,system-ui,sans-serif;background-image:radial-gradient(#d9d1bd 1px,transparent 1px);background-size:22px 22px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px;max-width:1180px;margin:0 auto}
+header h1{margin:0;font:800 26px/1.1 "Bricolage Grotesque",sans-serif}
+header small{display:block;font:500 12px "IBM Plex Mono",monospace;color:var(--muted);margin-top:4px}
+.back{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border:2px solid var(--ink);border-radius:999px;background:var(--card);font:700 15px Inter;text-decoration:none}
+.draft{background:#3a2a1a;color:#ffe9b0;font:700 12px "IBM Plex Mono",monospace;padding:6px 10px;border-radius:8px}
+main{max-width:1180px;margin:0 auto;padding:0 24px 60px}
+section{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:22px 24px;margin:0 0 26px;box-shadow:0 1px 0 rgba(29,35,33,.08),0 8px 24px -12px rgba(29,35,33,.25)}
+h2{margin:0 0 4px;font:800 28px/1.15 "Bricolage Grotesque",sans-serif;display:flex;align-items:center;gap:12px}
+h2 img{width:40px;height:40px;image-rendering:pixelated}
+.lead{margin:0 0 18px;color:var(--muted);font-size:16px}
+h3{font:700 13px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:22px 0 10px}
+.row{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:start}
+.shot{border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#222}
+.shot img{display:block;width:100%;height:auto}
+.cap{font:600 14px Inter;margin:6px 0 0}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line)}
+.steps li:last-child{border-bottom:0}
+.steps li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:8px;background:var(--ink);color:#fff;font:700 14px/30px "IBM Plex Mono";text-align:center}
+.steps img{width:26px;height:26px;image-rendering:pixelated;vertical-align:middle}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:6px}
+.num{border:2px solid var(--ink);border-radius:12px;padding:12px 14px;background:#fff}
+.num b{display:block;font:800 26px/1.1 "Bricolage Grotesque",sans-serif;color:#a92c1e}
+.num span{font-size:14px;color:var(--muted)}
+.alert{background:#fbefe0;border-left:5px solid var(--gold);border-radius:10px;padding:12px 14px;margin-top:16px;font-weight:500}
+.alert b{color:#7a4f00}
+.note{font:500 13px "IBM Plex Mono",monospace;color:var(--muted);margin-top:14px}
+/* craft */
+.crafts{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.craft{background:#c6c6c6;border:3px solid;border-color:#fff #555 #555 #fff;box-shadow:0 0 0 2px #111;border-radius:4px;padding:10px 12px 12px}
+.craft .ct{font:700 15px Inter;color:#2b2b2b;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.craft .ct img{width:24px;height:24px;image-rendering:pixelated}
+.cg{display:flex;align-items:center;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,40px);gap:2px}
+.s{width:40px;height:40px;background:#8b8b8b;border:2px solid;border-color:#373737 #fff #fff #373737;display:grid;place-items:center;position:relative}
+.s img{width:30px;height:30px;image-rendering:pixelated}
+.s.big{width:52px;height:52px}.s.big img{width:40px;height:40px}
+.s b{position:absolute;right:1px;bottom:-2px;font:400 10px "Press Start 2P",monospace;color:#fff;text-shadow:2px 2px 0 #3f3f3f}
+.arrow{font:800 28px Inter;color:#555}
+.craft .leg{margin-top:8px;font:500 12.5px/1.4 Inter;color:#333}
+.chain{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
+.chain .s{width:52px;height:52px}.chain .s img{width:40px;height:40px}
+.chain .eq{font:800 22px Inter;color:var(--muted)}
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.price>div{display:flex;align-items:center;gap:12px;border:2px solid var(--ink);border-radius:12px;padding:10px 12px;background:#fff}
+.price img{width:36px;height:36px;image-rendering:pixelated}
+.price b{display:block;font:800 22px "Bricolage Grotesque";color:#a92c1e}
+.price span{font-size:13px;color:var(--muted)}
+.tips{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.tip{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--ink);border-radius:12px;padding:12px 14px;background:#fff}
+.tip img{width:34px;height:34px;image-rendering:pixelated;flex:none}
+.tip b{display:block;margin-bottom:2px}
+@media (max-width:820px){.row,.tips,.price{grid-template-columns:1fr}.nums{grid-template-columns:1fr 1fr}header{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Dicas extras <span class="draft">RASCUNHO</span></h1><small>guia do Minerva · página separada pra aprovar</small></div>
+  <a class="back" href="./">← Voltar pro guia</a>
+</header>
+<main>
+
+<section id="gholdengo">
+  <h2><img src="img/ic/relic_coin.png" alt="">Farm de Gholdengo: dinheiro parado</h2>
+  <p class="lead">Não substitui a farm de PP Up: roda junto, sozinha, enquanto vocês jogam.</p>
+  <div class="row">
+    <div>
+      <div class="shot"><img src="img/gimmighoul.jpg" alt="Gimmighoul no Pasture Block" width="1280" height="720"></div>
+      <p class="cap">Gimmighoul no Pasture Block. <i>(trocar por print com Gholdengo + baú com ímã)</i></p>
+    </div>
+    <div>
+      <ol class="steps">
+        <li><span>Consegue um <b>Gholdengo</b> (evolui do Gimmighoul juntando moedas).</span></li>
+        <li><span>Coloca ele num <img src="img/ic/pasture_block.png" alt=""> <b>Pasture Block</b>. Dá pra pôr vários.</span></li>
+        <li><span>Do lado, um <b>baú do Sophisticated Storage</b> com o <img src="img/ic/advanced_magnet_upgrade.png" alt=""> <b>Ímã avançado</b>: ele puxa as moedas do chão sozinho.</span></li>
+        <li><span>Compacta as moedas em <b>Sack</b> e vende no <b>Bank</b>.</span></li>
+      </ol>
+    </div>
+  </div>
+  <h3>Quanto rende, por Gholdengo</h3>
+  <div class="nums">
+    <div class="num"><b>7,5</b><span>drops por hora</span></div>
+    <div class="num"><b>24–48</b><span>moedas por drop</span></div>
+    <div class="num"><b>~15 mil</b><span>por hora</span></div>
+    <div class="num"><b>~30 mil</b><span>por hora com amizade no máximo</span></div>
+  </div>
+  <div class="alert">Com <b>50 itens no chão</b> perto do Pasture, ele <b>para de dropar</b>. Por isso o ímã é obrigatório. E o Pasture só produz com o chunk carregado, ou seja, com alguém por perto.</div>
+  <p class="note">Números tirados da config do Pasture Loot do modpack (per_hour = 7.5). O servidor pode ter mudado.</p>
+</section>
+
+<section id="ima">
+  <h2><img src="img/ic/advanced_magnet_upgrade.png" alt="">Ímã avançado: receitas</h2>
+  <p class="lead">Do mod Sophisticated Storage, que já vem no Cobbleverse. Faz na ordem.</p>
+  <div class="crafts" id="crafts"></div>
+</section>
+
+<section id="moedas">
+  <h2><img src="img/ic/relic_coin_pouch.png" alt="">Moedas viram dinheiro</h2>
+  <p class="lead">Sempre vende compactado: a moeda solta vale menos.</p>
+  <div class="chain">
+    <div class="s"><img src="img/ic/relic_coin.png" alt="Relic Coin"><b>9</b></div><span class="eq">=</span>
+    <div class="s"><img src="img/ic/relic_coin_pouch.png" alt="Relic Coin Pouch"></div><span class="eq">·</span>
+    <div class="s"><img src="img/ic/relic_coin_pouch.png" alt="Relic Coin Pouch"><b>9</b></div><span class="eq">=</span>
+    <div class="s" title="Relic Coin Sack"><img src="img/ic/relic_coin_pouch.png" alt="Relic Coin Sack"><b>81</b></div>
+  </div>
+  <div class="price">
+    <div><img src="img/ic/relic_coin.png" alt=""><div><b>50</b><span>Relic Coin</span></div></div>
+    <div><img src="img/ic/relic_coin_pouch.png" alt=""><div><b>475</b><span>Pouch (9 moedas)</span></div></div>
+    <div><img src="img/ic/relic_coin_pouch.png" alt=""><div><b>4.500</b><span>Sack (81 moedas)</span></div></div>
+  </div>
+</section>
+
+<section id="outras">
+  <h2><img src="img/ic/book.png" alt="">Outras dicas</h2>
+  <p class="lead">Coisas rápidas que fazem diferença no começo.</p>
+  <div class="tips">
+    <div class="tip"><img src="img/ic/pasture_block.png" alt=""><div><b>Amizade dobra o Pasture</b>Com amizade no máximo, qualquer Pokémon no Pasture solta o dobro de drops.</div></div>
+    <div class="tip"><img src="img/ic/emerald.png" alt=""><div><b>Compre no Shopping</b>EXP Candy no Experience Trainer, mel no Food Merchant, osso e blaze rod no Wilderness Trader.</div></div>
+    <div class="tip"><img src="img/ic/compass.png" alt=""><div><b>E19 Minimap Icons</b>Ative antes de entrar: mostra os Pokémon no minimapa.</div></div>
+    <div class="tip"><img src="img/ic/hopper.png" alt=""><div><b>Não deixe item acumular</b>Funil, baú com ímã ou recolher na mão: item parado no chão trava os Pastures.</div></div>
+  </div>
+</section>
+
+</main>
+<script>
+const ic=n=>`img/ic/${n}.png`;
+const N={P:['oak_planks','Tábua'],I:['iron_ingot','Ferro'],R:['redstone','Redstone'],L:['lapis_lazuli','Lápis'],E:['ender_pearl','Pérola do End'],D:['diamond','Diamante'],G:['gold_ingot','Ouro'],T:['redstone_torch','Tocha de redstone'],S:['sticky_piston','Pistão grudento'],B:['upgrade_base','Upgrade Base'],K:['pickup_upgrade','Pickup Upgrade'],M:['magnet_upgrade','Magnet Upgrade']};
+const C=[
+ {t:'Baú do Sophisticated Storage',out:['chest','Baú (Sophisticated)'],g:'PPPPTPPPP',leg:'8 tábuas + 1 tocha de redstone'},
+ {t:'Upgrade Base',out:['upgrade_base','Upgrade Base'],g:'PIPIPIPIP',leg:'5 tábuas + 4 ferro'},
+ {t:'Pickup Upgrade',out:['pickup_upgrade','Pickup Upgrade'],g:' S PBPRRR',leg:'pistão grudento + 2 tábuas + Upgrade Base + 3 redstone'},
+ {t:'Magnet Upgrade',out:['magnet_upgrade','Magnet Upgrade'],g:'EIEIKIR L',leg:'2 pérolas do End + 4 ferro + Pickup Upgrade + redstone + lápis'},
+ {t:'Ímã avançado',out:['advanced_magnet_upgrade','Advanced Magnet Upgrade'],g:' D GMGRRR',leg:'diamante + 2 ouro + Magnet Upgrade + 3 redstone'},
+];
+document.getElementById('crafts').innerHTML=C.map(c=>`<div class="craft"><div class="ct"><img src="${ic(c.out[0])}" alt="">${c.t}</div><div class="cg"><div class="grid3">${[...c.g].map(ch=>ch===' '?'<div class="s"></div>':`<div class="s" title="${N[ch][1]}"><img src="${ic(N[ch][0])}" alt="${N[ch][1]}"></div>`).join('')}</div><span class="arrow">→</span><div class="s big" title="${c.out[1]}"><img src="${ic(c.out[0])}" alt="${c.out[1]}"></div></div><div class="leg">${c.leg}</div></div>`).join('');
+</script>
+</body>
+</html>
