@@ -184,6 +184,8 @@ body.panel-open .legend{display:none}
 #fd .stats div{background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:6px 12px;font:500 13px Inter,sans-serif}
 #fd .stats b{display:block;font:800 20px "Bricolage Grotesque",sans-serif;color:var(--red-ink)}
 #fd .fc.gui{width:340px}
+#fd .dot{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--red);border:2px solid #fff;box-shadow:0 0 0 1.5px var(--ink)}
+#fd.mob .dot{display:none}
 #fd .fc svg.ann{display:block;width:100%;height:auto;margin-bottom:4px}
 #fd .fc svg.ann .aw{stroke:#ffcc33;stroke-width:4;fill:none;filter:drop-shadow(0 0 1.5px #000)}
 #fd .fc svg.ann .chip{fill:#1d2321}
@@ -218,7 +220,7 @@ body.panel-open .legend{display:none}
   <button type="button" id="zout" aria-label="Afastar">−</button>
   <button type="button" id="zfit" aria-label="Centralizar mapa" style="font-size:14px">◎</button>
 </div>
-<p class="hint">Siga os números da farm. Arraste pra baixo pra ver o resto do mapa.</p>
+<p class="hint">Siga as setas da farm. Arraste pra baixo pra ver o resto do mapa.</p>
 <div class="legend" aria-hidden="true">
   <span><i style="background:var(--red)"></i>farm de dinheiro</span>
   <span><i style="background:var(--green)"></i>plantação</span>
@@ -447,14 +449,14 @@ document.getElementById('zoomimg').addEventListener('click',e=>e.currentTarget.c
 
 /* ===== diagrama da farm ===== */
 const FD=[
- {n:1,t:'Baú com areia',hx:183,hy:183,miss:'(sem print do inventário)',p:'Coloca a <b>areia</b> aqui. O funil embaixo leva pra fornalha.'},
- {n:2,t:'Fornalha',hx:230,hy:236,miss:'(sem print do inventário)',p:'A areia vira <b>vidro</b>.'},
- {n:3,t:'Garrafa d\'água',hx:282,hy:236,p:'3 vidros = 3 garrafas. Enche na água.'},
+ {n:1,t:'Baú com areia',hx:183,hy:183,g:{src:'img/bau.png',w:524,h:214,a:[{l:'areia (o funil leva pra fornalha)',x:262,s:'b',to:[[45,190],[262,190],[478,190]]}]}},
+ {n:2,t:'Fornalha',hx:230,hy:236,g:{src:'img/fornalha.png',w:524,h:214,a:[{l:'areia chega aqui',x:150,s:'t',to:[[187,70]]},{l:'carvão',x:110,s:'b',to:[[187,183]]},{l:'sai o vidro',x:400,s:'b',to:[[368,130]]}]}},
+ {n:3,t:'Garrafa d\'água',hx:282,hy:236,g:{src:'img/craft-garrafa.png',w:559,h:232,a:[{l:'3 vidros em V',x:170,s:'b',to:[[173,212]]},{l:'3 garrafas',x:440,s:'t',to:[[402,150]]}]},p:'Depois enche as garrafas na água.'},
  {n:4,t:'Campfire Pot',hx:384,hy:150,g:{src:'img/farm-02.png',w:524,h:238,a:[
    {l:'garrafa d\'água',x:90,s:'t',to:[[123,80]]},{l:'Medicinal Leek',x:300,s:'t',to:[[172,80]]},{l:'sai a Medicinal Brew',x:400,s:'b',to:[[405,190]]}]}},
  {n:5,t:'Funil do pote',hx:374,hy:190,g:{src:'img/farm-03.png',w:524,h:106,a:[
    {l:'Medicinal Brew indo pro Brewing Stand',x:262,s:'b',to:[[155,82]]}]}},
- {n:6,t:'Funil de cima',hx:333,hy:118,miss:'(sem print do inventário)',p:'Coloca o <b>Vivichoke</b> aqui. Desce pro Brewing Stand.'},
+ {n:6,t:'Funil de cima',hx:333,hy:118,g:{src:'img/funil-vivichoke.png',w:545,h:150,a:[{l:'Vivichoke (desce pro Brewing Stand)',x:290,s:'b',to:[[165,128]]}]}},
  {n:7,t:'Brewing Stand',hx:332,hy:178,g:{src:'img/farm-04.png',w:524,h:220,a:[
    {l:'blaze powder',x:85,s:'t',to:[[72,72]]},{l:'Vivichoke',x:330,s:'t',to:[[262,75]]},
    {l:'Medicinal Brew',x:110,s:'b',to:[[185,178],[260,195]]},{l:'vira PP Up',x:430,s:'b',to:[[328,178]]}]}},
@@ -475,13 +477,13 @@ function annSVG(g){
 }
 const MOB=innerWidth<=760;
 const IW=MOB?340:640, IS=IW/640;
-const DESK={1:[40,250],2:[40,470],3:[300,730],4:[1080,40],5:[1080,370],6:[400,30],7:[700,10],8:[640,730],9:[1080,600]};
+const DESK={1:[30,165],2:[30,420],3:[380,730],4:[1120,30],5:[1120,330],6:[400,20],7:[760,10],8:[740,730],9:[1120,520]};
 const fd=document.createElement('div'); fd.id='fd'; if(MOB) fd.classList.add('mob');
 const IX=MOB?10:390, IY=MOB?100:300;
-let h=`<h2>Farm de dinheiro${MOB?'':'<small>siga os números</small>'}</h2>`;
+let h=`<h2>Farm de dinheiro${MOB?'':'<small>siga as setas</small>'}</h2>`;
 h+=`<div class="fimg" style="left:${IX}px;top:${IY}px;width:${IW}px"><img src="img/farm-montada.jpg" alt="Farm de PP Up montada"></div>`;
-FD.forEach(c=>{h+=`<div class="hs" style="left:${IX+c.hx*IS}px;top:${IY+c.hy*IS}px">${c.n}</div>`});
-FD.forEach(c=>{h+=`<div class="fc${c.g?' gui':''}" data-n="${c.n}"><div class="t"><i>${c.n}</i>${c.t}</div>${c.g?annSVG(c.g):''}${c.img?`<img src="${c.img}" alt="${c.t}" loading="lazy">`:''}${c.miss?`<div class="miss">${c.miss}</div>`:''}${c.p?`<p>${c.p}</p>`:''}</div>`});
+FD.forEach(c=>{h+=`<div class="dot" style="left:${IX+c.hx*IS}px;top:${IY+c.hy*IS}px"></div>`});
+FD.forEach(c=>{h+=`<div class="fc${c.g?' gui':''}" data-n="${c.n}"><div class="t">${c.t}</div>${c.g?annSVG(c.g):''}${c.img?`<img src="${c.img}" alt="${c.t}" loading="lazy">`:''}${c.miss?`<div class="miss">${c.miss}</div>`:''}${c.p?`<p>${c.p}</p>`:''}</div>`});
 h+=`<svg width="0" height="0" style="position:absolute"><defs><marker id="ah2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffcc33"/></marker></defs></svg><svg class="fl" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d6402f" stroke="none"/></marker></defs></svg>`;
 if(MOB) h+=`<div class="stats" style="left:10px;top:52px"><div><b>2.500</b>cada PP Up</div><div><b>160 mil</b>pack de 64</div></div>`;
 else h+=`<div class="stats" style="left:28px;top:88px"><div><b>2.500</b>cada PP Up</div><div><b>160 mil</b>pack de 64</div><div><b>~1.980</b>lucro por PP Up</div></div>`;
@@ -490,7 +492,7 @@ let FW,FH;
 function layoutFD(){
   const cards=[...fd.querySelectorAll('.fc')];
   if(MOB){let y=IY+IW*0.5625+16; cards.forEach(c=>{c.style.left='10px';c.style.top=y+'px';c.style.width=IW+'px';y+=c.offsetHeight+10}); FW=IW+20; FH=y+10;}
-  else{cards.forEach(c=>{const [x,y]=DESK[c.dataset.n];c.style.left=x+'px';c.style.top=y+'px'}); FW=1450; FH=Math.max(...cards.map(c=>c.offsetTop+c.offsetHeight))+30;
+  else{cards.forEach(c=>{const [x,y]=DESK[c.dataset.n];c.style.left=x+'px';c.style.top=y+'px'}); FW=1490; FH=Math.max(...cards.map(c=>c.offsetTop+c.offsetHeight))+30;
     const sv=fd.querySelector('svg.fl'); let d='';
     FD.forEach(c=>{const el=fd.querySelector(`.fc[data-n="${c.n}"]`); const sx=IX+c.hx, sy=IY+c.hy;
       const L=el.offsetLeft,T=el.offsetTop,R=L+el.offsetWidth,B=T+el.offsetHeight;
