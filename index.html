@@ -165,6 +165,26 @@ body.panel-open .legend{display:none}
 .soon{display:inline-block;background:var(--ink);color:#fff;font:700 11px var(--mono);padding:4px 8px;border-radius:6px}
 #zoomimg{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;place-items:center;z-index:99;padding:12px;cursor:zoom-out}
 #zoomimg.on{display:grid}#zoomimg img{max-width:100%;max-height:94vh}
+
+#fd{position:absolute;background:var(--card);border:3px solid var(--ink);border-radius:18px;box-shadow:var(--shadow)}
+#fd h2{position:absolute;left:28px;top:18px;margin:0;font:800 30px/1.1 "Bricolage Grotesque",sans-serif}
+#fd h2 small{display:block;font:500 15px "IBM Plex Mono",monospace;color:var(--muted);margin-top:6px}
+#fd .fimg{position:absolute;border:3px solid var(--ink);border-radius:12px;overflow:hidden}
+#fd .fimg img{display:block;width:100%}
+#fd .hs{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--red);color:#fff;border:2.5px solid #fff;font:700 15px/25px "IBM Plex Mono",monospace;text-align:center;box-shadow:0 0 0 2px var(--ink)}
+#fd .fc{position:absolute;width:270px;background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:10px 12px}
+#fd .fc .t{display:flex;align-items:center;gap:8px;font:700 16px/1.2 Inter,sans-serif;margin-bottom:6px}
+#fd .fc .t i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font:700 13px/26px "IBM Plex Mono",monospace;text-align:center;font-style:normal}
+#fd .fc img{display:block;width:100%;border-radius:6px;margin-bottom:6px}
+#fd .fc p{margin:0;font:500 14.5px/1.35 Inter,sans-serif}
+#fd .fc .miss{border:2px dashed var(--line);border-radius:8px;padding:12px;text-align:center;font:600 12px "IBM Plex Mono",monospace;color:var(--muted);margin-bottom:6px}
+#fd svg.fl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#fd svg.fl path{fill:none;stroke:var(--red);stroke-width:3.5}
+#fd .stats{position:absolute;display:flex;gap:10px}
+#fd .stats div{background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:6px 12px;font:500 13px Inter,sans-serif}
+#fd .stats b{display:block;font:800 20px "Bricolage Grotesque",sans-serif;color:var(--red-ink)}
+#fd.mob .hs{width:24px;height:24px;margin:-12px 0 0 -12px;font-size:12px;line-height:19px}
+#fd.mob h2{font-size:22px}
 </style>
 </head>
 <body>
@@ -193,7 +213,7 @@ body.panel-open .legend{display:none}
   <button type="button" id="zout" aria-label="Afastar">−</button>
   <button type="button" id="zfit" aria-label="Centralizar mapa" style="font-size:14px">◎</button>
 </div>
-<p class="hint">Comece pela <b>Farm de dinheiro</b>. Clique num galho pra abrir os tópicos; arraste pra mover.</p>
+<p class="hint">Siga os números da farm. Arraste pra baixo pra ver o resto do mapa.</p>
 <div class="legend" aria-hidden="true">
   <span><i style="background:var(--red)"></i>farm de dinheiro</span>
   <span><i style="background:var(--green)"></i>plantação</span>
@@ -395,7 +415,7 @@ addEventListener('pointerup',e=>{touches.delete(e.pointerId); if(touches.size<2)
 const expBtn=document.getElementById('expand');
 expBtn.onclick=()=>{const all=openSet.size<branches.length; branches.forEach(b=>setBranch(b.id,all)); expBtn.textContent=all?'Fechar tudo':'Abrir tudo'; fit(true);};
 document.getElementById('route').onclick=()=>{setBranch('shop',true); openPanel('shop'); panTo('shop',true);};
-document.getElementById('farmbtn').onclick=()=>{setBranch('pp',true); openPanel('pp'); panTo('pp',true);};
+document.getElementById('farmbtn').onclick=()=>{document.getElementById('pclose').click(); showFD(true);};
 const q=document.getElementById('q');
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 q.addEventListener('input',()=>{
@@ -412,14 +432,64 @@ q.addEventListener('keydown',e=>{if(e.key==='Enter'){const f=document.querySelec
 const lista=document.getElementById('lista');
 lista.innerHTML='<h2>Todos os tópicos</h2>'+branches.map(b=>`<h3>${b.label}</h3><ul>`+b.children.map(c=>`<li><button type="button" data-go="${c.id}">${c.label}: ${c.meta}</button></li>`).join('')+'</ul>').join('');
 lista.addEventListener('click',e=>{const g=e.target.closest('[data-go]'); if(g) focusNode(g.dataset.go,true)});
-addEventListener('resize',()=>fit(false));
+addEventListener('resize',()=>{if(!location.hash) showFD(false); else fit(false)});
 fit(false);
 document.querySelectorAll('.node.root .pill,.node.branch:not(.feature) .pill').forEach((n,i)=>{n.style.animation=`enter .5s ${i*.04}s cubic-bezier(.2,.8,.2,1) backwards`;});
 const start=location.hash.slice(1);
 if(start&&byId[start]) setTimeout(()=>focusNode(start,false),50);
 document.getElementById('pbody').addEventListener('click',e=>{const i=e.target.closest('.shot img'); if(i){const z=document.getElementById('zoomimg'); z.querySelector('img').src=i.src; z.classList.add('on');}});
 document.getElementById('zoomimg').addEventListener('click',e=>e.currentTarget.classList.remove('on'));
-if(!location.hash) setTimeout(()=>{setBranch('pp',true); if(innerWidth<=760){const n=byId.pp, ys=n.children.map(c=>pos[c.id].y); pos._start={x:(pos.pp.x-160+pos[n.children[0].id].x+290)/2,y:(Math.min(...ys)+Math.max(...ys))/2}; k=.5; panTo('_start',false);} else fit(false);},60);
+
+/* ===== diagrama da farm ===== */
+const FD=[
+ {n:1,t:'Baú com areia',hx:183,hy:183,miss:'falta print do baú',p:'Coloca a areia aqui. O funil leva pra fornalha.'},
+ {n:2,t:'Fornalha',hx:230,hy:236,miss:'falta print da fornalha',p:'Areia vira vidro.'},
+ {n:3,t:'Garrafa d\'água',hx:282,hy:236,p:'Vidro vira garrafa. Enche de água.'},
+ {n:4,t:'Campfire Pot',hx:384,hy:150,img:'img/farm-02.png',p:'Garrafa d\'água + Medicinal Leek = Medicinal Brew.'},
+ {n:5,t:'Funil do pote',hx:374,hy:190,img:'img/farm-03.png',p:'Leva a Medicinal Brew pro Brewing Stand.'},
+ {n:6,t:'Funil de cima',hx:333,hy:118,miss:'falta print do funil de cima',p:'Vivichoke aqui. Desce pro Brewing Stand.'},
+ {n:7,t:'Brewing Stand',hx:332,hy:178,img:'img/farm-04.png',p:'Brew + Vivichoke = PP Up.'},
+ {n:8,t:'Funil de saída',hx:333,hy:236,img:'img/farm-05.png',p:'Sai o PP Up. Deixa só PP Up aqui dentro: é o filtro.'},
+ {n:9,t:'Plantação',hx:445,hy:234,img:'img/farm-07.jpg',p:'Leek na água, Vivichoke na terra. Bone meal: 3 e 7.'},
+];
+const MOB=innerWidth<=760;
+const IW=MOB?340:640, IS=IW/640;
+const DESK={1:[40,150],2:[40,470],3:[330,670],4:[1090,70],5:[1090,330],6:[440,20],7:[760,20],8:[660,670],9:[1090,560]};
+const fd=document.createElement('div'); fd.id='fd'; if(MOB) fd.classList.add('mob');
+const IX=MOB?10:390, IY=MOB?100:250;
+let h=`<h2>Farm de dinheiro${MOB?'':'<small>siga os números</small>'}</h2>`;
+h+=`<div class="fimg" style="left:${IX}px;top:${IY}px;width:${IW}px"><img src="img/farm-montada.jpg" alt="Farm de PP Up montada"></div>`;
+FD.forEach(c=>{h+=`<div class="hs" style="left:${IX+c.hx*IS}px;top:${IY+c.hy*IS}px">${c.n}</div>`});
+FD.forEach(c=>{h+=`<div class="fc" data-n="${c.n}"><div class="t"><i>${c.n}</i>${c.t}</div>${c.img?`<img src="${c.img}" alt="${c.t}" loading="lazy">`:''}${c.miss?`<div class="miss">${c.miss}</div>`:''}<p>${c.p}</p></div>`});
+h+=`<svg class="fl" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d6402f" stroke="none"/></marker></defs></svg>`;
+if(MOB) h+=`<div class="stats" style="left:10px;top:52px"><div><b>2.500</b>cada PP Up</div><div><b>160 mil</b>pack de 64</div></div>`;
+else h+=`<div class="stats" style="left:28px;top:88px"><div><b>2.500</b>cada PP Up</div><div><b>160 mil</b>pack de 64</div><div><b>~1.980</b>lucro por PP Up</div></div>`;
+fd.innerHTML=h; world.appendChild(fd);
+let FW,FH;
+function layoutFD(){
+  const cards=[...fd.querySelectorAll('.fc')];
+  if(MOB){let y=IY+IW*0.5625+16; cards.forEach(c=>{c.style.left='10px';c.style.top=y+'px';c.style.width=IW+'px';y+=c.offsetHeight+10}); FW=IW+20; FH=y+10;}
+  else{cards.forEach(c=>{const [x,y]=DESK[c.dataset.n];c.style.left=x+'px';c.style.top=y+'px'}); FW=1390; FH=Math.max(...cards.map(c=>c.offsetTop+c.offsetHeight))+30;
+    const sv=fd.querySelector('svg.fl'); let d='';
+    FD.forEach(c=>{const el=fd.querySelector(`.fc[data-n="${c.n}"]`); const sx=IX+c.hx, sy=IY+c.hy;
+      const L=el.offsetLeft,T=el.offsetTop,R=L+el.offsetWidth,B=T+el.offsetHeight;
+      const tx=Math.max(L,Math.min(sx,R)), ty=Math.max(T,Math.min(sy,B));
+      d+=`<path d="M${sx},${sy} L${tx},${ty}" marker-end="url(#ah)"/>`;});
+    sv.innerHTML=sv.querySelector('defs').outerHTML+d;}
+  fd.style.width=FW+'px'; fd.style.height=FH+'px';
+  fd.style.left=(-FW/2)+'px'; fd.style.top=(-FH-380)+'px';
+}
+function showFD(anim){
+  layoutFD();
+  const top=MOB?170:80;
+  if(MOB){k=1; tx=innerWidth/2-0*k; ty=top-(-FH-380)*k+0; apply(anim); return;}
+  k=Math.min(1.1,(innerWidth-40)/FW,(innerHeight-top-20)/FH);
+  tx=innerWidth/2; ty=top+(innerHeight-top-20)/2-(-FH/2-380)*k; apply(anim);
+}
+fd.addEventListener('click',e=>{const i=e.target.closest('img'); if(i&&!moved){const z=document.getElementById('zoomimg'); z.querySelector('img').src=i.src; z.classList.add('on');}});
+
+if(!location.hash) setTimeout(()=>{setBranch('pp',true); showFD(false);},80);
+addEventListener('load',()=>{if(!location.hash) showFD(false)});
 </script>
 </body>
 </html>
